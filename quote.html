@@ -210,9 +210,7 @@
 
     <!-- Promotional Banner -->
     <div class="promo-banner" style="margin-top: 70px">
-      🎊 PRE-SPRING DETAIL: Prepare Your Vehicle for Warmer Weather | 15% OFF First-Time Customers |
-      💎 FREE Tire Shine with Any Package | 💳 $30 Deposit Secures Your Appointment | 📞 (412)
-      752-8684
+      🌞 Spring Into Summer: Book a full detail in April or May and receive 30% off your next exterior wash in July | 🛥️ Marine Season Opener: 15% off all marine detail packages in April & May | 🚛 Fleet First Look: First fleet vehicle 10% off for new fleet clients | 🔁 Refer & Ride: Refer a friend who books and pays and receive 30% off your next exterior wash | 📞 (412) 752-8684
     </div>
 
     <!-- Quick Quote Section -->
@@ -317,6 +315,11 @@
             <div class="option-price">All bike types</div>
           </div>
 
+          <div class="quote-option" onclick="selectVehicleQuote(this, 'aircraft')">
+            <div class="option-title">✈️ Aircraft</div>
+            <div class="option-price">Single engine to light jet</div>
+          </div>
+
           <div class="quote-option" onclick="selectVehicleQuote(this, 'small-yacht')">
             <div class="option-title">⛵ Boat / Yacht</div>
             <div class="option-price">All sizes — call for 36ft+</div>
@@ -325,6 +328,10 @@
           <div class="quote-option" onclick="selectVehicleQuote(this, 'class-b-rv')">
             <div class="option-title">🚐 RV / Motorhome</div>
             <div class="option-price">Up to 25ft — all service types</div>
+          </div>
+          <div class="quote-option" onclick="selectVehicleQuote(this, 'mechanical')">
+            <div class="option-title">⚙️ Mechanical</div>
+            <div class="option-price">Diagnostics and labor pricing</div>
           </div>
 
           <div class="quote-option" onclick="selectVehicleQuote(this, 'class-c-rv')">
@@ -344,9 +351,8 @@
 
           <div class="quote-option" onclick="selectVehicleQuote(this, 'semi')">
             <div class="option-title">🚚 Semi Tractor</div>
-            <div class="option-price">18-wheeler, day cab</div>
+            <div class="option-price">Cab and sleeper detailing</div>
           </div>
-        </div>
 
         <div class="seasonal-header">
           <h3 class="seasonal-title">❄️ Seasonal Protection Packages</h3>
@@ -1029,9 +1035,9 @@
 
           <!-- Special Offer -->
           <div class="special-offer-banner">
-            <h4 class="special-offer-title">🎁 Special Offer</h4>
+            <h4 class="special-offer-title">🌞 Current Promotions</h4>
             <p class="special-offer-text">
-              15% OFF for first-time customers! | FREE tire shine with any package
+              Spring Into Summer, Marine Season Opener, Fleet First Look, and Refer & Ride are live now
             </p>
             <div class="special-offer-buttons">
               <a href="tel:4127528684" class="special-offer-btn primary">📞 Call Now</a>
@@ -1227,15 +1233,22 @@
                 <option>Show Bike ($245–$295)</option>
                 <option>Seasonal Prep ($125–$155)</option>
               </optgroup>
+              <optgroup label="Aircraft Detailing">
+                <option>Aircraft Exterior Wash & Dry (From $295)</option>
+                <option>Aircraft Interior Detail (From $225)</option>
+                <option>Aircraft Full Detail (From $650)</option>
+              </optgroup>
               <optgroup label="Monthly Plans">
-                <option>Single Car Monthly ($75/mo)</option>
-                <option>Two Car Monthly ($130/mo)</option>
-                <option>Three+ Cars Monthly ($180/mo)</option>
+                <option>Essential Maintain ($95/mo)</option>
+                <option>Premium Maintain ($145/mo)</option>
+                <option>Ultimate Maintain ($185/mo)</option>
               </optgroup>
               <optgroup label="Specialty">
                 <option>Yacht/Boat Detail</option>
                 <option>RV/Motorhome Detail</option>
                 <option>Fleet Services</option>
+                <option>Aircraft Detail</option>
+                <option>Mechanical Services</option>
               </optgroup>
               <option>Not Sure - Need Consultation</option>
             </select>
@@ -1719,35 +1732,90 @@
         },
         motorcycle: {
           name: 'Motorcycle',
-          essential: { price: '$85', label: 'Road Ready Detail' },
-          executive: { price: '$145', label: 'Chrome & Shine Detail' },
-          ceramic: { price: '$245', label: 'Show Bike Detail' },
-          features: {
-            essential: [
-              'Full hand wash & dry',
-              'Wheel & tire cleaning',
-              'Chrome polishing',
-              'Chain cleaning & lube',
-              'Windshield cleaning',
-              'Seat conditioning',
-            ],
-            executive: [
-              'Everything in Road Ready',
-              'Complete chrome polishing',
-              'Paint decontamination',
-              'Metal polish',
-              'Engine detailing',
-              'Premium wax protection',
-            ],
-            ceramic: [
-              'Everything in Chrome & Shine',
-              'Multi-stage paint correction',
-              'Every chrome piece polished',
-              'Engine deep detail',
-              'Spoke detailing',
-              'Ceramic coating',
-            ],
-          },
+          fullPackages: [
+            {
+              label: 'Road Ready',
+              price: '$85–$105',
+              tier: 'Quick cleanup and protection',
+              features: [
+                'Wash and dry',
+                'Tire dressing',
+                'Chrome wipe-down',
+                'Ideal maintenance package',
+              ],
+            },
+            {
+              label: 'Chrome & Shine',
+              price: '$145–$185',
+              tier: 'Most popular motorcycle detail',
+              features: [
+                'Everything in Road Ready',
+                'Polish treatment',
+                'Wax protection',
+                'Extra finish work on paint and trim',
+              ],
+            },
+            {
+              label: 'Show Bike',
+              price: '$245–$295',
+              tier: 'Restoration-level finish',
+              features: [
+                'Full detail service',
+                'Paint correction',
+                'Ceramic protection',
+                'Built for show-ready presentation',
+              ],
+            },
+            {
+              label: 'Seasonal Prep',
+              price: '$125–$155',
+              tier: 'Storage prep or spring de-winterize',
+              features: [
+                'Seasonal inspection clean-up',
+                'Surface wipe-down and protection',
+                'Storage prep or wake-up service',
+                'Optional add-ons: Chrome Polish +$45, Interior +$30',
+              ],
+            },
+          ],
+        },
+        aircraft: {
+          name: 'Aircraft',
+          fullPackages: [
+            {
+              label: 'Exterior Wash & Dry',
+              price: 'From $295',
+              tier: 'By aircraft type',
+              features: [
+                'Single Engine Piston: $295',
+                'Twin Engine/Turboprop: $495',
+                'Light Jet: $1,500+',
+                'Helicopter: $1,200+',
+              ],
+            },
+            {
+              label: 'Interior Detail',
+              price: 'From $225',
+              tier: 'Cabin-focused detailing',
+              features: [
+                'Single Engine Piston: $225',
+                'Twin Engine/Turboprop: $375',
+                'Light Jet: custom quote',
+                'Aviation-grade products available',
+              ],
+            },
+            {
+              label: 'Full Detail',
+              price: 'From $650',
+              tier: 'Complete aircraft detail',
+              features: [
+                'Single Engine Piston: $650',
+                'Twin Engine/Turboprop: $950',
+                'Light Jet: custom quote',
+                'Helicopter: custom quote',
+              ],
+            },
+          ],
         },
         'small-yacht': {
           name: "Boat / Yacht (up to 20ft — call for larger)",
@@ -1850,39 +1918,76 @@
         },
         fleet: {
           name: 'Fleet Vehicle',
-          essential: { price: '$45', label: 'Fleet Essential Wash' },
-          executive: { price: '$75', label: 'Fleet Premium Detail' },
-          ceramic: { price: 'N/A', label: 'Contact for Quote' },
-          features: {
-            essential: [
-              'Exterior hand wash',
-              'Wheel & tire cleaning',
-              'Tire shine',
-              'Windows (exterior)',
-              'Quick vacuum',
-              'Dashboard wipe',
-              'Volume discounts',
-              'Scheduled service',
-            ],
-            executive: [
-              'Everything in Essential',
-              'Full interior vacuum',
-              'All surfaces wiped',
-              'Windows inside & out',
-              'Carpet cleaning',
-              'Door jambs',
-              'Air freshener',
-              '10+ vehicles: $70',
-            ],
-            ceramic: [
-              'Contact for business quote',
-              'Fleet volume pricing',
-              'Scheduled contracts',
-              'NET 30 terms available',
-              'On-site service',
-              'Dedicated account manager',
-            ],
-          },
+          fullPackages: [
+            {
+              label: 'Starter Fleet',
+              price: '$75–$95/vehicle',
+              tier: '2–4 vehicles, $300 monthly minimum',
+              features: [
+                'Designed for smaller fleets',
+                'Recurring maintenance scheduling',
+                'Payment due at completion',
+                'Deposit required for new accounts in first 60 days',
+              ],
+            },
+            {
+              label: 'Standard Fleet',
+              price: '$65–$85/vehicle',
+              tier: '5–9 vehicles, $500 monthly minimum',
+              features: [
+                'Lower per-vehicle pricing',
+                'Ideal for route, sales, and service fleets',
+                'Recurring service scheduling',
+                'Payment due at completion',
+              ],
+            },
+            {
+              label: 'Premium Fleet',
+              price: '$55–$75/vehicle',
+              tier: '10+ vehicles, $750 monthly minimum',
+              features: [
+                'Best pricing for larger fleets',
+                'Ongoing contract maintenance',
+                'On-site fleet service available',
+                'No net terms offered',
+              ],
+            },
+          ],
+        },
+        mechanical: {
+          name: 'Mechanical Services',
+          fullPackages: [
+            {
+              label: 'Basic Diagnostic Scan',
+              price: '$50',
+              tier: 'Quick issue scan',
+              features: [
+                'Initial scan and diagnostic readout',
+                'Ideal for warning lights and basic troubleshooting',
+                'Diagnostic fee waived when repair is completed with HDS',
+              ],
+            },
+            {
+              label: 'Advanced Diagnostic',
+              price: '$100',
+              tier: 'Multi-system diagnosis',
+              features: [
+                'Multi-system diagnostic review',
+                'Useful for drivability, electrical, and layered issues',
+                'Customer approval required before any repair work begins',
+              ],
+            },
+            {
+              label: 'Labor-Based Repair Work',
+              price: '$75/hr',
+              tier: 'Common repair labor pricing',
+              features: [
+                'Brake Pads & Rotors: $100-$125/axle',
+                'Shocks / Struts: $100-$150/pair',
+                'Mirror, glass, fluid, and battery labor posted on mechanical page',
+              ],
+            },
+          ],
         },
         'mini-bus': {
           name: 'Mini Bus/Shuttle (up to 15 pass.)',

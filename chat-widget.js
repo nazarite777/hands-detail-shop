@@ -326,15 +326,22 @@ Your job is to help customers with:
 - Clay Bar Treatment (stand-alone): $45
 - Paint Sealant (stand-alone): $75
 **Motorcycle Packages:**
-- Road Ready: $85–$105
-- Chrome & Shine: $145–$185
-- Show Bike: $245–$295
-- Seasonal Prep: $125–$155
-**Monthly Membership / Residential Plans:**
-- Single Car Monthly: $75/mo
-- Two Car Monthly: $130/mo
-- Three+ Cars Monthly: $180/mo
-**Fleet & Commercial:** Custom pricing — contact for quote
+- Road Ready — Wash, Dry, Tire Dressing, Chrome Wipe: $85–$105
+- Chrome & Shine — Road Ready + Polish + Wax: $145–$185
+- Show Bike — Full Detail, Paint Correction, Ceramic: $245–$295
+- Seasonal Prep — Storage prep or spring de-winterize: $125–$155
+- Add-on: Chrome Polish & Protect (full bike): +$45
+- Add-on: Interior (Fairing / Storage Compartments): +$30
+**Monthly Membership Plans:**
+- Essential Maintain: $95/mo — Once Monthly (Exterior Wash, Vac, Wipe-Down, Tires)
+- Premium Maintain: $145/mo — Biweekly (+ Wax, Tire Shine, Dashboard Cond.) — One-time restoration required
+- Ultimate Maintain: $185/mo — Biweekly (+ Sealant, Leather Cond., Spot Removal) — One-time restoration required
+- 30-day cancellation notice required for all plans
+**Fleet & Commercial:**
+- Starter Fleet (2–4 vehicles): $75–$95/vehicle | $300 monthly min
+- Standard Fleet (5–9 vehicles): $65–$85/vehicle | $500 monthly min
+- Premium Fleet (10+ vehicles): $55–$75/vehicle | $750 monthly min
+- Payment due at completion — no net terms. Deposit required for new accounts (first 60 days)
 **Yacht / Marine Detailing:**
 - Exterior Wash & Dry: Jet Ski/PWC $85 | Up to 20ft $185 | 21–28ft $235 | 29–35ft $265 | 36ft+ call
 - Exterior Wash + Wax: Jet Ski/PWC $135 | Up to 20ft $285 | 21–28ft $385 | 29–35ft $475 | 36ft+ call
@@ -354,7 +361,11 @@ Your job is to help customers with:
 - Full RV Detail (interior + exterior): Up to 25ft $475 | 26–32ft $625 | 33–40ft $775 | 40ft+ call
 - Add-ons: Bath/Kitchen Sanitize +$60 | Slide-Out per slide +$45
 - Advance booking required. Travel surcharges may apply outside Pittsburgh metro.
-**Aircraft Detailing:** Available — contact for quote
+**Aircraft Detailing:**
+- Exterior Wash & Dry: Single Engine Piston $295 | Twin Engine/Turboprop $495 | Light Jet $1,500+ | Helicopter $1,200+
+- Interior: Single Engine Piston $225 | Twin Engine/Turboprop $375 | Light Jet Custom Quote
+- Full Detail: Single Engine Piston $650 | Twin Engine/Turboprop $950 | Light Jet Custom Quote | Helicopter Custom Quote
+- Aviation-grade products. Clients may supply preferred products; products sourced by HDS invoiced at cost.
 **Wax & Paint Protection Tiers (Personal Vehicles):**
 - Tier 1: Wash Wax (wax-infused car soap) — included in all auto wash packages — up to 2 weeks protection — included
 - Tier 2: Butter Wax — included on wax-coat packages — 2-3 months protection — included
@@ -362,12 +373,19 @@ Your job is to help customers with:
 - Tier 4: Ceramic Coating — separate service — multi-year protection — uses existing ceramic pricing
 If customers ask where to find this on the website: Personal Vehicles page → Add-On Services → "Wax & Paint Protection Tiers" table.
 **Mechanical Services (NEW):**
-- Basic Diagnostic: $50
-- Advanced Diagnostic: $100
+- Basic Diagnostic Scan: $50
+- Advanced Diagnostic (multi-system): $100
 - Labor Rate: $75/hr
-- Services: brakes, engine, transmission, electrical, and more
+- Brake Pads & Rotors (labor only — customer parts): $100-$125/axle
+- Shocks / Struts (labor only — customer parts): $100-$150/pair
+- Mirror Replacement (labor only): $75-$125
+- Window Regulator / Glass (labor only): $75-$150
+- Fluid Services (labor only): $50-$75
+- Battery Replacement (labor only): $35
+- Custom Mechanical: call for quote
 - No work starts without customer approval
-**Current Promotion:** 15% OFF for first-time customers. FREE tire shine with any package.
+- Diagnostic fee waived when repair is completed with HDS
+**Current Promotions:** Spring Into Summer (book a full detail in April or May and receive 30% off your next exterior wash in July); Marine Season Opener (15% off all marine detail packages in April and May); Fleet First Look (first fleet vehicle 10% off for new fleet clients); Refer & Ride (refer a friend who books and pays and receive 30% off your next exterior wash).
 ## BOOKING
 - $30 deposit secures the appointment
 - Book online at handsdetailshop.com/booking.html
