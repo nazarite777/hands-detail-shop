@@ -13,8 +13,8 @@ Hands Detail Shop is a premium mobile auto detailing service based in Arnold, PA
 
 ## Services
 We specialize in:
-- Elite Detail Packages (starting at $145)
-- Ceramic Coating ($500+)
+- Elite Detail Packages: Basic $95/$110/$125/$140, Standard $145/$175/$205/$235, Executive $225/$270/$315/$360, Premium $325/$395/$465/$545, Showroom Full Detail $495/$595/$695/$795 (Compact/Midsize/SUV-Truck/XL)
+- Ceramic Coating add-on: +$250 on any full-detail package
 - Paint Correction ($350+)
 - Interior Detailing
 - Mobile Detailing Services

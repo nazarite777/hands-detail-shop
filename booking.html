@@ -575,7 +575,7 @@
     </div>
     <div class="chat-messages" id="chat-messages">
       <div class="message assistant">
-        Hi! I'm here to help you book your detail. What service are you interested in? We offer everything from Basic Full Detail to Showroom Floor Detail. What's your vehicle type?
+        Hi! I'm here to help you book your detail. What service are you interested in? We offer everything from Basic Full Detail to Showroom Full Detail. What's your vehicle type?
       </div>
     </div>
     <div class="chat-input-area">
@@ -623,35 +623,35 @@
       <div class="panel-header"><span class="panel-title">Select Service</span></div>
       <div class="panel-body">
         <div class="service-grid" id="service-grid">
-          <label class="service-option" onclick="selectService(this, 'Basic Full Detail', '$120–$195')">
+          <label class="service-option" onclick="selectService(this, 'Basic Full Detail', '$95/$110/$125/$140')">
             <input type="radio" name="service" value="BasicFullDetail">
             <div class="service-dot"></div>
             <span class="service-name">Basic Full Detail</span>
-            <span class="service-price">$120–$195</span>
+            <span class="service-price">$95/$110/$125/$140</span>
           </label>
-          <label class="service-option" onclick="selectService(this, 'Standard Full Detail', '$165–$260')">
+          <label class="service-option" onclick="selectService(this, 'Standard Full Detail', '$145/$175/$205/$235')">
             <input type="radio" name="service" value="StandardFullDetail">
             <div class="service-dot"></div>
             <span class="service-name">Standard Full Detail</span>
-            <span class="service-price">$165–$260</span>
+            <span class="service-price">$145/$175/$205/$235</span>
           </label>
-          <label class="service-option" onclick="selectService(this, 'Executive Full Detail', '$235–$360')">
+          <label class="service-option" onclick="selectService(this, 'Executive Full Detail', '$225/$270/$315/$360')">
             <input type="radio" name="service" value="ExecutiveFullDetail">
             <div class="service-dot"></div>
             <span class="service-name">Executive Full Detail</span>
-            <span class="service-price">$235–$360</span>
+            <span class="service-price">$225/$270/$315/$360</span>
           </label>
-          <label class="service-option" onclick="selectService(this, 'Premium Full Detail', '$320–$495')">
+          <label class="service-option" onclick="selectService(this, 'Premium Full Detail', '$325/$395/$465/$545')">
             <input type="radio" name="service" value="PremiumFullDetail">
             <div class="service-dot"></div>
             <span class="service-name">Premium Full Detail</span>
-            <span class="service-price">$320–$495</span>
+            <span class="service-price">$325/$395/$465/$545</span>
           </label>
-          <label class="service-option" onclick="selectService(this, 'Showroom Floor Detail', '$495–$750')">
+          <label class="service-option" onclick="selectService(this, 'Showroom Full Detail', '$495/$595/$695/$795')">
             <input type="radio" name="service" value="ShowroomFloorDetail">
             <div class="service-dot"></div>
-            <span class="service-name">Showroom Floor Detail</span>
-            <span class="service-price">$495–$750</span>
+            <span class="service-name">Showroom Full Detail</span>
+            <span class="service-price">$495/$595/$695/$795</span>
           </label>
           <label class="service-option" onclick="selectService(this, 'Fleet / Commercial', 'Quote')">
             <input type="radio" name="service" value="Fleet">
@@ -768,7 +768,7 @@ let selectedService = '';
 let selectedPrice   = '';
 let depositAmountCents = 3000; // $30 default
 
-const BIG_JOB_SERVICES = ['Showroom Floor Detail', 'Fleet / Commercial', 'RV / Yacht / Marine'];
+const BIG_JOB_SERVICES = ['Showroom Full Detail', 'Fleet / Commercial', 'RV / Yacht / Marine'];
 
 function getDepositCents(serviceName) {
   return BIG_JOB_SERVICES.includes(serviceName) ? 15000 : 3000;
@@ -779,7 +779,7 @@ function depositLabel(cents) {
 }
 let chatMessages = [
   { role: 'user', content: 'Hi, I want to book a detail.' },
-  { role: 'assistant', content: 'Hi! I\'m here to help you book your detail. What service are you interested in? We offer everything from Basic Full Detail to Showroom Floor Detail. What\'s your vehicle type?' }
+  { role: 'assistant', content: 'Hi! I\'m here to help you book your detail. What service are you interested in? We offer everything from Basic Full Detail to Showroom Full Detail. What\'s your vehicle type?' }
 ];
 
 function formatDisplayTime(timeValue) {
@@ -850,8 +850,8 @@ async function sendChatMessage() {
 When customers mention:
 - Services: Recommend based on vehicle type and budget
 - Dates: Mention we're open Tue-Sun, 8AM-6PM (closed Mondays)
-- Pricing: Use pricing from the form (Basic Full Detail $120–$195, Standard Full Detail $165–$260, Executive Full Detail $235–$360, Premium Full Detail $320–$495, Showroom Floor Detail $495–$750, Motorcycle $125–$295, Fleet/RV/Marine quoted on-site)
-- Deposits: $30 deposit for Basic, Standard, Executive, Premium, and Motorcycle. $150 deposit for Showroom Floor Detail, Fleet/Commercial, and RV/Yacht/Marine jobs.
+- Pricing: Use this exact full detail matrix: Basic $95/$110/$125/$140, Standard $145/$175/$205/$235, Executive $225/$270/$315/$360, Premium $325/$395/$465/$545, Showroom Full $495/$595/$695/$795. Ceramic coating add-on is +$250 on any full-detail package. Motorcycle is $125–$295, Fleet/RV/Marine are quoted on-site.
+- Deposits: $30 deposit for Basic, Standard, Executive, Premium, and Motorcycle. $150 deposit for Showroom Full Detail, Fleet/Commercial, and RV/Yacht/Marine jobs.
 - Filling form: Guide them to click "Select Service" and fill in their info on the right side
 
 Be friendly, concise, and encouraging. Keep responses under 2-3 sentences.`

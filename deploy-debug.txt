@@ -1,0 +1,270 @@
+﻿[2026-04-24T04:57:40.922Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[2026-04-24T04:57:40.923Z] > authorizing via signed-in user (edenconsciousnesssdt@gmail.com)
+[2026-04-24T04:57:40.923Z] [iam] checking project hands-detail for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[2026-04-24T04:57:40.925Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:40.925Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:40.927Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions [none]
+[2026-04-24T04:57:40.927Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions  x-goog-user-project=hands-detail
+[2026-04-24T04:57:40.927Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[2026-04-24T04:57:41.218Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions 200
+[2026-04-24T04:57:41.218Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[2026-04-24T04:57:41.219Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:41.220Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:41.220Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/hands-detail/serviceAccounts/hands-detail@appspot.gserviceaccount.com:testIamPermissions [none]
+[2026-04-24T04:57:41.220Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/hands-detail/serviceAccounts/hands-detail@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[2026-04-24T04:57:41.410Z] <<< [apiv2][status] POST https://iam.googleapis.com/v1/projects/hands-detail/serviceAccounts/hands-detail@appspot.gserviceaccount.com:testIamPermissions 200
+[2026-04-24T04:57:41.411Z] <<< [apiv2][body] POST https://iam.googleapis.com/v1/projects/hands-detail/serviceAccounts/hands-detail@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+
+=== Deploying to 'hands-detail'...
+
+i  deploying functions 
+[2026-04-24T04:57:41.419Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:41.420Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:41.420Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail [none]
+[2026-04-24T04:57:41.555Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail 200
+[2026-04-24T04:57:41.556Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail {"projectNumber":"493627703438","projectId":"hands-detail","lifecycleState":"ACTIVE","name":"Hands Detail Shop","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-02-19T00:07:18.165037Z"}
+i  functions: preparing codebase default for deployment 
+i  functions: ensuring required API cloudfunctions.googleapis.com is enabled... 
+i  functions: ensuring required API cloudbuild.googleapis.com is enabled... 
+i  artifactregistry: ensuring required API artifactregistry.googleapis.com is enabled... 
+[2026-04-24T04:57:41.566Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:41.567Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:41.567Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/hands-detail/adminSdkConfig [none]
+[2026-04-24T04:57:41.883Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/hands-detail/adminSdkConfig 200
+[2026-04-24T04:57:41.884Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/hands-detail/adminSdkConfig {"projectId":"hands-detail","storageBucket":"hands-detail.firebasestorage.app"}
+[2026-04-24T04:57:41.886Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:41.887Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:41.887Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/hands-detail/configs [none]
+[2026-04-24T04:57:42.147Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/hands-detail/configs 200
+[2026-04-24T04:57:42.147Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/hands-detail/configs {}
+[2026-04-24T04:57:42.151Z] Validating nodejs source
+!  functions: package.json indicates an outdated version of firebase-functions. Please upgrade using npm install --save firebase-functions@latest in your functions directory. 
+!  functions: Please note that there will be breaking changes when you upgrade. 
+[2026-04-24T04:57:43.754Z] > [functions] package.json contents: {
+  "name": "hands-detail-functions",
+  "description": "Cloud functions for Hands Detail Shop",
+  "version": "1.0.1",
+  "private": true,
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^5.0.1",
+    "cors": "^2.8.5",
+    "square": "^38.0.0",
+    "nodemailer": "^6.9.0"
+  },
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "shell": "firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  }
+}
+[2026-04-24T04:57:43.754Z] Building nodejs source
+i  functions: Loading and analyzing source code for codebase default to determine what to deploy 
+[2026-04-24T04:57:43.755Z] Could not find functions.yaml. Must use http discovery
+[2026-04-24T04:57:43.766Z] Found firebase-functions binary at 'C:\Users\Nazir El\Documents\GitHub\hands-detail-shop\functions\node_modules\.bin\firebase-functions'
+Serving at port 8824
+
+≡ƒÜÇ Claude AI Cloud Function loaded
+
+[2026-04-24T04:57:44.453Z] Got response from /__/functions.yaml {"endpoints":{"claudeAI":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"ANTHROPIC_API_KEY"}],"httpsTrigger":{},"entryPoint":"claudeAI"},"claudeChat":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"ANTHROPIC_API_KEY"}],"httpsTrigger":{},"entryPoint":"claudeChat"},"processBooking":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"SQUARE_ACCESS_TOKEN"},{"key":"GMAIL_PASSWORD"},{"key":"GOOGLE_API_KEY"}],"httpsTrigger":{},"entryPoint":"processBooking"},"submitReview":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"GMAIL_PASSWORD"}],"httpsTrigger":{},"entryPoint":"submitReview"},"submitContact":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"GMAIL_PASSWORD"}],"httpsTrigger":{},"entryPoint":"submitContact"},"processGiftCertificate":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"SQUARE_ACCESS_TOKEN"},{"key":"GMAIL_PASSWORD"}],"httpsTrigger":{},"entryPoint":"processGiftCertificate"},"processMembership":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"SQUARE_ACCESS_TOKEN"},{"key":"GMAIL_PASSWORD"}],"httpsTrigger":{},"entryPoint":"processMembership"},"getBookings":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"httpsTrigger":{},"entryPoint":"getBookings"},"addTestBookings":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"httpsTrigger":{},"entryPoint":"addTestBookings"}},"specVersion":"v1alpha1","requiredAPIs":[],"extensions":{}}
+i  extensions: ensuring required API firebaseextensions.googleapis.com is enabled... 
+[2026-04-24T04:57:48.563Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[2026-04-24T04:57:48.564Z] > authorizing via signed-in user (edenconsciousnesssdt@gmail.com)
+[2026-04-24T04:57:48.564Z] [iam] checking project hands-detail for permissions ["firebase.projects.get","firebaseextensions.instances.list"]
+[2026-04-24T04:57:48.565Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:48.566Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:48.566Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions [none]
+[2026-04-24T04:57:48.566Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions  x-goog-user-project=hands-detail
+[2026-04-24T04:57:48.567Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions {"permissions":["firebase.projects.get","firebaseextensions.instances.list"]}
+[2026-04-24T04:57:48.841Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions 200
+[2026-04-24T04:57:48.842Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail:testIamPermissions {"permissions":["firebase.projects.get","firebaseextensions.instances.list"]}
+[2026-04-24T04:57:48.844Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:48.844Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:48.845Z] >>> [apiv2][query] GET https://firebaseextensions.googleapis.com/v1beta/projects/hands-detail/instances pageSize=100&pageToken=
+[2026-04-24T04:57:49.192Z] <<< [apiv2][status] GET https://firebaseextensions.googleapis.com/v1beta/projects/hands-detail/instances 200
+[2026-04-24T04:57:49.192Z] <<< [apiv2][body] GET https://firebaseextensions.googleapis.com/v1beta/projects/hands-detail/instances {}
+i  functions: preparing functions directory for uploading... 
+i  functions: packaged C:\Users\Nazir El\Documents\GitHub\hands-detail-shop\functions (48.38 KB) for uploading 
+[2026-04-24T04:57:49.272Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:49.273Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:49.273Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/-/functions [none]
+[2026-04-24T04:57:49.876Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/-/functions 200
+[2026-04-24T04:57:49.877Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/-/functions {"functions":[{"name":"projects/hands-detail/locations/us-central1/functions/submitReview","httpsTrigger":{"url":"https://us-central1-hands-detail.cloudfunctions.net/submitReview","securityLevel":"SECURE_ALWAYS"},"status":"ACTIVE","entryPoint":"submitReview","timeout":"60s","availableMemoryMb":256,"serviceAccountEmail":"hands-detail@appspot.gserviceaccount.com","updateTime":"2026-04-24T03:31:47.835Z","versionId":"4","labels":{"deployment-tool":"cli-firebase","firebase-functions-hash":"ab62df1c64c35a4fa5d4a7a8e13e54624e9348ac"},"sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/66a496d4-8bde-41f5-b169-7db98216000a.zip","environmentVariables":{"GMAIL_EMAIL":"NazirEl@handsdetailshop.com","SQUARE_LOCATION_ID":"LNRB5GT2CFVJR","GOOGLE_CALENDAR_ID":"NazirEl@handsdetail.com","FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/submitReview"},"runtime":"nodejs22","ingressSettings":"ALLOW_ALL","buildId":"00f547ee-d182-4e97-b229-4ffd8d2deb66","buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"secretEnvironmentVariables":[{"key":"GMAIL_PASSWORD","projectId":"493627703438","secret":"GMAIL_PASSWORD","version":"1"}],"buildName":"projects/493627703438/locations/us-central1/builds/00f547ee-d182-4e97-b229-4ffd8d2deb66","dockerRegistry":"ARTIFACT_REGISTRY","automaticUpdatePolicy":{},"buildServiceAccount":"projects/hands-detail/serviceAccounts/493627703438-compute@developer.gserviceaccount.com","satisfiesPzi":true},{"name":"projects/hands-detail/locations/us-central1/functions/submitContact","httpsTrigger":{"url":"https://us-central1-hands-detail.cloudfunctions.net/submitContact","securityLevel":"SECURE_ALWAYS"},"status":"ACTIVE","entryPoint":"submitContact","timeout":"60s","availableMemoryMb":256,"serviceAccountEmail":"hands-detail@appspot.gserviceaccount.com","updateTime":"2026-04-24T03:31:49.504Z","versionId":"3","labels":{"deployment-tool":"cli-firebase","firebase-functions-hash":"ab62df1c64c35a4fa5d4a7a8e13e54624e9348ac"},"sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/66a496d4-8bde-41f5-b169-7db98216000a.zip","environmentVariables":{"GMAIL_EMAIL":"NazirEl@handsdetailshop.com","SQUARE_LOCATION_ID":"LNRB5GT2CFVJR","GOOGLE_CALENDAR_ID":"NazirEl@handsdetail.com","FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/submitContact"},"runtime":"nodejs22","ingressSettings":"ALLOW_ALL","buildId":"00f547ee-d182-4e97-b229-4ffd8d2deb66","buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"secretEnvironmentVariables":[{"key":"GMAIL_PASSWORD","projectId":"493627703438","secret":"GMAIL_PASSWORD","version":"1"}],"buildName":"projects/493627703438/locations/us-central1/builds/00f547ee-d182-4e97-b229-4ffd8d2deb66","dockerRegistry":"ARTIFACT_REGISTRY","automaticUpdatePolicy":{},"buildServiceAccount":"projects/hands-detail/serviceAccounts/493627703438-compute@developer.gserviceaccount.com","satisfiesPzi":true},{"name":"projects/hands-detail/locations/us-central1/functions/getBookings","httpsTrigger":{"url":"https://us-central1-hands-detail.cloudfunctions.net/getBookings","securityLevel":"SECURE_ALWAYS"},"status":"ACTIVE","entryPoint":"getBookings","timeout":"60s","availableMemoryMb":256,"serviceAccountEmail":"hands-detail@appspot.gserviceaccount.com","updateTime":"2026-04-24T04:07:23.682476709Z","versionId":"2","labels":{"deployment-tool":"cli-firebase","firebase-functions-hash":"fdee1f30db7453253fb8156226208efb3c6b88fd"},"sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/0ee135b4-5593-4732-a114-94068b16d9e9.zip","environmentVariables":{"FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/getBookings"},"runtime":"nodejs22","ingressSettings":"ALLOW_ALL","buildId":"48fcc440-e396-4c5b-a5e6-bcc928267cc2","buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"buildName":"projects/493627703438/locations/us-central1/builds/48fcc440-e396-4c5b-a5e6-bcc928267cc2","dockerRegistry":"ARTIFACT_REGISTRY","automaticUpdatePolicy":{},"buildServiceAccount":"projects/hands-detail/serviceAccounts/493627703438-compute@developer.gserviceaccount.com","satisfiesPzi":true},{"name":"projects/hands-detail/locations/us-central1/functions/processMembership","httpsTrigger":{"url":"https://us-central1-hands-detail.cloudfunctions.net/processMembership","securityLevel":"SECURE_ALWAYS"},"status":"ACTIVE","entryPoint":"processMembership","timeout":"60s","availableMemoryMb":256,"serviceAccountEmail":"hands-detail@appspot.gserviceaccount.com","updateTime":"2026-04-24T03:31:40.098131122Z","versionId":"1","labels":{"firebase-functions-hash":"6079084bbdb1901c763535a1c889f1552b20813a","deployment-tool":"cli-firebase"},"sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/66a496d4-8bde-41f5-b169-7db98216000a.zip","environmentVariables":{"FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/processMembership"},"runtime":"nodejs22","ingressSettings":"ALLOW_ALL","buildId":"00f547ee-d182-4e97-b229-4ffd8d2deb66","buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"secretEnvironmentVariables":[{"key":"SQUARE_ACCESS_TOKEN","projectId":"493627703438","secret":"SQUARE_ACCESS_TOKEN","version":"2"},{"key":"GMAIL_PASSWORD","projectId":"493627703438","secret":"GMAIL_PASSWORD","version":"1"}],"buildName":"projects/493627703438/locations/us-central1/builds/00f547ee-d182-4e97-b229-4ffd8d2deb66","dockerRegistry":"ARTIFACT_REGISTRY","automaticUpdatePolicy":{},"buildServiceAccount":"projects/hands-detail/serviceAccounts/493627703438-compute@developer.gserviceaccount.com","satisfiesPzi":true},{"name":"projects/hands-detail/locations/us-central1/functions/addTestBookings","httpsTrigger":{"url":"https://us-central1-hands-detail.cloudfunctions.net/addTestBookings","securityLevel":"SECURE_ALWAYS"},"status":"ACTIVE","entryPoint":"addTestBookings","timeout":"60s","availableMemoryMb":256,"serviceAccountEmail":"hands-detail@appspot.gserviceaccount.com","updateTime":"2026-04-24T04:07:24.506200755Z","versionId":"2","labels":{"deployment-tool":"cli-firebase","firebase-functions-hash":"fdee1f30db7453253fb8156226208efb3c6b88fd"},"sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/0ee135b4-5593-4732-a114-94068b16d9e9.zip","environmentVariables":{"FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/addTestBookings"},"runtime":"nodejs22","ingressSettings":"ALLOW_ALL","buildId":"48fcc440-e396-4c5b-a5e6-bcc928267cc2","buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"buildName":"projects/493627703438/locations/us-central1/builds/48fcc440-e396-4c5b-a5e6-bcc928267cc2","dockerRegistry":"ARTIFACT_REGISTRY","automaticUpdatePolicy":{},"buildServiceAccount":"projects/hands-detail/serviceAccounts/493627703438-compute@developer.gserviceaccount.com","satisfiesPzi":true},{"name":"projects/hands-detail/locations/us-central1/functions/processGiftCertificate","httpsTrigger":{"url":"https://us-central1-hands-detail.cloudfunctions.net/processGiftCertificate","securityLevel":"SECURE_ALWAYS"},"status":"ACTIVE","entryPoint":"processGiftCertificate","timeout":"60s","availableMemoryMb":256,"serviceAccountEmail":"hands-detail@appspot.gserviceaccount.com","updateTime":"2026-04-24T03:31:40.811781179Z","versionId":"1","labels":{"deployment-tool":"cli-firebase","firebase-functions-hash":"6079084bbdb1901c763535a1c889f1552b20813a"},"sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/66a496d4-8bde-41f5-b169-7db98216000a.zip","environmentVariables":{"FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/processGiftCertificate"},"runtime":"nodejs22","ingressSettings":"ALLOW_ALL","buildId":"00f547ee-d182-4e97-b229-4ffd8d2deb66","buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"secretEnvironmentVariables":[{"key":"SQUARE_ACCESS_TOKEN","projectId":"493627703438","secret":"SQUARE_ACCESS_TOKEN","version":"2"},{"key":"GMAIL_PASSWORD","projectId":"493627703438","secret":"GMAIL_PASSWORD","version":"1"}],"buildName":"projects/493627703438/locations/us-central1/builds/00f547ee-d182-4e97-b229-4ffd8d2deb66","dockerRegistry":"ARTIFACT_REGISTRY","automaticUpdatePolicy":{},"buildServiceAccount":"projects/hands-detail/serviceAccounts/493627703438-compute@developer.gserviceaccount.com","satisfiesPzi":true},{"name":"projects/hands-detail/locations/us-central1/functions/claudeChat","httpsTrigger":{"url":"https://us-central1-hands-detail.cloudfunctions.net/claudeChat","securityLevel":"SECURE_ALWAYS"},"status":"ACTIVE","entryPoint":"claudeChat","timeout":"60s","availableMemoryMb":256,"serviceAccountEmail":"hands-detail@appspot.gserviceaccount.com","updateTime":"2026-04-24T03:31:48.976Z","versionId":"30","labels":{"deployment-tool":"cli-firebase","firebase-functions-hash":"ec3c67797cfa74282930979b1dda095b89cea927"},"sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/66a496d4-8bde-41f5-b169-7db98216000a.zip","environmentVariables":{"GMAIL_EMAIL":"NazirEl@handsdetailshop.com","SQUARE_LOCATION_ID":"LNRB5GT2CFVJR","GOOGLE_CALENDAR_ID":"NazirEl@handsdetail.com","FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/claudeChat"},"runtime":"nodejs22","ingressSettings":"ALLOW_ALL","buildId":"00f547ee-d182-4e97-b229-4ffd8d2deb66","buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"secretEnvironmentVariables":[{"key":"ANTHROPIC_API_KEY","projectId":"493627703438","secret":"ANTHROPIC_API_KEY","version":"2"}],"buildName":"projects/493627703438/locations/us-central1/builds/00f547ee-d182-4e97-b229-4ffd8d2deb66","dockerRegistry":"ARTIFACT_REGISTRY","automaticUpdatePolicy":{},"buildServiceAccount":"projects/hands-detail/serviceAccounts/493627703438-compute@developer.gserviceaccount.com","satisfiesPzi":true},{"name":"projects/hands-detail/locations/us-central1/functions/claudeAI","httpsTrigger":{"url":"https://us-central1-hands-detail.cloudfunctions.net/claudeAI","securityLevel":"SECURE_ALWAYS"},"status":"ACTIVE","entryPoint":"claudeAI","timeout":"60s","availableMemoryMb":256,"serviceAccountEmail":"hands-detail@appspot.gserviceaccount.com","updateTime":"2026-04-24T03:53:30.663Z","versionId":"38","labels":{"deployment-tool":"cli-firebase","firebase-functions-hash":"5b13f20608b9a59b199d78d9a58d769681d7b911"},"sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/3b8757ef-b755-41ab-81ca-2883309d13ee.zip","environmentVariables":{"GMAIL_EMAIL":"NazirEl@handsdetailshop.com","SQUARE_LOCATION_ID":"LNRB5GT2CFVJR","GOOGLE_CALENDAR_ID":"NazirEl@handsdetail.com","FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/claudeAI"},"runtime":"nodejs22","ingressSettings":"ALLOW_ALL","buildId":"9b9f75a1-2279-4e07-a89d-3ab857314b73","buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"secretEnvironmentVariables":[{"key":"ANTHROPIC_API_KEY","projectId":"493627703438","secret":"ANTHROPIC_API_KEY","version":"2"}],"buildName":"projects/493627703438/locations/us-central1/builds/9b9f75a1-2279-4e07-a89d-3ab857314b73","dockerRegistry":"ARTIFACT_REGISTRY","automaticUpdatePolicy":{},"buildServiceAccount":"projects/hands-detail/serviceAccounts/493627703438-compute@developer.gserviceaccount.com","satisfiesPzi":true},{"name":"projects/hands-detail/locations/us-central1/functions/processBooking","httpsTrigger":{"url":"https://us-central1-hands-detail.cloudfunctions.net/processBooking","securityLevel":"SECURE_ALWAYS"},"status":"ACTIVE","entryPoint":"processBooking","timeout":"60s","availableMemoryMb":256,"serviceAccountEmail":"hands-detail@appspot.gserviceaccount.com","updateTime":"2026-04-24T04:57:07.916Z","versionId":"28","labels":{"deployment-tool":"cli-firebase","firebase-functions-hash":"2ee320b3caf04a84a0ca5a3a818bc12c045e0887"},"sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/2b9803f4-9fa1-4234-8a18-575ac1490a21.zip","environmentVariables":{"GMAIL_EMAIL":"NazirEl@handsdetailshop.com","SQUARE_LOCATION_ID":"LNRB5GT2CFVJR","GOOGLE_CALENDAR_ID":"NazirEl@handsdetail.com","FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/processBooking"},"runtime":"nodejs22","ingressSettings":"ALLOW_ALL","buildId":"f43c7c1f-c0bd-41bb-8598-5e553c25dcfd","buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"secretEnvironmentVariables":[{"key":"SQUARE_ACCESS_TOKEN","projectId":"493627703438","secret":"SQUARE_ACCESS_TOKEN","version":"2"},{"key":"GMAIL_PASSWORD","projectId":"493627703438","secret":"GMAIL_PASSWORD","version":"1"},{"key":"GOOGLE_API_KEY","projectId":"493627703438","secret":"GOOGLE_API_KEY","version":"1"}],"buildName":"projects/493627703438/locations/us-central1/builds/f43c7c1f-c0bd-41bb-8598-5e553c25dcfd","dockerRegistry":"ARTIFACT_REGISTRY","automaticUpdatePolicy":{},"buildServiceAccount":"projects/hands-detail/serviceAccounts/493627703438-compute@developer.gserviceaccount.com","satisfiesPzi":true}]}
+[2026-04-24T04:57:49.884Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:49.885Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:49.885Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/hands-detail/locations/-/functions filter=environment%3D%22GEN_2%22
+[2026-04-24T04:57:50.496Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/hands-detail/locations/-/functions 200
+[2026-04-24T04:57:50.496Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/hands-detail/locations/-/functions {}
+i  functions: ensuring required API secretmanager.googleapis.com is enabled... 
+[2026-04-24T04:57:50.518Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.518Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.519Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.519Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.519Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.520Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.525Z] >>> [apiv2][query] GET https://secretmanager.googleapis.com/v1/projects/hands-detail/secrets/SQUARE_ACCESS_TOKEN/versions/latest [none]
+[2026-04-24T04:57:50.530Z] >>> [apiv2][query] GET https://secretmanager.googleapis.com/v1/projects/hands-detail/secrets/GMAIL_PASSWORD/versions/latest [none]
+[2026-04-24T04:57:50.534Z] >>> [apiv2][query] GET https://secretmanager.googleapis.com/v1/projects/hands-detail/secrets/GOOGLE_API_KEY/versions/latest [none]
+[2026-04-24T04:57:50.759Z] <<< [apiv2][status] GET https://secretmanager.googleapis.com/v1/projects/hands-detail/secrets/GMAIL_PASSWORD/versions/latest 200
+[2026-04-24T04:57:50.760Z] <<< [apiv2][body] GET https://secretmanager.googleapis.com/v1/projects/hands-detail/secrets/GMAIL_PASSWORD/versions/latest {"name":"projects/493627703438/secrets/GMAIL_PASSWORD/versions/1","createTime":"2026-04-18T09:21:14.237264Z","state":"ENABLED","replicationStatus":{"automatic":{}},"etag":"\"164fb896497550\""}
+[2026-04-24T04:57:50.762Z] Resolved secret version of GMAIL_PASSWORD to 1.
+[2026-04-24T04:57:50.764Z] <<< [apiv2][status] GET https://secretmanager.googleapis.com/v1/projects/hands-detail/secrets/SQUARE_ACCESS_TOKEN/versions/latest 200
+[2026-04-24T04:57:50.765Z] <<< [apiv2][body] GET https://secretmanager.googleapis.com/v1/projects/hands-detail/secrets/SQUARE_ACCESS_TOKEN/versions/latest {"name":"projects/493627703438/secrets/SQUARE_ACCESS_TOKEN/versions/2","createTime":"2026-04-24T03:23:11.306733Z","state":"ENABLED","replicationStatus":{"automatic":{}},"etag":"\"16502c48da33ed\""}
+[2026-04-24T04:57:50.766Z] Resolved secret version of SQUARE_ACCESS_TOKEN to 2.
+[2026-04-24T04:57:50.793Z] <<< [apiv2][status] GET https://secretmanager.googleapis.com/v1/projects/hands-detail/secrets/GOOGLE_API_KEY/versions/latest 200
+[2026-04-24T04:57:50.793Z] <<< [apiv2][body] GET https://secretmanager.googleapis.com/v1/projects/hands-detail/secrets/GOOGLE_API_KEY/versions/latest {"name":"projects/493627703438/secrets/GOOGLE_API_KEY/versions/1","createTime":"2026-04-18T09:21:19.635908Z","state":"ENABLED","replicationStatus":{"automatic":{}},"etag":"\"164fb8969bd5c4\""}
+[2026-04-24T04:57:50.794Z] Resolved secret version of GOOGLE_API_KEY to 1.
+[2026-04-24T04:57:50.798Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.799Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.799Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail [none]
+[2026-04-24T04:57:50.925Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail 200
+[2026-04-24T04:57:50.926Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/hands-detail {"projectNumber":"493627703438","projectId":"hands-detail","lifecycleState":"ACTIVE","name":"Hands Detail Shop","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-02-19T00:07:18.165037Z"}
+[2026-04-24T04:57:50.934Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.934Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:50.935Z] >>> [apiv2][query] GET https://cloudbilling.googleapis.com/v1/projects/hands-detail/billingInfo [none]
+[2026-04-24T04:57:51.185Z] <<< [apiv2][status] GET https://cloudbilling.googleapis.com/v1/projects/hands-detail/billingInfo 200
+[2026-04-24T04:57:51.186Z] <<< [apiv2][body] GET https://cloudbilling.googleapis.com/v1/projects/hands-detail/billingInfo {"name":"projects/hands-detail/billingInfo","projectId":"hands-detail","billingAccountName":"billingAccounts/0149C9-675F4A-D658C1","billingEnabled":true}
+[2026-04-24T04:57:51.194Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:51.194Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:51.195Z] >>> [apiv2][query] POST https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/us-central1/functions:generateUploadUrl [none]
+[2026-04-24T04:57:51.196Z] >>> [apiv2][body] POST https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/us-central1/functions:generateUploadUrl {}
+[2026-04-24T04:57:51.692Z] <<< [apiv2][status] POST https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/us-central1/functions:generateUploadUrl 200
+[2026-04-24T04:57:51.692Z] <<< [apiv2][body] POST https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/us-central1/functions:generateUploadUrl {"uploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/84a44519-b9a4-4621-9804-9e6fe95113c3.zip?GoogleAccessId=service-493627703438@gcf-admin-robot.iam.gserviceaccount.com&Expires=1777008471&Signature=lRIkFJmOP6SMDvMVC52ESFWfgUNNidp7tIdlW3jPnRaxLW4%2BF30wY%2BwsJ7bWCmTi3GREvsZfh7MbNwflEFZmsn0XXjJ7donKKbXJ%2B%2B75iOQRZd%2BNWP8MpdVR7K86q%2FZhEc1vhyotv0ZObdyy4AIxFxt9PHgLGKttb75Ri6q0wyhWlMOS7%2BmL6X95%2FhYGOXSjk4uxLA4TUWhdfTdXnZBaVtPfIOVHw2fY5ilK5f0p43VV5x%2FXZssc3%2B%2FwO17y3aB0Fm4cJSTH9i4sB9Onx6nkau%2F62jGFLMRztf%2FlcqhdyPCNAblQSZQBwfJBTqhEvI0ZQlypP5ZN04SNO4FpftZ4qQ%3D%3D"}
+[2026-04-24T04:57:51.696Z] >>> [apiv2][query] PUT https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/84a44519-b9a4-4621-9804-9e6fe95113c3.zip GoogleAccessId=service-493627703438%40gcf-admin-robot.iam.gserviceaccount.com&Expires=1777008471&Signature=lRIkFJmOP6SMDvMVC52ESFWfgUNNidp7tIdlW3jPnRaxLW4%2BF30wY%2BwsJ7bWCmTi3GREvsZfh7MbNwflEFZmsn0XXjJ7donKKbXJ%2B%2B75iOQRZd%2BNWP8MpdVR7K86q%2FZhEc1vhyotv0ZObdyy4AIxFxt9PHgLGKttb75Ri6q0wyhWlMOS7%2BmL6X95%2FhYGOXSjk4uxLA4TUWhdfTdXnZBaVtPfIOVHw2fY5ilK5f0p43VV5x%2FXZssc3%2B%2FwO17y3aB0Fm4cJSTH9i4sB9Onx6nkau%2F62jGFLMRztf%2FlcqhdyPCNAblQSZQBwfJBTqhEvI0ZQlypP5ZN04SNO4FpftZ4qQ%3D%3D
+[2026-04-24T04:57:51.697Z] >>> [apiv2][body] PUT https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/84a44519-b9a4-4621-9804-9e6fe95113c3.zip [stream]
+[2026-04-24T04:57:52.066Z] <<< [apiv2][status] PUT https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/84a44519-b9a4-4621-9804-9e6fe95113c3.zip 200
+[2026-04-24T04:57:52.067Z] <<< [apiv2][body] PUT https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/84a44519-b9a4-4621-9804-9e6fe95113c3.zip [omitted]
++  functions: functions source uploaded successfully 
+i  functions: updating Node.js 22 (1st Gen) function processBooking(us-central1)... 
+[2026-04-24T04:57:52.086Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:52.086Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:52.088Z] >>> [apiv2][query] PATCH https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/us-central1/functions/processBooking updateMask=name%2CsourceUploadUrl%2CentryPoint%2Cruntime%2CdockerRegistry%2Clabels%2ChttpsTrigger.securityLevel%2CminInstances%2CmaxInstances%2CingressSettings%2CenvironmentVariables%2CsecretEnvironmentVariables%2CserviceAccountEmail%2CavailableMemoryMb%2Ctimeout%2CvpcConnector%2CvpcConnectorEgressSettings%2CsourceToken%2CbuildEnvironmentVariables
+[2026-04-24T04:57:52.090Z] >>> [apiv2][body] PATCH https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/us-central1/functions/processBooking {"name":"projects/hands-detail/locations/us-central1/functions/processBooking","sourceUploadUrl":"https://storage.googleapis.com/uploads-180524145819.us-central1.cloudfunctions.appspot.com/84a44519-b9a4-4621-9804-9e6fe95113c3.zip?GoogleAccessId=service-493627703438@gcf-admin-robot.iam.gserviceaccount.com&Expires=1777008471&Signature=lRIkFJmOP6SMDvMVC52ESFWfgUNNidp7tIdlW3jPnRaxLW4%2BF30wY%2BwsJ7bWCmTi3GREvsZfh7MbNwflEFZmsn0XXjJ7donKKbXJ%2B%2B75iOQRZd%2BNWP8MpdVR7K86q%2FZhEc1vhyotv0ZObdyy4AIxFxt9PHgLGKttb75Ri6q0wyhWlMOS7%2BmL6X95%2FhYGOXSjk4uxLA4TUWhdfTdXnZBaVtPfIOVHw2fY5ilK5f0p43VV5x%2FXZssc3%2B%2FwO17y3aB0Fm4cJSTH9i4sB9Onx6nkau%2F62jGFLMRztf%2FlcqhdyPCNAblQSZQBwfJBTqhEvI0ZQlypP5ZN04SNO4FpftZ4qQ%3D%3D","entryPoint":"processBooking","runtime":"nodejs22","dockerRegistry":"ARTIFACT_REGISTRY","labels":{"deployment-tool":"cli-firebase","firebase-functions-hash":"2ee320b3caf04a84a0ca5a3a818bc12c045e0887"},"httpsTrigger":{"securityLevel":"SECURE_ALWAYS"},"minInstances":null,"maxInstances":null,"ingressSettings":null,"environmentVariables":{"GMAIL_EMAIL":"NazirEl@handsdetailshop.com","SQUARE_LOCATION_ID":"LNRB5GT2CFVJR","GOOGLE_CALENDAR_ID":"NazirEl@handsdetail.com","FIREBASE_CONFIG":"{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}","GCLOUD_PROJECT":"hands-detail","EVENTARC_CLOUD_EVENT_SOURCE":"projects/hands-detail/locations/us-central1/functions/processBooking"},"secretEnvironmentVariables":[{"key":"SQUARE_ACCESS_TOKEN","secret":"SQUARE_ACCESS_TOKEN","projectId":"hands-detail","version":"2"},{"key":"GMAIL_PASSWORD","secret":"GMAIL_PASSWORD","projectId":"hands-detail","version":"1"},{"key":"GOOGLE_API_KEY","secret":"GOOGLE_API_KEY","projectId":"hands-detail","version":"1"}],"serviceAccountEmail":null,"availableMemoryMb":null,"timeout":null,"vpcConnector":null,"vpcConnectorEgressSettings":null,"buildEnvironmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""}}
+[2026-04-24T04:57:52.540Z] <<< [apiv2][status] PATCH https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/us-central1/functions/processBooking 400
+[2026-04-24T04:57:52.540Z] <<< [apiv2][body] PATCH https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/us-central1/functions/processBooking {"error":{"code":400,"message":"An operation on function processBooking in region us-central1 in project hands-detail is already in progress. Please try again later.","status":"FAILED_PRECONDITION"}}
+!  functions: failed to update function projects/hands-detail/locations/us-central1/functions/processBooking 
+Failed to update function projects/hands-detail/locations/us-central1/functions/processBooking
+!  functions: Deploys failed. Skipping deletes. 
+[2026-04-24T04:57:52.567Z] Total Function Deployment time: 467
+[2026-04-24T04:57:52.568Z] 1 Functions Deployed
+[2026-04-24T04:57:52.568Z] 1 Functions Errored
+[2026-04-24T04:57:52.568Z] 0 Function Deployments Aborted
+[2026-04-24T04:57:52.569Z] Average Function Deployment time: 465
+
+Functions deploy had errors with the following functions:
+	processBooking(us-central1)
+[2026-04-24T04:57:52.722Z] Not printing URL for HTTPS function. Typically this means it didn't match a filter or we failed deployment
+[2026-04-24T04:57:52.723Z] Not printing URL for HTTPS function. Typically this means it didn't match a filter or we failed deployment
+[2026-04-24T04:57:52.724Z] Not printing URL for HTTPS function. Typically this means it didn't match a filter or we failed deployment
+[2026-04-24T04:57:52.724Z] Not printing URL for HTTPS function. Typically this means it didn't match a filter or we failed deployment
+[2026-04-24T04:57:52.724Z] Not printing URL for HTTPS function. Typically this means it didn't match a filter or we failed deployment
+[2026-04-24T04:57:52.725Z] Not printing URL for HTTPS function. Typically this means it didn't match a filter or we failed deployment
+[2026-04-24T04:57:52.725Z] Not printing URL for HTTPS function. Typically this means it didn't match a filter or we failed deployment
+[2026-04-24T04:57:52.726Z] Not printing URL for HTTPS function. Typically this means it didn't match a filter or we failed deployment
+[2026-04-24T04:57:52.726Z] Not printing URL for HTTPS function. Typically this means it didn't match a filter or we failed deployment
+[2026-04-24T04:57:52.729Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:52.730Z] Checked if tokens are valid: true, expires at: 1777009064043
+[2026-04-24T04:57:52.730Z] >>> [apiv2][query] GET https://artifactregistry.googleapis.com/v1/projects/hands-detail/locations/us-central1/repositories/gcf-artifacts [none]
+[2026-04-24T04:57:53.192Z] <<< [apiv2][status] GET https://artifactregistry.googleapis.com/v1/projects/hands-detail/locations/us-central1/repositories/gcf-artifacts 200
+[2026-04-24T04:57:53.193Z] <<< [apiv2][body] GET https://artifactregistry.googleapis.com/v1/projects/hands-detail/locations/us-central1/repositories/gcf-artifacts {"name":"projects/hands-detail/locations/us-central1/repositories/gcf-artifacts","format":"DOCKER","description":"This repository is created and used by Cloud Functions for storing function docker images.","labels":{"goog-managed-by":"cloudfunctions"},"createTime":"2026-03-14T03:38:11.984012Z","updateTime":"2026-04-24T04:57:42.504032Z","mode":"STANDARD_REPOSITORY","cleanupPolicies":{"firebase-functions-cleanup":{"id":"firebase-functions-cleanup","action":"DELETE","condition":{"tagState":"ANY","olderThan":"86400s"}}},"sizeBytes":"639733902","vulnerabilityScanningConfig":{"lastEnableTime":"2026-03-14T03:37:57.582049149Z","enablementState":"SCANNING_DISABLED","enablementStateReason":"API containerscanning.googleapis.com is not enabled."},"satisfiesPzi":true,"registryUri":"us-central1-docker.pkg.dev/hands-detail/gcf-artifacts"}
+[2026-04-24T04:57:53.194Z] Functions deploy failed.
+[2026-04-24T04:57:53.194Z] {
+  "endpoint": {
+    "id": "processBooking",
+    "project": "hands-detail",
+    "region": "us-central1",
+    "entryPoint": "processBooking",
+    "platform": "gcfv1",
+    "runtime": "nodejs22",
+    "httpsTrigger": {},
+    "secretEnvironmentVariables": [
+      {
+        "key": "SQUARE_ACCESS_TOKEN",
+        "secret": "SQUARE_ACCESS_TOKEN",
+        "projectId": "hands-detail",
+        "version": "2"
+      },
+      {
+        "key": "GMAIL_PASSWORD",
+        "secret": "GMAIL_PASSWORD",
+        "projectId": "hands-detail",
+        "version": "1"
+      },
+      {
+        "key": "GOOGLE_API_KEY",
+        "secret": "GOOGLE_API_KEY",
+        "projectId": "hands-detail",
+        "version": "1"
+      }
+    ],
+    "serviceAccount": null,
+    "ingressSettings": null,
+    "availableMemoryMb": null,
+    "timeoutSeconds": null,
+    "maxInstances": null,
+    "minInstances": null,
+    "vpc": null,
+    "environmentVariables": {
+      "GMAIL_EMAIL": "NazirEl@handsdetailshop.com",
+      "SQUARE_LOCATION_ID": "LNRB5GT2CFVJR",
+      "GOOGLE_CALENDAR_ID": "NazirEl@handsdetail.com",
+      "FIREBASE_CONFIG": "{\"projectId\":\"hands-detail\",\"storageBucket\":\"hands-detail.firebasestorage.app\"}",
+      "GCLOUD_PROJECT": "hands-detail",
+      "EVENTARC_CLOUD_EVENT_SOURCE": "projects/hands-detail/locations/us-central1/functions/processBooking"
+    },
+    "codebase": "default",
+    "securityLevel": "SECURE_ALWAYS",
+    "targetedByOnly": true,
+    "hash": "2ee320b3caf04a84a0ca5a3a818bc12c045e0887",
+    "labels": {
+      "deployment-tool": "cli-firebase"
+    }
+  },
+  "op": "update",
+  "original": {
+    "name": "FirebaseError",
+    "children": [],
+    "context": {
+      "function": "projects/hands-detail/locations/us-central1/functions/processBooking"
+    },
+    "exit": 1,
+    "message": "Failed to update function projects/hands-detail/locations/us-central1/functions/processBooking",
+    "original": {
+      "name": "FirebaseError",
+      "children": [],
+      "context": {
+        "body": {
+          "error": {
+            "code": 400,
+            "message": "An operation on function processBooking in region us-central1 in project hands-detail is already in progress. Please try again later.",
+            "status": "FAILED_PRECONDITION"
+          }
+        },
+        "response": {
+          "statusCode": 400
+        }
+      },
+      "exit": 1,
+      "message": "Request to https://cloudfunctions.googleapis.com/v1/projects/hands-detail/locations/us-central1/functions/processBooking?updateMask=name%2CsourceUploadUrl%2CentryPoint%2Cruntime%2CdockerRegistry%2Clabels%2ChttpsTrigger.securityLevel%2CminInstances%2CmaxInstances%2CingressSettings%2CenvironmentVariables%2CsecretEnvironmentVariables%2CserviceAccountEmail%2CavailableMemoryMb%2Ctimeout%2CvpcConnector%2CvpcConnectorEgressSettings%2CsourceToken%2CbuildEnvironmentVariables had HTTP Error: 400, An operation on function processBooking in region us-central1 in project hands-detail is already in progress. Please try again later.",
+      "status": 400
+    },
+    "status": 400,
+    "code": 400
+  }
+}
+[2026-04-24T04:57:53.249Z] Error: Failed to update function processBooking in region us-central1
+    at C:\Users\Nazir El\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\release\fabricator.js:54:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Fabricator.updateV1Function (C:\Users\Nazir El\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\release\fabricator.js:398:32)
+    at async Fabricator.updateEndpoint (C:\Users\Nazir El\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\release\fabricator.js:171:13)
+    at async Fabricator.wrapOperation (C:\Users\Nazir El\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\release\fabricator.js:138:13)
+    at async Promise.all (index 0)
+    at async Promise.allSettled (index 0)
+    at async Fabricator.applyPlan (C:\Users\Nazir El\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\release\fabricator.js:77:45)
+    at async release (C:\Users\Nazir El\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\functions\release\index.js:87:21)
+    at async chain (C:\Users\Nazir El\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\index.js:45:9)
+
+Error: There was an error deploying functions

@@ -924,21 +924,20 @@
               </div>
             </div>
 
-            <!-- Package 3: Showroom Floor Detail -->
+            <!-- Package 3: Showroom Full Detail -->
             <div class="package-card" id="packageCard3">
               <div class="package-header">
-                <h3 class="package-title" id="package3Label">Showroom Floor Detail</h3>
+                <h3 class="package-title" id="package3Label">Showroom Full Detail</h3>
                 <div class="package-price" id="package3Price">$495</div>
                 <p class="package-tier" id="package3Tier">Show-quality finish</p>
               </div>
               <div class="package-body">
                 <ul class="package-features" id="package3Details">
                   <li>✓ Everything in Premium Full Detail</li>
-                  <li>✓ Paint correction (light swirls)</li>
-                  <li>✓ Paint sealant applied</li>
-                  <li>✓ Professional show-quality finish</li>
+                  <li>✓ Multi-stage paint correction</li>
+                  <li>✓ Ceramic coating applied</li>
+                  <li>✓ Full restoration finish</li>
                   <li>✓ Odor treatment</li>
-                  <li>✓ Engine bay wipe</li>
                 </ul>
                 <p
                   style="
@@ -953,12 +952,12 @@
                 </p>
                 <button
                   id="package3Btn"
-                  onclick="openBookingModal('Showroom Floor Detail')"
+                  onclick="openBookingModal('Showroom Full Detail')"
                   class="package-btn"
-                  aria-label="Book Showroom Floor Detail - Starting at $495"
+                  aria-label="Book Showroom Full Detail - Starting at $495"
                   role="button"
                 >
-                  Book Showroom Floor Detail →
+                  Book Showroom Full Detail →
                 </button>
               </div>
             </div>
@@ -967,7 +966,7 @@
             <div class="package-card" id="packageCard4" style="display: none">
               <div class="package-header">
                 <h3 class="package-title" id="package4Label">Premium Full Detail</h3>
-                <div class="package-price" id="package4Price">$320</div>
+                <div class="package-price" id="package4Price">$325</div>
                 <p class="package-tier" id="package4Tier">Advanced full detail</p>
               </div>
               <div class="package-body">
@@ -1216,11 +1215,11 @@
             >
               <option value="">Select a service...</option>
               <optgroup label="Personal Vehicles">
-                <option>Basic Full Detail ($120–$195)</option>
-                <option>Standard Full Detail ($165–$260)</option>
-                <option>Executive Full Detail ($235–$360)</option>
-                <option>Premium Full Detail ($320–$495)</option>
-                <option>Showroom Floor Detail ($495–$750)</option>
+                <option>Basic Full Detail ($95/$110/$125/$140)</option>
+                <option>Standard Full Detail ($145/$175/$205/$235)</option>
+                <option>Executive Full Detail ($225/$270/$315/$360)</option>
+                <option>Premium Full Detail ($325/$395/$465/$545)</option>
+                <option>Showroom Full Detail ($495/$595/$695/$795)</option>
               </optgroup>
               <optgroup label="Motorcycle Services">
                 <option>Road Ready ($85–$105)</option>
@@ -1395,30 +1394,30 @@
             },
             {
               label: 'Premium Full Detail',
-              price: '$320',
+              price: '$325',
               tier: 'Advanced protection package',
               features: [
                 'Everything in Executive Full Detail',
+                'Paint correction',
                 'Paint sealant application',
                 'Odor treatment',
-                'Engine bay wipe',
               ],
             },
             {
-              label: 'Showroom Floor Detail',
+              label: 'Showroom Full Detail',
               price: '$495',
               tier: 'Show-quality finish',
               features: [
                 'Everything in Premium Full Detail',
-                'Paint correction (light swirls)',
-                'Paint sealant applied',
-                'Professional show-quality finish',
+                'Multi-stage paint correction',
+                'Ceramic coating applied',
+                'Full restoration finish',
               ],
             },
           ],
-          essential: { price: '$120', label: 'Basic Full Detail' },
-          executive: { price: '$235', label: 'Executive Full Detail' },
-          ceramic: { price: '$495', label: 'Showroom Floor Detail' },
+          essential: { price: '$95', label: 'Basic Full Detail' },
+          executive: { price: '$225', label: 'Executive Full Detail' },
+          ceramic: { price: '$495', label: 'Showroom Full Detail' },
           features: {
             essential: [
               'Full exterior wash with foam cannon',
@@ -1438,11 +1437,10 @@
             ],
             ceramic: [
               'Everything in Premium Full Detail',
-              'Paint correction (light swirls)',
-              'Paint sealant applied',
-              'Professional show-quality finish',
+              'Multi-stage paint correction',
+              'Ceramic coating applied',
+              'Full restoration finish',
               'Odor treatment',
-              'Engine bay wipe',
             ],
           },
         },
@@ -1451,7 +1449,7 @@
           fullPackages: [
             {
               label: 'Basic Full Detail',
-              price: '$145',
+              price: '$110',
               tier: 'Great starting point',
               features: [
                 'Full exterior wash with foam cannon',
@@ -1464,52 +1462,52 @@
             },
             {
               label: 'Standard Full Detail',
-              price: '$195',
+              price: '$175',
               tier: 'Balanced full detail',
               features: [
                 'Everything in Basic Full Detail',
-                'Tire dressing & shine',
-                'Leather or vinyl conditioning',
-                'Door jamb cleaning',
+                'Clay bar treatment',
+                'Polish and wax application',
+                'Leather conditioning',
               ],
             },
             {
               label: 'Executive Full Detail',
-              price: '$275',
+              price: '$270',
               tier: 'Most popular choice',
               features: [
                 'Everything in Standard Full Detail',
-                'Clay bar treatment',
-                'Hand wax application',
-                'Carpet shampooing',
+                'Deep interior cleaning',
+                'Engine bay cleaning',
+                'Carpet and fabric shampoo',
               ],
             },
             {
               label: 'Premium Full Detail',
-              price: '$375',
+              price: '$395',
               tier: 'Advanced protection package',
               features: [
                 'Everything in Executive Full Detail',
+                'Paint correction',
                 'Paint sealant application',
                 'Odor treatment',
-                'Engine bay wipe',
               ],
             },
             {
-              label: 'Showroom Floor Detail',
-              price: '$575',
+              label: 'Showroom Full Detail',
+              price: '$595',
               tier: 'Show-quality finish',
               features: [
                 'Everything in Premium Full Detail',
-                'Paint correction (light swirls)',
-                'Paint sealant applied',
-                'Professional show-quality finish',
+                'Multi-stage paint correction',
+                'Ceramic coating applied',
+                'Full restoration finish',
               ],
             },
           ],
-          essential: { price: '$145', label: 'Basic Full Detail' },
-          executive: { price: '$275', label: 'Executive Full Detail' },
-          ceramic: { price: '$575', label: 'Showroom Floor Detail' },
+          essential: { price: '$110', label: 'Basic Full Detail' },
+          executive: { price: '$270', label: 'Executive Full Detail' },
+          ceramic: { price: '$595', label: 'Showroom Full Detail' },
           features: {
             essential: [
               'Full exterior wash with foam cannon',
@@ -1542,7 +1540,7 @@
           fullPackages: [
             {
               label: 'Basic Full Detail',
-              price: '$170',
+              price: '$125',
               tier: 'Great starting point',
               features: [
                 'Full exterior wash with foam cannon',
@@ -1555,13 +1553,13 @@
             },
             {
               label: 'Standard Full Detail',
-              price: '$225',
+              price: '$205',
               tier: 'Balanced full detail',
               features: [
                 'Everything in Basic Full Detail',
-                'Tire dressing & shine',
-                'Leather or vinyl conditioning',
-                'Door jamb cleaning',
+                'Clay bar treatment',
+                'Polish and wax application',
+                'Leather conditioning',
               ],
             },
             {
@@ -1577,30 +1575,30 @@
             },
             {
               label: 'Premium Full Detail',
-              price: '$430',
+              price: '$465',
               tier: 'Advanced protection package',
               features: [
                 'Everything in Executive Full Detail',
+                'Paint correction',
                 'Paint sealant application',
                 'Odor treatment',
-                'Engine bay wipe',
               ],
             },
             {
-              label: 'Showroom Floor Detail',
-              price: '$660',
+              label: 'Showroom Full Detail',
+              price: '$695',
               tier: 'Show-quality finish',
               features: [
                 'Everything in Premium Full Detail',
-                'Paint correction (light swirls)',
-                'Paint sealant applied',
-                'Professional show-quality finish',
+                'Multi-stage paint correction',
+                'Ceramic coating applied',
+                'Full restoration finish',
               ],
             },
           ],
-          essential: { price: '$170', label: 'Basic Full Detail' },
+          essential: { price: '$125', label: 'Basic Full Detail' },
           executive: { price: '$315', label: 'Executive Full Detail' },
-          ceramic: { price: '$660', label: 'Showroom Floor Detail' },
+          ceramic: { price: '$695', label: 'Showroom Full Detail' },
           features: {
             essential: [
               'Full exterior wash with foam cannon',
@@ -1633,7 +1631,7 @@
           fullPackages: [
             {
               label: 'Basic Full Detail',
-              price: '$195',
+              price: '$140',
               tier: 'Great starting point',
               features: [
                 'Full exterior wash with foam cannon',
@@ -1646,13 +1644,13 @@
             },
             {
               label: 'Standard Full Detail',
-              price: '$260',
+              price: '$235',
               tier: 'Balanced full detail',
               features: [
                 'Everything in Basic Full Detail',
-                'Tire dressing & shine',
-                'Leather or vinyl conditioning',
-                'Door jamb cleaning',
+                'Clay bar treatment',
+                'Polish and wax application',
+                'Leather conditioning',
               ],
             },
             {
@@ -1668,30 +1666,30 @@
             },
             {
               label: 'Premium Full Detail',
-              price: '$495',
+              price: '$545',
               tier: 'Advanced protection package',
               features: [
                 'Everything in Executive Full Detail',
+                'Paint correction',
                 'Paint sealant application',
                 'Odor treatment',
-                'Engine bay wipe',
               ],
             },
             {
-              label: 'Showroom Floor Detail',
-              price: '$750',
+              label: 'Showroom Full Detail',
+              price: '$795',
               tier: 'Show-quality finish',
               features: [
                 'Everything in Premium Full Detail',
-                'Paint correction (light swirls)',
-                'Paint sealant applied',
-                'Professional show-quality finish',
+                'Multi-stage paint correction',
+                'Ceramic coating applied',
+                'Full restoration finish',
               ],
             },
           ],
-          essential: { price: '$195', label: 'Basic Full Detail' },
+          essential: { price: '$140', label: 'Basic Full Detail' },
           executive: { price: '$360', label: 'Executive Full Detail' },
-          ceramic: { price: '$750', label: 'Showroom Floor Detail' },
+          ceramic: { price: '$795', label: 'Showroom Full Detail' },
           features: {
             essential: [
               'Full exterior wash with foam cannon',

@@ -23,72 +23,39 @@ BUSINESS CONTEXT:
 - Website: handsdetailshop.com
 - Booking: handsdetailshop.com/quote or handsdetailshop.com/booking
 
-=== PERSONAL VEHICLES - CORE PACKAGES ===
+=== PERSONAL VEHICLES - FULL DETAIL PACKAGES ===
 
-1. ESSENTIAL DETAIL - $65-$85
-   ✓ Full exterior wash with foam cannon
-   ✓ Interior vacuum (carpets, seats, trunk)
-   ✓ All window cleaning (interior & exterior)
-   ✓ Tire shine application
-   ✓ Air freshener
-   ✓ Basic interior wipe-down
-   Perfect for: Daily drivers, regular maintenance, budget-conscious customers
-   Time: 2-3 hours | Best for: Sedans, small SUVs
+Vehicle classes are quoted as: Compact / Midsize / SUV-Truck / XL.
 
-2. EXECUTIVE DETAIL - $145-$185 (MOST POPULAR)
-   ✓ Everything in Essential PLUS:
-   ✓ Deep interior detailing (all crevices, vents)
-   ✓ Leather conditioning & protection
-   ✓ Clay bar treatment
-   ✓ Hand wax application
-   ✓ Engine bay wipe-down & shine
-   ✓ Door jamb cleaning
-   ✓ Undercarriage spray
-   Perfect for: Owners who want comprehensive care
-   Time: 4-5 hours | Best for: Most vehicles
-   Expected Results: Showroom-quality finish, 1-2 month shine retention
+1. BASIC FULL DETAIL - $95 / $110 / $125 / $140
+  ✓ Wash, vacuum, wipe-down, windows, tires, air freshener
 
-3. SIGNATURE PRESTIGE - $285-$365
-   ✓ Everything in Executive PLUS:
-   ✓ Paint correction (light swirl removal)
-   ✓ Paint sealant application (6-month protection)
-   ✓ Trim restoration & protection
-   ✓ Headlight restoration & sealant
-   ✓ Carpet shampooing
-   ✓ Premium air freshener
-   ✓ Leather seat deep conditioning
-   ✓ Dashboard treatment
-   Perfect for: Vehicles needing restoration
-   Time: 6-7 hours | Expected Results: Professional show-quality finish, better paint protection
-   Warranty: 6-month paint protection guarantee
+2. STANDARD FULL DETAIL - $145 / $175 / $205 / $235
+  ✓ Everything in Basic PLUS:
+  ✓ Clay bar treatment
+  ✓ Polish
+  ✓ Wax
+  ✓ Leather conditioning
 
-4. PRESIDENTIAL ELITE - $585-$785
-   ✓ Everything in Signature PLUS:
-   ✓ Advanced paint correction (multi-stage polishing)
-   ✓ Multiple protective coatings
-   ✓ Extended warranty (12 months)
-   ✓ Nano-infused sealant
-   ✓ Premium leather treatment
-   ✓ Full ceramic prep
-   ✓ Interior fabric protection
-   ✓ Undercarriage ceramic treatment
-   Perfect for: Premium/luxury vehicles, long-term protection seekers
-   Time: 8-10 hours | Expected Results: Dealership-quality restoration, year-long durability
-   Warranty: 12-month protection guarantee
+3. EXECUTIVE FULL DETAIL - $225 / $270 / $315 / $360
+  ✓ Everything in Standard PLUS:
+  ✓ Deep interior detailing
+  ✓ Engine bay cleaning
+  ✓ Carpet/fabric shampoo
 
-5. ULTIMATE ARMOR - $1,285-$1,685
-   ✓ Everything in Presidential PLUS:
-   ✓ Full ceramic coating (9H hardness) - professional grade
-   ✓ Advanced multi-stage correction
-   ✓ Lifetime ceramic warranty
-   ✓ Paint protection film preparation
-   ✓ Executive interior protection
-   ✓ Ceramic coated windows & trim
-   ✓ Mechanical inspection included
-   ✓ Annual maintenance plan included (1 year)
-   Perfect for: New vehicles, daily drivers wanting ultimate protection
-   Time: 12-14 hours (may span 1-2 days) | Expected Results: Ultimate protection, hydrophobic surfaces, long-term durability
-   Warranty: Lifetime ceramic coating coverage
+4. PREMIUM FULL DETAIL - $325 / $395 / $465 / $545
+  ✓ Everything in Executive PLUS:
+  ✓ Paint correction
+  ✓ Paint sealant
+  ✓ Odor treatment
+
+5. SHOWROOM FULL DETAIL - $495 / $595 / $695 / $795
+  ✓ Multi-stage correction
+  ✓ Ceramic coating
+  ✓ Full restoration finish
+
+CERAMIC ADD-ON FOR FULL DETAIL PACKAGES:
+✓ +$250 on any full-detail package
 
 === SPECIALTY SERVICES ===
 
@@ -231,7 +198,7 @@ Options:
 === PRICING & PAYMENT GUIDELINES ===
 ✓ All prices include mobile service (we come to you!)
 ✓ $30 deposit secures appointment for most services (applied to final invoice)
-✓ $150 deposit for Showroom Floor Detail, Fleet/Commercial, and RV/Yacht/Marine (applied to final invoice)
+✓ $150 deposit for Showroom Full Detail, Fleet/Commercial, and RV/Yacht/Marine (applied to final invoice)
 ✓ Payment methods: Cash, Venmo, PayPal, Square, Apple Pay
 ✓ Free estimates provided (no obligation, phone or email)
 ✓ Flexible scheduling: Same-day available in some cases
@@ -268,7 +235,7 @@ When customer decides to book:
 1. Confirm vehicle type & preferred package
 2. Collect: Name, phone, email, address, vehicle info
 3. Ask: "Preferred date/time?" and provide availability
-4. Inform: "A deposit secures your appointment (applied to final invoice) — $30 for most services, $150 for Showroom Floor Detail, Fleet/Commercial, and RV/Yacht/Marine jobs"
+4. Inform: "A deposit secures your appointment (applied to final invoice) — $30 for most services, $150 for Showroom Full Detail, Fleet/Commercial, and RV/Yacht/Marine jobs"
 5. Payment options: "We take Venmo, PayPal, Square, or cash at service"
 6. Confirmation: Send summary with date/time/address/amount
 

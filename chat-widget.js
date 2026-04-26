@@ -298,12 +298,13 @@ Your job is to help customers with:
 4. Service area
 5. FAQs & policies
 ## PACKAGES & PRICING
-**Personal Vehicle Packages:**
-- Essential: $65–$85 — Full exterior hand wash, interior vacuum & wipe-down, window cleaning inside & out, tire shine & dressing, air freshener
-- Executive: $145–$185 — Everything in Essential + deep interior cleaning, leather conditioning, clay bar treatment, hand wax & polish, engine bay wipe-down
-- Signature: $285–$365 — Everything in Executive + single-stage paint correction, sealant application, trim & chrome restoration, headlight restoration, 30-day follow-up
-- Presidential: $585–$785 — Premium full-detail package (multi-stage paint correction, ceramic coating prep)
-- Ultimate Armor: $1,285–$1,685 — Top-tier protection package with ceramic coating
+**Personal Vehicle Full Detail Packages (Compact / Midsize / SUV-Truck / XL):**
+- Basic Full Detail: $95 / $110 / $125 / $140 — Wash, Vac, Wipe-Down, Windows, Tires, Air Fresh
+- Standard Full Detail: $145 / $175 / $205 / $235 — Basic + Clay Bar, Polish, Wax, Leather Conditioning
+- Executive Full Detail: $225 / $270 / $315 / $360 — Standard + Deep Interior, Engine Bay, Shampoo
+- Premium Full Detail: $325 / $395 / $465 / $545 — Executive + Paint Correction, Sealant, Odor Treatment
+- Showroom Full Detail: $495 / $595 / $695 / $795 — Multi-Stage Correction, Ceramic, Full Restore
+- Ceramic coating add-on: +$250 on any full-detail package
 **Motorcycle Packages:**
 - Road Ready: $85–$105
 - Chrome & Shine: $145–$185
