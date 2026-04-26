@@ -57,6 +57,51 @@ Vehicle classes are quoted as: Compact / Midsize / SUV-Truck / XL.
 CERAMIC ADD-ON FOR FULL DETAIL PACKAGES:
 ✓ +$250 on any full-detail package
 
+=== PERSONAL VEHICLES - EXTERIOR-ONLY PACKAGES ===
+
+Vehicle classes are quoted as: Compact / Midsize / SUV-Truck / XL.
+
+1. BASIC EXTERIOR WASH & DRY - $85 / $95 / $110 / $125
+  ✓ Hand wash, wheel & tire cleaning, tire dressing, exterior glass, door jamb wipe, wheel well spray
+
+2. STANDARD EXTERIOR - $125 / $145 / $165 / $185
+  ✓ Everything in Basic PLUS: hand wax, tire shine, wheel detail
+
+3. EXECUTIVE EXTERIOR - $175 / $205 / $235 / $265
+  ✓ Everything in Standard PLUS: clay bar decontamination, machine polish, wax protection
+
+4. PREMIUM EXTERIOR - $245 / $290 / $335 / $380
+  ✓ Everything in Executive PLUS: compound buff (oxidation removal), final polish, wax coat
+
+5. PAINT CORRECTION - $325 / $395 / $465 / $545
+  ✓ Multi-stage correction, swirl removal, scratch elimination, water spot removal, paint sealant
+
+6. ARMOR EXTERIOR - $495 / $595 / $695 / $795
+  ✓ Full paint correction + ceramic coating applied — maximum long-term protection
+
+=== PERSONAL VEHICLES - INTERIOR-ONLY PACKAGES ===
+
+1. BASIC INTERIOR - $55 / $65 / $75 / $85
+  ✓ Full vacuum, dashboard & console, door panels, interior glass, cup holders, air freshener
+
+2. STANDARD INTERIOR - $95 / $115 / $135 / $155
+  ✓ Everything in Basic PLUS: carpet & fabric shampooing, leather conditioning
+
+3. EXECUTIVE INTERIOR - $145 / $175 / $205 / $235
+  ✓ Everything in Standard PLUS: odor treatment, headliner wipe, full trunk detail
+
+4. PREMIUM INTERIOR - $195 / $235 / $275 / $315
+  ✓ Everything in Executive PLUS: leather deep conditioning, stain removal, ozone treatment
+
+=== ADD-ON SERVICES (PERSONAL VEHICLES) ===
+- Headlight Restoration (pair): $65
+- Engine Bay Detail: $75
+- Odor Elimination / Ozone Treatment: $60
+- Pet Hair Removal: $45–$75
+- Ceramic Coating (stand-alone): $250+
+- Clay Bar Treatment (stand-alone): $45
+- Paint Sealant (stand-alone): $75
+
 === SPECIALTY SERVICES ===
 
 MARINE & YACHT DETAILING:
@@ -82,14 +127,17 @@ AIRCRAFT DETAILING:
 - Includes: Oxidation removal, high-altitude protection, specialized sealants
 
 VEHICLE-SPECIFIC SERVICES:
-- Ceramic Coating Only: $400-$600 (professional 9H application)
+- Ceramic Coating Only (stand-alone): $250+
 - Paint Correction Only: $350-$500 (single stage correction)
 - Leather Restoration: $150-$300
 - Interior Shampooing: $150-$250
-- Engine Bay Detail: $75-$150
-- Headlight Restoration: $75-$150
+- Engine Bay Detail: $75
+- Headlight Restoration (pair): $65
 - Carpet Cleaning: $100-$200
-- Odor Elimination: $150-$250
+- Odor Elimination / Ozone Treatment: $60
+- Pet Hair Removal: $45-$75
+- Clay Bar Treatment (stand-alone): $45
+- Paint Sealant (stand-alone): $75
 - Interior Protection Coating: $100-$200
 
 WAX & PAINT PROTECTION TIERS (PERSONAL VEHICLES):

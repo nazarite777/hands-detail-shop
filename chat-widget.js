@@ -305,6 +305,26 @@ Your job is to help customers with:
 - Premium Full Detail: $325 / $395 / $465 / $545 — Executive + Paint Correction, Sealant, Odor Treatment
 - Showroom Full Detail: $495 / $595 / $695 / $795 — Multi-Stage Correction, Ceramic, Full Restore
 - Ceramic coating add-on: +$250 on any full-detail package
+**Personal Vehicle Exterior-Only Packages (Compact / Midsize / SUV-Truck / XL):**
+- Basic Exterior Wash & Dry: $85 / $95 / $110 / $125
+- Standard Exterior (Wash + Wax + Tire Shine): $125 / $145 / $165 / $185
+- Executive Exterior (Wash + Clay + Polish + Wax): $175 / $205 / $235 / $265
+- Premium Exterior (Wash + Compound + Polish + Wax): $245 / $290 / $335 / $380
+- Paint Correction (Multi-Stage + Sealant): $325 / $395 / $465 / $545
+- Armor Exterior (Full Correction + Ceramic Coating): $495 / $595 / $695 / $795
+**Personal Vehicle Interior-Only Packages (Compact / Midsize / SUV-Truck / XL):**
+- Basic Interior (Vac, Wipe-Down, Windows): $55 / $65 / $75 / $85
+- Standard Interior (Basic + Shampoo, Leather Cond.): $95 / $115 / $135 / $155
+- Executive Interior (Standard + Odor Tx, Headliner): $145 / $175 / $205 / $235
+- Premium Interior (Executive + Deep Leather, Stain Removal, Ozone): $195 / $235 / $275 / $315
+**Add-On Services:**
+- Headlight Restoration (pair): $65
+- Engine Bay Detail: $75
+- Odor Elimination / Ozone Treatment: $60
+- Pet Hair Removal: $45–$75
+- Ceramic Coating (stand-alone): $250+
+- Clay Bar Treatment (stand-alone): $45
+- Paint Sealant (stand-alone): $75
 **Motorcycle Packages:**
 - Road Ready: $85–$105
 - Chrome & Shine: $145–$185
