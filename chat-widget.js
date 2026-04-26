@@ -335,7 +335,16 @@ Your job is to help customers with:
 - Two Car Monthly: $130/mo
 - Three+ Cars Monthly: $180/mo
 **Fleet & Commercial:** Custom pricing — contact for quote
-**Yacht / Marine / RV:** Custom pricing — contact for quote
+**Yacht / Marine Detailing:**
+- Exterior Wash & Dry: Jet Ski/PWC $85 | Up to 20ft $185 | 21–28ft $235 | 29–35ft $265 | 36ft+ call
+- Exterior Wash + Wax: Jet Ski/PWC $135 | Up to 20ft $285 | 21–28ft $385 | 29–35ft $475 | 36ft+ call
+- Compound + Polish + Wax (Single Pass): Jet Ski/PWC $195 | Up to 20ft $450 | 21–28ft $575 | 29–35ft $725 | 36ft+ call
+- Multi-Stage Compound + Polish + Wax (Heavy Oxidation): Up to 20ft $595 | 21–28ft $775 | 29–35ft $950 | 36ft+ call
+- Interior Basic: Up to 20ft $145 | 21–28ft $200
+- Interior Deep: Up to 20ft $225 | 21–28ft $300
+- Full Marine Detail (interior + exterior): Up to 20ft $375 | 21–28ft $495 | 29–35ft $625 | 36ft+ call
+- Add-ons: Canvas & Upholstery +$75–$125 | Trailer rinse & tire shine +$30 | Pontoon: custom quote
+**RV / Motorhome:** Custom pricing — contact for quote
 **Aircraft Detailing:** Available — contact for quote
 **Wax & Paint Protection Tiers (Personal Vehicles):**
 - Tier 1: Wash Wax (wax-infused car soap) — included in all auto wash packages — up to 2 weeks protection — included

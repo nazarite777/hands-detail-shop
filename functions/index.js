@@ -105,10 +105,15 @@ Vehicle classes are quoted as: Compact / Midsize / SUV-Truck / XL.
 === SPECIALTY SERVICES ===
 
 MARINE & YACHT DETAILING:
-- Professional boat exterior cleaning & wax: $400-$800 (boat size dependent)
-- Interior cabin detailing: $300-$500
-- Fiberglass restoration: $350+
-- Includes: Salt spray removal, UV protection, marine-grade sealant
+Exterior Wash & Dry: Jet Ski/PWC $85 | Up to 20ft $185 | 21–28ft $235 | 29–35ft $265 | 36ft+ call
+Exterior Wash + Wax: Jet Ski/PWC $135 | Up to 20ft $285 | 21–28ft $385 | 29–35ft $475 | 36ft+ call
+Compound + Polish + Wax (Single Pass): Jet Ski/PWC $195 | Up to 20ft $450 | 21–28ft $575 | 29–35ft $725 | 36ft+ call
+Multi-Stage Compound + Polish + Wax (Heavy Oxidation): Up to 20ft $595 | 21–28ft $775 | 29–35ft $950 | 36ft+ call
+Interior Basic: Up to 20ft $145 | 21–28ft $200
+Interior Deep: Up to 20ft $225 | 21–28ft $300
+Canvas & Upholstery add-on: +$75–$125
+Full Marine Detail (interior + exterior): Up to 20ft $375 | 21–28ft $495 | 29–35ft $625 | 36ft+ call
+Add-ons: Trailer rinse & tire shine +$30 | Pontoon pricing: custom quote
 
 RV & MOTORHOME DETAILING:
 - Exterior full detail: $500-$1,200 (based on size)
