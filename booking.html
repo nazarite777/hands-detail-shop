@@ -800,6 +800,15 @@ function formatDisplayTime(timeValue) {
   return `${displayHours}:${minutes} ${period}`;
 }
 
+function isDateWithinRange(dateValue, startDate, endDate) {
+  return dateValue >= startDate && dateValue <= endDate;
+}
+
+function isDateBlocked(dateString) {
+  // Temporary closure: May 1 through May 11, 2026
+  return isDateWithinRange(dateString, '2026-05-01', '2026-05-11');
+}
+
 // --- INIT SQUARE -------------------------------------------------------------
 async function initSquare() {
   if (!window.Square) { console.error('Square.js failed to load'); return; }
@@ -891,6 +900,13 @@ function selectService(el, name, price) {
 
 // --- LIVE SUMMARY UPDATE ------------------------------------------------------
 document.getElementById('preferred-date').addEventListener('change', function() {
+  if (isDateBlocked(this.value)) {
+    showMsg('error', 'We are closed May 1 through May 11. Please choose May 12 or later.');
+    this.value = '';
+    document.getElementById('summary-date').textContent = '—';
+    return;
+  }
+
   const d = new Date(this.value + 'T12:00:00');
   document.getElementById('summary-date').textContent = d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
 });
@@ -900,6 +916,12 @@ document.getElementById('preferred-time').addEventListener('change', function() 
 });
 
 document.getElementById('preferred-date').addEventListener('input', function() {
+  if (isDateBlocked(this.value)) {
+    showMsg('error', 'We are closed May 1 through May 11. Please choose May 12 or later.');
+    this.value = '';
+    return;
+  }
+
   const d = new Date(this.value + 'T12:00:00');
   if (d.getDay() === 1) {
     showMsg('error', 'Mondays are our rest day — please select Tuesday through Sunday.');
@@ -930,6 +952,7 @@ function validate() {
   if (!vehicle)       { showMsg('error', 'Please enter your vehicle info.'); return false; }
   if (!address)       { showMsg('error', 'Please enter your service address.'); return false; }
   if (!date)          { showMsg('error', 'Please select a preferred date.'); return false; }
+  if (isDateBlocked(date)) { showMsg('error', 'We are closed May 1 through May 11. Please choose May 12 or later.'); return false; }
   if (!time)          { showMsg('error', 'Please select a preferred time.'); return false; }
   if (!selectedService) { showMsg('error', 'Please select a service.'); return false; }
   return true;

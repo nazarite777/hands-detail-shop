@@ -536,6 +536,11 @@ exports.processBooking = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'G
       const appointmentTime = normalizeAppointmentTime(appointmentTimeRaw);
       const appointmentTimeDisplay = formatDisplayTime(appointmentTime);
 
+      const isDateBlocked = (dateString) => {
+        // Temporary closure: May 1 through May 11, 2026
+        return dateString >= '2026-05-01' && dateString <= '2026-05-11';
+      };
+
       if (!sourceId) {
         return response.status(400).json({ error: 'Payment source ID is required' });
       }
@@ -544,6 +549,9 @@ exports.processBooking = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'G
       }
       if (!serviceType || !appointmentDate || !appointmentTime) {
         return response.status(400).json({ error: 'Service, date, and time are required' });
+      }
+      if (isDateBlocked(appointmentDate)) {
+        return response.status(400).json({ error: 'We are closed May 1 through May 11. Please select May 12 or later.' });
       }
 
       // Get Square access token
