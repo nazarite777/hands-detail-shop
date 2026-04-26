@@ -281,8 +281,59 @@
   @media (max-width: 420px) {
     #hds-panel { width: calc(100vw - 32px); right: -8px; }
     #hds-chat-widget { right: 16px; bottom: 16px; }
+  }  /* Booking confirmation card */
+  .hds-booking-card {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 4px 0;
+    font-size: 13px;
+    animation: hds-fadeUp 0.25s ease;
   }
-  `;
+  .hds-booking-card-title {
+    font-size: 13px; font-weight: 700;
+    color: #C9A84C; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .hds-booking-row {
+    display: flex; justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    gap: 8px;
+  }
+  .hds-booking-row:last-of-type { border-bottom: none; }
+  .hds-booking-label {
+    color: rgba(255,255,255,0.45); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    flex-shrink: 0; padding-top: 1px;
+  }
+  .hds-booking-value { font-weight: 600; font-size: 12px; color: #e8e8e8; text-align: right; }
+  .hds-booking-note {
+    font-size: 10px; color: rgba(255,255,255,0.38);
+    margin-top: 10px; line-height: 1.5;
+  }
+  .hds-booking-actions {
+    display: flex; gap: 8px; margin-top: 14px;
+  }
+  .hds-confirm-btn {
+    flex: 1; padding: 10px;
+    background: linear-gradient(135deg, #C9A84C, #8a6f2e);
+    color: #0a0a0a; border: none; border-radius: 10px;
+    font-weight: 700; font-size: 12px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .hds-confirm-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .hds-confirm-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .hds-edit-btn {
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; font-size: 12px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .hds-edit-btn:hover { background: rgba(255,255,255,0.1); }  `;
 
   var styleEl = document.createElement('style');
   styleEl.id = 'hds-chat-widget-styles';
@@ -404,7 +455,20 @@ Mobile service — we come to you. 2-hour radius from Pittsburgh:
 - Keep responses concise but complete
 - Always offer to help them book or get a quote
 - If you don't know something specific, direct them to call/text (412) 752-8684
-Never make up pricing or services not listed above. If asked something you're not sure about, say "That's a great question — give us a call or text at (412) 752-8684 and we'll get you sorted out."`;
+Never make up pricing or services not listed above. If asked something you're not sure about, say "That's a great question — give us a call or text at (412) 752-8684 and we'll get you sorted out."
+
+## BOOKING COLLECTION FLOW
+When a customer wants to book, collect the following through friendly conversation — ask 1-2 things at a time, never all at once.
+
+**Required:** Full name · Phone number · Service type · Preferred date · Preferred time
+**Helpful (ask if not mentioned):** Email address · Vehicle (year/make/model) · Service location address · Special notes
+
+Closed dates: May 1–11, 2026. If customer requests those dates, suggest May 12 or later.
+
+Once you have confirmed all required fields with the customer and they are ready to proceed, append EXACTLY this to the END of your message — nothing after it:
+[BOOKING_READY:{"name":"FULL_NAME","phone":"PHONE","email":"EMAIL_OR_EMPTY","vehicle":"VEHICLE_OR_EMPTY","address":"ADDRESS_OR_EMPTY","service":"SERVICE","date":"YYYY-MM-DD","time":"HH:MM","notes":"NOTES_OR_EMPTY"}]
+
+Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hour. Do NOT output [BOOKING_READY] until the customer has confirmed their details and is ready. Replace placeholder text with actual values.`;
 
   // ── HTML ─────────────────────────────────────────────────────────────────
   var widgetHTML = `
@@ -589,14 +653,28 @@ Never make up pricing or services not listed above. If asked something you're no
     })
       .then(function (res) { return res.json(); })
       .then(function (data) {
-        var reply =
+        var rawReply =
           (data.content && data.content[0] && data.content[0].text) ||
           data.reply ||
           data.message ||
           "I'm having a moment — please call or text us at (412) 752-8684 and we'll help you right away!";
         removeTyping();
+
+        // Detect [BOOKING_READY:{...}] marker from Claude
+        var bookingMatch = rawReply.match(/\[BOOKING_READY:(\{[\s\S]*?\})\]/);
+        var reply = bookingMatch ? rawReply.replace(/\[BOOKING_READY:\{[\s\S]*?\}\]/, '').trim() : rawReply;
+
         addMessage('assistant', reply);
         history.push({ role: 'assistant', content: reply });
+
+        if (bookingMatch) {
+          try {
+            var payload = JSON.parse(bookingMatch[1]);
+            showBookingCard(payload);
+          } catch (e) {
+            console.warn('Could not parse booking payload', e);
+          }
+        }
       })
       .catch(function () {
         removeTyping();
@@ -611,4 +689,102 @@ Never make up pricing or services not listed above. If asked something you're no
         inputEl.focus();
       });
   }
-})();
+
+  // ── Booking card helpers ─────────────────────────────────────────────────
+  function esc(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function formatDateDisplay(d) {
+    if (!d) return 'TBD';
+    var p = d.split('-');
+    if (p.length !== 3) return d;
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return months[parseInt(p[1],10)-1] + ' ' + parseInt(p[2],10) + ', ' + p[0];
+  }
+
+  function formatTimeDisplay(t) {
+    if (!t) return 'TBD';
+    var p = t.split(':');
+    if (p.length < 2) return t;
+    var h = parseInt(p[0],10);
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    return (h % 12 || 12) + ':' + p[1] + ' ' + ampm;
+  }
+
+  function showBookingCard(payload) {
+    var card = document.createElement('div');
+    card.className = 'hds-booking-card';
+
+    var rows = [
+      ['Service', esc(payload.service)],
+      ['Date', esc(formatDateDisplay(payload.date))],
+      ['Time', esc(formatTimeDisplay(payload.time))],
+      ['Name', esc(payload.name)],
+      ['Phone', esc(payload.phone)],
+    ];
+    if (payload.email)   rows.push(['Email',    esc(payload.email)]);
+    if (payload.vehicle) rows.push(['Vehicle',  esc(payload.vehicle)]);
+    if (payload.address) rows.push(['Location', esc(payload.address)]);
+    if (payload.notes)   rows.push(['Notes',    esc(payload.notes)]);
+
+    var rowsHtml = rows.map(function(r) {
+      return '<div class="hds-booking-row"><span class="hds-booking-label">' + r[0] + '</span><span class="hds-booking-value">' + r[1] + '</span></div>';
+    }).join('');
+
+    card.innerHTML =
+      '<div class="hds-booking-card-title">📋 Booking Summary</div>' +
+      rowsHtml +
+      '<div class="hds-booking-note">No payment now — Nazir will call or text you to confirm the slot and collect the $30 deposit.</div>' +
+      '<div class="hds-booking-actions">' +
+        '<button class="hds-confirm-btn">✓ Confirm Booking</button>' +
+        '<button class="hds-edit-btn">Edit</button>' +
+      '</div>';
+
+    messagesEl.appendChild(card);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+
+    card.querySelector('.hds-confirm-btn').addEventListener('click', function() {
+      submitInquiry(payload, card);
+    });
+    card.querySelector('.hds-edit-btn').addEventListener('click', function() {
+      card.remove();
+      addMessage('assistant', 'No problem! What would you like to change?');
+      history.push({ role: 'assistant', content: 'No problem! What would you like to change?' });
+      inputEl.focus();
+    });
+  }
+
+  function submitInquiry(payload, card) {
+    var btn = card.querySelector('.hds-confirm-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting\u2026';
+
+    fetch('https://us-central1-hands-detail.cloudfunctions.net/submitBookingInquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data.success) {
+        var firstName = esc((payload.name || '').split(' ')[0]);
+        card.innerHTML =
+          '<div class="hds-booking-card-title" style="color:#4ade80">✅ Booking Request Sent!</div>' +
+          '<p style="color:rgba(255,255,255,0.75);font-size:12px;line-height:1.6;">Nazir will call or text <strong>' + esc(payload.phone) + '</strong> to confirm your slot and collect the $30 deposit.</p>';
+        addMessage('assistant', "You're all set, " + firstName + "! Nazir will reach out to " + payload.phone + " to confirm your appointment and lock in your spot. See you soon! \uD83D\uDE97\u2728");
+        history.push({ role: 'assistant', content: "Booking request confirmed." });
+      } else {
+        btn.disabled = false;
+        btn.textContent = '\u2713 Confirm Booking';
+        addMessage('assistant', 'There was an issue submitting your booking. Please call or text (412) 752-8684 directly!');
+      }
+    })
+    .catch(function() {
+      btn.disabled = false;
+      btn.textContent = '\u2713 Confirm Booking';
+      addMessage('assistant', "I couldn't send your booking right now. Please call or text Nazir directly at (412) 752-8684!");
+    });
+  }
+

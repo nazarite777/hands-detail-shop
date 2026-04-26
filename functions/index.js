@@ -788,6 +788,113 @@ exports.processBooking = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'G
 });
 
 /**
+ * Submit Booking Inquiry - Chat-collected booking requests (no payment at this stage)
+ * Saves inquiry to Firestore and notifies Nazir. Deposit collected separately on confirmation.
+ */
+exports.submitBookingInquiry = functions.runWith({ secrets: ['GMAIL_PASSWORD'] }).https.onRequest((request, response) => {
+  return corsHandler(request, response, async () => {
+    try {
+      if (request.method !== 'POST') {
+        return response.status(405).json({ error: 'Method not allowed' });
+      }
+
+      const body = request.body;
+      const name    = (body.name    || '').toString().trim().substring(0, 100);
+      const phone   = (body.phone   || '').toString().trim().substring(0, 30);
+      const email   = (body.email   || '').toString().trim().substring(0, 200);
+      const vehicle = (body.vehicle || '').toString().trim().substring(0, 100);
+      const address = (body.address || '').toString().trim().substring(0, 200);
+      const service = (body.service || '').toString().trim().substring(0, 100);
+      const date    = (body.date    || '').toString().trim().substring(0, 20);
+      const time    = (body.time    || '').toString().trim().substring(0, 10);
+      const notes   = (body.notes   || '').toString().trim().substring(0, 500);
+
+      if (!name || !phone || !service || !date) {
+        return response.status(400).json({ error: 'Name, phone, service, and date are required' });
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return response.status(400).json({ error: 'Invalid date format (expected YYYY-MM-DD)' });
+      }
+
+      const firestore = admin.firestore();
+      const ref = firestore.collection('bookings').doc();
+      await ref.set({
+        id: ref.id,
+        customerName: name,
+        customerPhone: phone,
+        customerEmail: email,
+        customerVehicle: vehicle,
+        customerAddress: address,
+        customerNotes: notes,
+        serviceType: service,
+        appointmentDate: date,
+        appointmentTime: time || 'TBD',
+        status: 'inquiry',
+        source: 'chat',
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+      });
+
+      // Notify Nazir by email
+      try {
+        const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
+        const gmailPassword = process.env.GMAIL_PASSWORD;
+        if (gmailPassword) {
+          const nodemailer = require('nodemailer');
+          const transporter = nodemailer.createTransport({
+            service: 'Gmail',
+            auth: { user: gmailEmail, pass: gmailPassword }
+          });
+          await transporter.sendMail({
+            from: gmailEmail,
+            to: gmailEmail,
+            subject: `📅 New Chat Booking Inquiry: ${service} — ${name}`,
+            html: `
+              <h2>New Booking Inquiry (via Chat)</h2>
+              <p><strong>Name:</strong> ${name}</p>
+              <p><strong>Phone:</strong> ${phone}</p>
+              <p><strong>Email:</strong> ${email || 'Not provided'}</p>
+              <p><strong>Vehicle:</strong> ${vehicle || 'Not specified'}</p>
+              <p><strong>Service:</strong> ${service}</p>
+              <p><strong>Date:</strong> ${date}</p>
+              <p><strong>Time:</strong> ${time || 'TBD'}</p>
+              <p><strong>Location:</strong> ${address || 'Not provided'}</p>
+              <p><strong>Notes:</strong> ${notes || 'None'}</p>
+              <p><strong>Booking ID:</strong> ${ref.id}</p>
+              <hr>
+              <p><em>No deposit collected yet — call or text the customer to confirm and collect the $30 deposit.</em></p>
+            `
+          });
+          if (email) {
+            await transporter.sendMail({
+              from: gmailEmail,
+              to: email,
+              subject: `Booking Request Received — Hands Detail Shop`,
+              html: `
+                <h2>We received your booking request!</h2>
+                <p>Hi ${name},</p>
+                <p>Nazir will reach out to you at <strong>${phone}</strong> to confirm your appointment and collect the $30 deposit to lock it in.</p>
+                <p><strong>Service:</strong> ${service}</p>
+                <p><strong>Requested Date:</strong> ${date}</p>
+                <p><strong>Requested Time:</strong> ${time || 'TBD'}</p>
+                <p>Questions? Call or text <strong>(412) 752-8684</strong></p>
+                <p>Thank you for choosing Hands Detail Shop!</p>
+              `
+            });
+          }
+        }
+      } catch (emailError) {
+        console.warn('Email notification failed (non-blocking):', emailError.message);
+      }
+
+      return response.status(200).json({ success: true, bookingId: ref.id });
+    } catch (error) {
+      console.error('❌ submitBookingInquiry error:', error);
+      return response.status(500).json({ error: 'Failed to submit booking', details: error.message });
+    }
+  });
+});
+
+/**
  * Submit Review - Save customer review to Firestore pending_reviews collection
  * Notifies business owner by email. Reviews require manual approval before display.
  */
