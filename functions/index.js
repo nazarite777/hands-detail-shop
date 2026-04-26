@@ -116,10 +116,15 @@ Full Marine Detail (interior + exterior): Up to 20ft $375 | 21–28ft $495 | 29�
 Add-ons: Trailer rinse & tire shine +$30 | Pontoon pricing: custom quote
 
 RV & MOTORHOME DETAILING:
-- Exterior full detail: $500-$1,200 (based on size)
-- Interior deep clean: $300-$600
-- Roof treatment: $150-$250
-- Special care for rubber seals & slide-outs
+Exterior Wash & Dry: Up to 25ft $295 | 26–32ft $385 | 33–40ft $475 | 40ft+ call; Roof Cleaning add-on +$75–$125
+Exterior Wash + Wax: Up to 25ft $395 | 26–32ft $525 | 33–40ft $650 | 40ft+ call
+Compound + Polish + Wax (Single Pass): Up to 25ft $450 | 26–32ft $595 | 33–40ft $725 | 40ft+ call
+Multi-Stage Compound + Polish + Wax (Heavy Oxidation): Up to 25ft $595 | 26–32ft $775 | 33–40ft $950 | 40ft+ call
+Interior Basic (Vac/Wipe-Down/Windows): Up to 25ft $195 | 26–32ft $250
+Interior Deep (Shampoo/Scrub/Condition): Up to 25ft $295 | 26–32ft $385
+Interior add-ons: Bathroom/Kitchen Sanitize +$60 | Slide-Out per slide +$45
+Full RV Detail (interior + exterior): Up to 25ft $475 | 26–32ft $625 | 33–40ft $775 | 40ft+ call
+Note: Advance booking required. Travel surcharges may apply outside Pittsburgh metro.
 
 MOTORCYCLE DETAILING:
 - Road Ready Package: $85-$105 (wash, wax, tire shine)

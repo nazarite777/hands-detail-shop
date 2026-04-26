@@ -344,7 +344,16 @@ Your job is to help customers with:
 - Interior Deep: Up to 20ft $225 | 21–28ft $300
 - Full Marine Detail (interior + exterior): Up to 20ft $375 | 21–28ft $495 | 29–35ft $625 | 36ft+ call
 - Add-ons: Canvas & Upholstery +$75–$125 | Trailer rinse & tire shine +$30 | Pontoon: custom quote
-**RV / Motorhome:** Custom pricing — contact for quote
+**RV / Motorhome Detailing:**
+- Exterior Wash & Dry: Up to 25ft $295 | 26–32ft $385 | 33–40ft $475 | 40ft+ call; +Roof $75–$125
+- Exterior Wash + Wax: Up to 25ft $395 | 26–32ft $525 | 33–40ft $650 | 40ft+ call
+- Compound + Polish + Wax: Up to 25ft $450 | 26–32ft $595 | 33–40ft $725 | 40ft+ call
+- Multi-Stage Oxidation: Up to 25ft $595 | 26–32ft $775 | 33–40ft $950 | 40ft+ call
+- Interior Basic: Up to 25ft $195 | 26–32ft $250
+- Interior Deep: Up to 25ft $295 | 26–32ft $385
+- Full RV Detail (interior + exterior): Up to 25ft $475 | 26–32ft $625 | 33–40ft $775 | 40ft+ call
+- Add-ons: Bath/Kitchen Sanitize +$60 | Slide-Out per slide +$45
+- Advance booking required. Travel surcharges may apply outside Pittsburgh metro.
 **Aircraft Detailing:** Available — contact for quote
 **Wax & Paint Protection Tiers (Personal Vehicles):**
 - Tier 1: Wash Wax (wax-infused car soap) — included in all auto wash packages — up to 2 weeks protection — included
