@@ -333,7 +333,19 @@
     border-radius: 10px; font-size: 12px; cursor: pointer;
     transition: all 0.2s;
   }
-  .hds-edit-btn:hover { background: rgba(255,255,255,0.1); }  `;
+  .hds-edit-btn:hover { background: rgba(255,255,255,0.1); }
+  .hds-status-dot.offline { background: #888; animation: none; }
+  .hds-live-bar { margin-top: 8px; text-align: center; }
+  .hds-live-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: 1px solid rgba(74,222,128,0.35);
+    color: #4ade80; border-radius: 20px; padding: 6px 14px;
+    font-size: 11px; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .hds-live-btn:hover { background: rgba(74,222,128,0.1); }
+  .hds-live-btn.offline { border-color: rgba(255,160,0,0.35); color: #ffa000; }
+  .hds-live-btn.offline:hover { background: rgba(255,160,0,0.08); }  `;
 
   var styleEl = document.createElement('style');
   styleEl.id = 'hds-chat-widget-styles';
@@ -349,33 +361,39 @@ Your job is to help customers with:
 4. Service area
 5. FAQs & policies
 ## PACKAGES & PRICING
-**Personal Vehicle Full Detail Packages (Compact / Midsize / SUV-Truck / XL):**
-- Basic Full Detail: $95 / $110 / $125 / $140 — Wash, Vac, Wipe-Down, Windows, Tires, Air Fresh
-- Standard Full Detail: $145 / $175 / $205 / $235 — Basic + Clay Bar, Polish, Wax, Leather Conditioning
-- Executive Full Detail: $225 / $270 / $315 / $360 — Standard + Deep Interior, Engine Bay, Shampoo
-- Premium Full Detail: $325 / $395 / $465 / $545 — Executive + Paint Correction, Sealant, Odor Treatment
-- Showroom Full Detail: $495 / $595 / $695 / $795 — Multi-Stage Correction, Ceramic, Full Restore
-- Ceramic coating add-on: +$250 on any full-detail package
-**Personal Vehicle Exterior-Only Packages (Compact / Midsize / SUV-Truck / XL):**
-- Basic Exterior Wash & Dry: $85 / $95 / $110 / $125
-- Standard Exterior (Wash + Wax + Tire Shine): $125 / $145 / $165 / $185
-- Executive Exterior (Wash + Clay + Polish + Wax): $175 / $205 / $235 / $265
-- Premium Exterior (Wash + Compound + Polish + Wax): $245 / $290 / $335 / $380
-- Paint Correction (Multi-Stage + Sealant): $325 / $395 / $465 / $545
-- Armor Exterior (Full Correction + Ceramic Coating): $495 / $595 / $695 / $795
-**Personal Vehicle Interior-Only Packages (Compact / Midsize / SUV-Truck / XL):**
-- Basic Interior (Vac, Wipe-Down, Windows): $55 / $65 / $75 / $85
-- Standard Interior (Basic + Shampoo, Leather Cond.): $95 / $115 / $135 / $155
-- Executive Interior (Standard + Odor Tx, Headliner): $145 / $175 / $205 / $235
-- Premium Interior (Executive + Deep Leather, Stain Removal, Ozone): $195 / $235 / $275 / $315
+Vehicle sizes: S = Sedan/Compact · M = Mid-Size SUV/Crossover · L = Large Truck/Large SUV · XL = Oversized Van/Extended
+
+**Personal Vehicle Full Detail Packages (S / M / L / XL):**
+- Basic Full Detail: $95 / $120 / $145 / $175 — Foam cannon wash, interior vacuum, wipe-down, all windows, tire shine, air freshener
+- Standard Full Detail: $165 / $195 / $225 / $260 — Basic + tire dressing, leather/vinyl conditioning, door jamb cleaning
+- Executive Full Detail: $235 / $275 / $315 / $360 — Standard + clay bar treatment, hand wax, carpet shampooing (MOST POPULAR)
+- Premium Full Detail: $320 / $375 / $430 / $495 — Executive + paint sealant, odor treatment, engine bay wipe
+- Showroom Floor Detail: $495 / $575 / $660 / $750 — Premium + paint correction (light swirls), paint sealant, show-quality finish (BEST VALUE)
+- Add exterior wash to any interior package: +$35 / $45 / $55 / $65
+- Add basic interior clean to any exterior package: +$40 / $55 / $65 / $80
+
+**Personal Vehicle Exterior-Only Packages (S / M / L / XL):**
+- Basic Exterior Wash: $55 / $70 / $85 / $100 — Hand wash, wheel/tire cleaning, tire dressing, exterior glass, door jambs, wheel well spray
+- Standard Exterior: $90 / $110 / $130 / $150 — Basic + wheel detail, door jambs, clay bar decontamination
+- Executive Exterior: $145 / $175 / $205 / $235 — Standard + carnauba hand wax, paint sealant
+- Premium Exterior: $225 / $270 / $315 / $360 — Executive + compound buff (oxidation removal), machine polish, gloss finish
+- Paint Correction: $325 / $395 / $465 / $545 — Full single-stage correction, swirl/scratch/water spot removal
+- Armor Exterior: $495 / $595 / $695 / $795 — Full paint correction + ceramic coating, UV protection, long-term durability (TOP TIER)
+
+**Personal Vehicle Interior-Only Packages (S / M / L / XL):**
+- Basic Interior: $75 / $95 / $115 / $135 — Full vacuum, dashboard/console detail, door panels, interior glass, cup holders, air freshener
+- Standard Interior: $110 / $135 / $160 / $185 — Basic + door panels detail, carpet spot clean, leather conditioning
+- Deep Interior: $160 / $195 / $230 / $265 — Standard + carpet shampooing/extraction, seat scrubbing (POPULAR)
+- Executive Interior: $210 / $250 / $295 / $340 — Deep + odor treatment, headliner wipe, full trunk detail
+- Premium Interior: $280 / $330 / $385 / $440 — Executive + leather deep conditioning, stain removal, ozone treatment
+
 **Add-On Services:**
-- Headlight Restoration (pair): $65
-- Engine Bay Detail: $75
-- Odor Elimination / Ozone Treatment: $60
-- Pet Hair Removal: $45–$75
+- Headlight Restoration: $65
+- Odor Elimination / Ozone Treatment: $55–$75
+- Pet Hair Removal: $35–$65
+- JetSeal Paint Sealant Upgrade: +$75 (up to 12 months protection)
+- Paint Protection Film: call for quote
 - Ceramic Coating (stand-alone): $250+
-- Clay Bar Treatment (stand-alone): $45
-- Paint Sealant (stand-alone): $75
 **Motorcycle Packages:**
 - Road Ready — Wash, Dry, Tire Dressing, Chrome Wipe: $85–$105
 - Chrome & Shine — Road Ready + Polish + Wax: $145–$185
@@ -418,10 +436,12 @@ Your job is to help customers with:
 - Full Detail: Single Engine Piston $650 | Twin Engine/Turboprop $950 | Light Jet Custom Quote | Helicopter Custom Quote
 - Aviation-grade products. Clients may supply preferred products; products sourced by HDS invoiced at cost.
 **Wax & Paint Protection Tiers (Personal Vehicles):**
-- Tier 1: Wash Wax (wax-infused car soap) — included in all auto wash packages — up to 2 weeks protection — included
-- Tier 2: Butter Wax — included on wax-coat packages — 2-3 months protection — included
-- Tier 3: JetSeal — add-on upgrade — up to 12 months protection — +$75
-- Tier 4: Ceramic Coating — separate service — multi-year protection — uses existing ceramic pricing
+- Tier 1: Basic Spray Wax — included in all auto wash packages — 2-3 weeks protection
+- Tier 2: Butter Wax — $75 add-on upgrade — 4–8 weeks protection — warm carnauba finish, hand-applied
+- Tier 3: Blacklight — $95 add-on upgrade — finishing glaze + optical enhancement, longer prep process, premium result
+- Tier 4: Jet Seal — $125 add-on upgrade — 12+ months synthetic protection, chemically bonds to clear coat, significantly more durable
+- Tier 5: Blacklight + Jet Seal combined — $185 add-on combo — full refinement plus long-term protection, best of both — optical depth and maximum durability
+- Tier 6: Ceramic Coating — separate service — multi-year protection — uses existing ceramic pricing
 If customers ask where to find this on the website: Personal Vehicles page → Add-On Services → "Wax & Paint Protection Tiers" table.
 **Mechanical Services (NEW):**
 - Basic Diagnostic Scan: $50
@@ -441,7 +461,7 @@ If customers ask where to find this on the website: Personal Vehicles page → A
 - $30 deposit secures the appointment
 - Book online at handsdetailshop.com/booking.html
 - Call or text: (412) 752-8684
-- Hours: Monday–Saturday 8AM–6PM, Sunday by appointment
+- Hours: Tuesday-Sunday 8AM-6PM Eastern, Monday closed
 - Free estimates available
 ## SERVICE AREA
 Mobile service — we come to you. 2-hour radius from Pittsburgh:
@@ -455,7 +475,7 @@ Mobile service — we come to you. 2-hour radius from Pittsburgh:
 - Keep responses concise but complete
 - Always offer to help them book or get a quote
 - If you don't know something specific, direct them to call/text (412) 752-8684
-Never make up pricing or services not listed above. If asked something you're not sure about, say "That's a great question — give us a call or text at (412) 752-8684 and we'll get you sorted out."
+Never make up pricing or services not listed above. Do not use legacy or outdated pricing from older pages if it conflicts with the package list above. If asked something you're not sure about, say "That's a great question — give us a call or text at (412) 752-8684 and we'll get you sorted out."
 
 ## BOOKING COLLECTION FLOW
 When a customer wants to book, collect the following through friendly conversation — ask 1-2 things at a time, never all at once.
@@ -471,6 +491,20 @@ Once you have confirmed all required fields with the customer and they are ready
 Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hour. Do NOT output [BOOKING_READY] until the customer has confirmed their details and is ready. Replace placeholder text with actual values.`;
 
   // ── HTML ─────────────────────────────────────────────────────────────────
+  var pagePath = ((window.location && window.location.pathname) || '').toLowerCase();
+  var isAdminDashboardPage =
+    pagePath === '/admin-dashboard.html' || pagePath === '/admin-dashboard';
+
+  var welcomeTitle = isAdminDashboardPage
+    ? 'Admin Operations Assistant'
+    : 'Welcome to Hands Detail Shop 👋';
+  var welcomeText = isAdminDashboardPage
+    ? 'Ask for booking ops help, schedule checks, and service/package quick references. I can help you move faster in daily dashboard work.'
+    : "Ask me anything — pricing, services, booking, service area. I'm here to help you get your vehicle looking its best.";
+  var initialAssistantMessage = isAdminDashboardPage
+    ? 'Hey Nazir, I am in admin mode. I can help triage bookings, validate service selections, and draft quick customer-ready responses from the official pricing and policy set. What do you want to handle first?'
+    : "Hey! I'm the Hands Detail assistant. We've been serving Pittsburgh and the surrounding area for 16 years — over 5,000 vehicles detailed. What can I help you with today?";
+
   var widgetHTML = `
   <button id="hds-launcher" aria-label="Open Hands Detail chat assistant">
     🖐️
@@ -491,12 +525,12 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
     </div>
     <div class="hds-messages" id="hds-messages">
       <div class="hds-welcome-card">
-        <div class="hds-welcome-title">Welcome to Hands Detail Shop 👋</div>
-        <div class="hds-welcome-text">Ask me anything — pricing, services, booking, service area. I'm here to help you get your vehicle looking its best.</div>
+        <div class="hds-welcome-title">${welcomeTitle}</div>
+        <div class="hds-welcome-text">${welcomeText}</div>
       </div>
       <div class="hds-msg hds-assistant">
         <div class="hds-msg-avatar">🖐️</div>
-        <div class="hds-msg-bubble">Hey! I'm the Hands Detail assistant. We've been serving Pittsburgh and the surrounding area for 16 years — over 5,000 vehicles detailed. What can I help you with today?</div>
+        <div class="hds-msg-bubble">${initialAssistantMessage}</div>
       </div>
     </div>
     <div class="hds-quick-replies" id="hds-quick-replies">
@@ -507,7 +541,7 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
     </div>
     <div class="hds-input-area">
       <div class="hds-input-row">
-        <textarea class="hds-textarea" id="hds-input" placeholder="Ask about pricing, booking, services..." rows="1"></textarea>
+        <textarea class="hds-textarea" id="hds-input" aria-label="Message Hands Detail assistant" placeholder="Ask about pricing, booking, services..." rows="1"></textarea>
         <button class="hds-send-btn" id="hds-send" aria-label="Send message">
           <svg class="hds-send-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
@@ -515,6 +549,7 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
         </button>
       </div>
       <div class="hds-input-footer">Powered by Claude AI · Hands Detail Shop</div>
+      <div class="hds-live-bar" id="hds-live-bar"></div>
     </div>
   </div>
   `;
@@ -608,7 +643,8 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
 
     var bubble = document.createElement('div');
     bubble.className = 'hds-msg-bubble';
-    bubble.innerHTML = '<div class="hds-typing"><div class="hds-typing-dot"></div><div class="hds-typing-dot"></div><div class="hds-typing-dot"></div></div>';
+    bubble.innerHTML =
+      '<div class="hds-typing"><div class="hds-typing-dot"></div><div class="hds-typing-dot"></div><div class="hds-typing-dot"></div></div>';
 
     div.appendChild(avatar);
     div.appendChild(bubble);
@@ -640,7 +676,9 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
     showTyping();
 
     // Always route through secure Cloud Function — never expose API key in browser
-    var endpoint = window.HANDS_CHAT_ENDPOINT || 'https://us-central1-hands-detail.cloudfunctions.net/claudeChat';
+    var endpoint =
+      window.HANDS_CHAT_ENDPOINT ||
+      'https://us-central1-hands-detail.cloudfunctions.net/claudeChat';
 
     fetch(endpoint, {
       method: 'POST',
@@ -648,10 +686,12 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
       body: JSON.stringify({
         messages: history,
         system: SYSTEM_PROMPT,
-        max_tokens: 1000
-      })
+        max_tokens: 1000,
+      }),
     })
-      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        return res.json();
+      })
       .then(function (data) {
         var rawReply =
           (data.content && data.content[0] && data.content[0].text) ||
@@ -662,7 +702,9 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
 
         // Detect [BOOKING_READY:{...}] marker from Claude
         var bookingMatch = rawReply.match(/\[BOOKING_READY:(\{[\s\S]*?\})\]/);
-        var reply = bookingMatch ? rawReply.replace(/\[BOOKING_READY:\{[\s\S]*?\}\]/, '').trim() : rawReply;
+        var reply = bookingMatch
+          ? rawReply.replace(/\[BOOKING_READY:\{[\s\S]*?\}\]/, '').trim()
+          : rawReply;
 
         addMessage('assistant', reply);
         history.push({ role: 'assistant', content: reply });
@@ -693,22 +735,39 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
   // ── Booking card helpers ─────────────────────────────────────────────────
   function esc(str) {
     if (!str) return '';
-    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function formatDateDisplay(d) {
     if (!d) return 'TBD';
     var p = d.split('-');
     if (p.length !== 3) return d;
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    return months[parseInt(p[1],10)-1] + ' ' + parseInt(p[2],10) + ', ' + p[0];
+    var months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    return months[parseInt(p[1], 10) - 1] + ' ' + parseInt(p[2], 10) + ', ' + p[0];
   }
 
   function formatTimeDisplay(t) {
     if (!t) return 'TBD';
     var p = t.split(':');
     if (p.length < 2) return t;
-    var h = parseInt(p[0],10);
+    var h = parseInt(p[0], 10);
     var ampm = h >= 12 ? 'PM' : 'AM';
     return (h % 12 || 12) + ':' + p[1] + ' ' + ampm;
   }
@@ -724,31 +783,39 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
       ['Name', esc(payload.name)],
       ['Phone', esc(payload.phone)],
     ];
-    if (payload.email)   rows.push(['Email',    esc(payload.email)]);
-    if (payload.vehicle) rows.push(['Vehicle',  esc(payload.vehicle)]);
+    if (payload.email) rows.push(['Email', esc(payload.email)]);
+    if (payload.vehicle) rows.push(['Vehicle', esc(payload.vehicle)]);
     if (payload.address) rows.push(['Location', esc(payload.address)]);
-    if (payload.notes)   rows.push(['Notes',    esc(payload.notes)]);
+    if (payload.notes) rows.push(['Notes', esc(payload.notes)]);
 
-    var rowsHtml = rows.map(function(r) {
-      return '<div class="hds-booking-row"><span class="hds-booking-label">' + r[0] + '</span><span class="hds-booking-value">' + r[1] + '</span></div>';
-    }).join('');
+    var rowsHtml = rows
+      .map(function (r) {
+        return (
+          '<div class="hds-booking-row"><span class="hds-booking-label">' +
+          r[0] +
+          '</span><span class="hds-booking-value">' +
+          r[1] +
+          '</span></div>'
+        );
+      })
+      .join('');
 
     card.innerHTML =
       '<div class="hds-booking-card-title">📋 Booking Summary</div>' +
       rowsHtml +
       '<div class="hds-booking-note">No payment now — Nazir will call or text you to confirm the slot and collect the $30 deposit.</div>' +
       '<div class="hds-booking-actions">' +
-        '<button class="hds-confirm-btn">✓ Confirm Booking</button>' +
-        '<button class="hds-edit-btn">Edit</button>' +
+      '<button class="hds-confirm-btn">✓ Confirm Booking</button>' +
+      '<button class="hds-edit-btn">Edit</button>' +
       '</div>';
 
     messagesEl.appendChild(card);
     messagesEl.scrollTop = messagesEl.scrollHeight;
 
-    card.querySelector('.hds-confirm-btn').addEventListener('click', function() {
+    card.querySelector('.hds-confirm-btn').addEventListener('click', function () {
       submitInquiry(payload, card);
     });
-    card.querySelector('.hds-edit-btn').addEventListener('click', function() {
+    card.querySelector('.hds-edit-btn').addEventListener('click', function () {
       card.remove();
       addMessage('assistant', 'No problem! What would you like to change?');
       history.push({ role: 'assistant', content: 'No problem! What would you like to change?' });
@@ -764,27 +831,95 @@ Rules: Convert all dates to YYYY-MM-DD format. Convert all times to HH:MM 24-hou
     fetch('https://us-central1-hands-detail.cloudfunctions.net/submitBookingInquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
     })
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
-      if (data.success) {
-        var firstName = esc((payload.name || '').split(' ')[0]);
-        card.innerHTML =
-          '<div class="hds-booking-card-title" style="color:#4ade80">✅ Booking Request Sent!</div>' +
-          '<p style="color:rgba(255,255,255,0.75);font-size:12px;line-height:1.6;">Nazir will call or text <strong>' + esc(payload.phone) + '</strong> to confirm your slot and collect the $30 deposit.</p>';
-        addMessage('assistant', "You're all set, " + firstName + "! Nazir will reach out to " + payload.phone + " to confirm your appointment and lock in your spot. See you soon! \uD83D\uDE97\u2728");
-        history.push({ role: 'assistant', content: "Booking request confirmed." });
-      } else {
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (data) {
+        if (data.success) {
+          var firstName = esc((payload.name || '').split(' ')[0]);
+          card.innerHTML =
+            '<div class="hds-booking-card-title" style="color:#4ade80">✅ Booking Request Sent!</div>' +
+            '<p style="color:rgba(255,255,255,0.75);font-size:12px;line-height:1.6;">Nazir will call or text <strong>' +
+            esc(payload.phone) +
+            '</strong> to confirm your slot and collect the $30 deposit.</p>';
+          addMessage(
+            'assistant',
+            "You're all set, " +
+              firstName +
+              '! Nazir will reach out to ' +
+              payload.phone +
+              ' to confirm your appointment and lock in your spot. See you soon! \uD83D\uDE97\u2728'
+          );
+          history.push({ role: 'assistant', content: 'Booking request confirmed.' });
+        } else {
+          btn.disabled = false;
+          btn.textContent = '\u2713 Confirm Booking';
+          addMessage(
+            'assistant',
+            'There was an issue submitting your booking. Please call or text (412) 752-8684 directly!'
+          );
+        }
+      })
+      .catch(function () {
         btn.disabled = false;
         btn.textContent = '\u2713 Confirm Booking';
-        addMessage('assistant', 'There was an issue submitting your booking. Please call or text (412) 752-8684 directly!');
-      }
-    })
-    .catch(function() {
-      btn.disabled = false;
-      btn.textContent = '\u2713 Confirm Booking';
-      addMessage('assistant', "I couldn't send your booking right now. Please call or text Nazir directly at (412) 752-8684!");
-    });
+        addMessage(
+          'assistant',
+          "I couldn't send your booking right now. Please call or text Nazir directly at (412) 752-8684!"
+        );
+      });
   }
 
+  // ── Live Chat Bar ────────────────────────────────────────────────────────
+  function initLiveChatBar() {
+    var bar = document.getElementById('hds-live-bar');
+    if (!bar) return;
+
+    // Business hours: Tue–Sun 8 AM – 6 PM Eastern
+    var now = new Date();
+    // Use toLocaleString for reliable ET conversion
+    var etStr = now.toLocaleString('en-US', {
+      timeZone: 'America/New_York',
+      hour: 'numeric',
+      minute: 'numeric',
+      weekday: 'short',
+      hour12: false,
+    });
+    // etStr example: "Mon, 14:30"
+    var parts = etStr.match(/(\w+),?\s+(\d+):(\d+)/);
+    var isOpen = false;
+    if (parts) {
+      var day = parts[1];
+      var hour = parseInt(parts[2], 10);
+      var closedDays = ['Mon'];
+      if (closedDays.indexOf(day) === -1 && hour >= 8 && hour < 18) {
+        isOpen = true;
+      }
+    }
+
+    // Update status dot
+    var dot = document.querySelector('.hds-status-dot');
+    if (dot && !isOpen) dot.classList.add('offline');
+
+    var smsBody = isOpen
+      ? encodeURIComponent('Hi Nazir! I have a question about detailing.')
+      : encodeURIComponent(
+          "Hi Nazir! I saw you're closed right now but wanted to leave a message about detailing."
+        );
+    var smsHref = 'sms:+14127528684?body=' + smsBody;
+
+    var btn = document.createElement('a');
+    btn.href = smsHref;
+    btn.className = 'hds-live-btn' + (isOpen ? '' : ' offline');
+    btn.innerHTML = isOpen
+      ? '<span>💬</span> Text Nazir Directly'
+      : '<span>📅</span> Leave a Message';
+    btn.title = isOpen ? 'Text Nazir now' : "We're closed — leave a message";
+
+    bar.appendChild(btn);
+  }
+
+  initLiveChatBar();
+})();

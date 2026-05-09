@@ -9,7 +9,8 @@
     "firebase-functions": "^5.0.1",
     "cors": "^2.8.5",
     "square": "^38.0.0",
-    "nodemailer": "^6.9.0"
+    "nodemailer": "^6.9.0",
+    "twilio": "^5.0.0"
   },
   "scripts": {
     "serve": "firebase emulators:start --only functions",

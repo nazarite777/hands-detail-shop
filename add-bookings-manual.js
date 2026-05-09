@@ -7,7 +7,7 @@ const admin = require('firebase-admin');
 if (!admin.apps.length) {
   admin.initializeApp({
     projectId: 'hands-detail',
-    storageBucket: 'hands-detail.appspot.com'
+    storageBucket: 'hands-detail.appspot.com',
   });
 }
 
@@ -115,20 +115,21 @@ async function addTestBookings() {
     console.log('🚀 Adding test bookings to Firestore...\n');
 
     for (const booking of testBookings) {
-      const docRef = await firestore.collection('bookings').add({
+      await firestore.collection('bookings').add({
         ...booking,
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         duration: SERVICE_DURATIONS[booking.serviceType] || 4,
       });
 
-      console.log(`✅ Added booking: ${booking.serviceType} on ${booking.appointmentDate} at ${booking.appointmentTime}`);
+      console.log(
+        `✅ Added booking: ${booking.serviceType} on ${booking.appointmentDate} at ${booking.appointmentTime}`
+      );
       console.log(`   Location: ${booking.customerAddress}`);
       console.log(`   Duration: ~${SERVICE_DURATIONS[booking.serviceType] || 4} hours\n`);
     }
 
     console.log(`\n✅ Successfully added ${testBookings.length} test bookings!`);
     console.log('📅 Visit schedule.html to see the bookings displayed on the calendar.');
-    
   } catch (error) {
     console.error('❌ Error adding bookings:', error);
     process.exit(1);
@@ -141,13 +142,15 @@ async function addTestBookings() {
 
 // Run if executed directly
 if (require.main === module) {
-  addTestBookings().then(() => {
-    console.log('\n✅ Done!');
-    process.exit(0);
-  }).catch(err => {
-    console.error(err);
-    process.exit(1);
-  });
+  addTestBookings()
+    .then(() => {
+      console.log('\n✅ Done!');
+      process.exit(0);
+    })
+    .catch((err) => {
+      console.error(err);
+      process.exit(1);
+    });
 }
 
 module.exports = { addTestBookings };

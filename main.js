@@ -6,9 +6,14 @@
  * @returns {string} - Sanitized string
  */
 function sanitizeInput(str) {
+  if (str === null || str === undefined) return '';
+
   const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+  div.textContent = String(str);
+
+  // Defense-in-depth: remove event-handler and javascript protocol tokens
+  // from text values before using them in URLs or dynamic output.
+  return div.innerHTML.replace(/on[a-z]+\s*=/gi, '').replace(/javascript\s*:/gi, '');
 }
 
 /**
@@ -155,38 +160,38 @@ async function initializeJukebox() {
 
     // Use embedded audio config first, then try to fetch
     let audioConfig = window.AUDIO_CONFIG;
-    
+
     if (!audioConfig) {
       console.log('🎵 Jukebox: No embedded config, attempting to fetch');
-      
+
       // Fetch with timeout
       let response;
-      let filePath = '/audio-urls.json';
-      
+      const filePath = '/audio-urls.json';
+
       console.log('🎵 Jukebox: Attempting to fetch from', filePath);
-      
+
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
-      
+
       try {
         response = await fetch(filePath, { signal: controller.signal });
         clearTimeout(timeoutId);
-        
+
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }
-      } catch (e) {
+      } catch (_e) {
         clearTimeout(timeoutId);
         throw new Error('Could not load audio configuration from file');
       }
-      
+
       if (!response.ok) {
         throw new Error(`Failed to load audio-urls.json: HTTP ${response.status}`);
       }
-      
+
       audioConfig = await response.json();
     }
-    
+
     playlist = audioConfig.songs || [];
 
     console.log('🎵 Jukebox: Loaded', playlist.length, 'songs');
@@ -199,7 +204,8 @@ async function initializeJukebox() {
     }
 
     // Set up jukebox elements
-    const displayName = jukebox.querySelector('.jukebox-display .track-name') || createDisplayElement(jukebox);
+    const displayName =
+      jukebox.querySelector('.jukebox-display .track-name') || createDisplayElement(jukebox);
     const playBtn = jukebox.querySelector('.btn-play');
     const nextBtn = jukebox.querySelector('.btn-next');
     const prevBtn = jukebox.querySelector('.btn-prev');
@@ -249,11 +255,10 @@ async function initializeJukebox() {
     });
 
     console.log('🎵 Jukebox: Initialized successfully');
-
   } catch (error) {
     console.error('🎵 Jukebox: Error initializing jukebox:', error.message);
     console.error('Error stack:', error.stack);
-    
+
     // Show error in UI
     const jukebox = document.getElementById('jukebox');
     if (jukebox) {
@@ -290,15 +295,15 @@ function createDisplayElement(jukebox) {
 
 function loadTrack(index, displayElement, audioElement) {
   if (index < 0 || index >= playlist.length) return;
-  
+
   currentTrackIndex = index;
   const track = playlist[index];
-  
+
   audioElement.src = track.firebaseUrl;
   displayElement.textContent = `🎵 ${track.title} - ${track.artist}`;
 }
 
-function togglePlayPause(btn, audioElement, displayElement) {
+function togglePlayPause(btn, audioElement, _displayElement) {
   if (isPlaying) {
     audioElement.pause();
     btn.textContent = '▶ Play';
@@ -310,7 +315,7 @@ function togglePlayPause(btn, audioElement, displayElement) {
   }
 }
 
-function nextTrack(displayElement, audioElement, playBtn) {
+function nextTrack(displayElement, audioElement, _playBtn) {
   currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
   loadTrack(currentTrackIndex, displayElement, audioElement);
   if (isPlaying) {
@@ -318,7 +323,7 @@ function nextTrack(displayElement, audioElement, playBtn) {
   }
 }
 
-function prevTrack(displayElement, audioElement, playBtn) {
+function prevTrack(displayElement, audioElement, _playBtn) {
   currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
   loadTrack(currentTrackIndex, displayElement, audioElement);
   if (isPlaying) {
@@ -477,12 +482,22 @@ if (bookingForm) {
  * Handle mechanical services booking submission
  */
 async function handleMechanicalBooking(form) {
-  const nameField = form.querySelector('input[type="text"][placeholder*="John"]') || form.querySelector('input[type="text"]');
+  const nameField =
+    form.querySelector('input[type="text"][placeholder*="John"]') ||
+    form.querySelector('input[type="text"]');
   const phoneField = form.querySelector('input[type="tel"]');
   const emailField = form.querySelector('input[type="email"]');
-  const addressField = form.querySelector('input[type="text"][placeholder*="St,"]') || Array.from(form.querySelectorAll('input[type="text"]')).find(f => f.placeholder.includes('Pittsburgh'));
-  const makeField = Array.from(form.querySelectorAll('input[type="text"]')).find(f => f.placeholder.includes('Honda'));
-  const modelField = Array.from(form.querySelectorAll('input[type="text"]')).find(f => f.placeholder.includes('Accord'));
+  const addressField =
+    form.querySelector('input[type="text"][placeholder*="St,"]') ||
+    Array.from(form.querySelectorAll('input[type="text"]')).find((f) =>
+      f.placeholder.includes('Pittsburgh')
+    );
+  const makeField = Array.from(form.querySelectorAll('input[type="text"]')).find((f) =>
+    f.placeholder.includes('Honda')
+  );
+  const modelField = Array.from(form.querySelectorAll('input[type="text"]')).find((f) =>
+    f.placeholder.includes('Accord')
+  );
   const yearField = form.querySelector('input[type="number"][placeholder="2020"]');
   const mileageField = form.querySelector('input[type="number"][placeholder="65000"]');
   const notesField = form.querySelector('textarea');
@@ -556,7 +571,7 @@ async function handleMechanicalBooking(form) {
   }
 
   // Collect selected services
-  const selectedServices = Array.from(serviceCheckboxes).map(cb => cb.value);
+  const selectedServices = Array.from(serviceCheckboxes).map((cb) => cb.value);
 
   // Create booking object
   const bookingData = {
@@ -569,23 +584,26 @@ async function handleMechanicalBooking(form) {
       make: sanitizeInput(makeField.value.trim()),
       model: sanitizeInput(modelField.value.trim()),
       year: yearField.value.trim(),
-      mileage: mileageField?.value || 'Not provided'
+      mileage: mileageField?.value || 'Not provided',
     },
     services: selectedServices,
     notes: notesField?.value ? sanitizeInput(notesField.value.trim()) : '',
     status: 'pending',
-    paymentStatus: 'awaiting_invoice'
+    paymentStatus: 'awaiting_invoice',
   };
 
   try {
     // Send to Firebase
-    const response = await fetch('https://hands-detail-default-rtdb.firebaseio.com/mechanical-bookings.json', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(bookingData)
-    });
+    const response = await fetch(
+      'https://hands-detail-default-rtdb.firebaseio.com/mechanical-bookings.json',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(bookingData),
+      }
+    );
 
     if (!response.ok) {
       throw new Error('Failed to save booking');
@@ -605,7 +623,6 @@ async function handleMechanicalBooking(form) {
     setTimeout(() => {
       window.location.href = 'booking-confirmation.html';
     }, 2000);
-
   } catch (error) {
     console.error('Booking error:', error);
     alert('Error submitting booking. Please call us at (412) 752-8684 to book your service.');
@@ -633,7 +650,7 @@ Vehicle Information:
 - Mileage: ${bookingData.vehicle.mileage}
 
 Services Requested:
-${bookingData.services.map(s => `- ${s}`).join('\n')}
+${bookingData.services.map((s) => `- ${s}`).join('\n')}
 
 Additional Notes:
 ${bookingData.notes || 'None'}
@@ -645,7 +662,11 @@ Submitted: ${new Date(bookingData.timestamp).toLocaleString()}
 
     // Using email-integration.js if available, otherwise log for manual handling
     if (window.sendEmailViaEmailIntegration) {
-      await window.sendEmailViaEmailIntegration('NazirEl@handsdetailshop.com', `New Mechanical Booking: ${bookingData.name}`, emailBody);
+      await window.sendEmailViaEmailIntegration(
+        'NazirEl@handsdetailshop.com',
+        `New Mechanical Booking: ${bookingData.name}`,
+        emailBody
+      );
     } else {
       console.log('Email would be sent:', emailBody);
       // Email notification can be set up via Firebase Cloud Functions
@@ -661,7 +682,7 @@ Submitted: ${new Date(bookingData.timestamp).toLocaleString()}
 function showBookingSuccess(bookingData) {
   const modal = document.getElementById('bookingModal');
   const content = modal.querySelector('.modal-content');
-  
+
   const successHTML = `
     <div style="padding: 40px; text-align: center;">
       <div style="font-size: 3rem; margin-bottom: 20px;">✅</div>
@@ -741,51 +762,26 @@ function handleOriginalBooking(form) {
   const phone = sanitizeInput(phoneField.value.trim());
   const service = sanitizeInput(serviceField.value);
 
-  // Proceed with payment
-  const squareDepositLink = 'https://square.link/u/vScfV4jK';
-  const details = `${name} - ${phone} - ${service}`;
-
-  // Open payment window
-  const paymentWindow = window.open(
-    squareDepositLink + `?note=${encodeURIComponent(details)}`,
-    '_blank',
-    'noopener,noreferrer'
+  sessionStorage.setItem(
+    'hdsBookingDraft',
+    JSON.stringify({
+      name,
+      phone,
+      service,
+      source: 'site-booking-modal',
+      createdAt: Date.now(),
+    })
   );
 
-  if (paymentWindow) {
-    // Close modal and reset form
-    closeBookingModal();
-    form.reset();
-    
-    // Redirect to booking confirmation page with "While You Wait" music experience
-    setTimeout(() => {
-      window.location.href = 'booking-confirmation.html';
-    }, 300);
-  } else {
-    alert(
-      'Pop-up blocked! Please allow pop-ups for this site and try again.\n\nAlternatively, call us at (412) 752-8684 to book your appointment.'
-    );
-  }
-}
-
-
-// ===== SERVICES DROPDOWN TOGGLE =====
-
-function toggleServicesDropdown(button) {
-  const dropdown = button.closest('.services-dropdown');
-  if (dropdown) {
-    const menu = dropdown.querySelector('.dropdown-menu');
-    if (menu) {
-      menu.classList.toggle('active');
-      button.classList.toggle('active');
-    }
-  }
+  closeBookingModal();
+  form.reset();
+  window.location.href = 'booking.html';
 }
 
 // Close dropdown when clicking outside
-document.addEventListener('click', function(e) {
+document.addEventListener('click', function (e) {
   const dropdowns = document.querySelectorAll('.services-dropdown');
-  dropdowns.forEach(dropdown => {
+  dropdowns.forEach((dropdown) => {
     const button = dropdown.querySelector('.services-dropdown-btn');
     if (!dropdown.contains(e.target)) {
       const menu = dropdown.querySelector('.dropdown-menu');
@@ -817,7 +813,7 @@ if (bookingModal) {
  */
 function selectVehicle(element, vehicleType) {
   // Remove active class from all options
-  document.querySelectorAll('.quote-option').forEach(opt => {
+  document.querySelectorAll('.quote-option').forEach((opt) => {
     opt.style.borderColor = 'rgba(66, 165, 245, 0.3)';
     opt.style.background = 'linear-gradient(135deg, #0d1b2a, #1a2942)';
   });
@@ -832,132 +828,132 @@ function selectVehicle(element, vehicleType) {
     compact: {
       essential: '$65',
       executive: '$145',
-      ceramic: '$585'
+      ceramic: '$585',
     },
     midsize: {
       essential: '$75',
       executive: '$165',
-      ceramic: '$685'
+      ceramic: '$685',
     },
     suv: {
       essential: '$85',
       executive: '$185',
-      ceramic: '$785'
+      ceramic: '$785',
     },
     luxury: {
       essential: '$85',
       executive: '$185',
-      ceramic: '$785'
+      ceramic: '$785',
     },
 
     // Motorcycles
     motorcycle: {
       essential: '$85',
       executive: '$145',
-      ceramic: '$245'
+      ceramic: '$245',
     },
 
     // Fleet Vehicles
     fleet: {
       essential: '$45',
       executive: '$75',
-      ceramic: 'N/A'
+      ceramic: 'N/A',
     },
     'fleet-premium': {
       essential: '$75',
       executive: '$95',
-      ceramic: 'N/A'
+      ceramic: 'N/A',
     },
     'box-truck': {
       essential: '$95',
       executive: '$145',
-      ceramic: 'N/A'
+      ceramic: 'N/A',
     },
 
     // Semi Tractors
     semi: {
       essential: '$125',
       executive: '$185',
-      ceramic: 'N/A'
+      ceramic: 'N/A',
     },
 
     // Buses
     'mini-bus': {
       essential: '$145',
       executive: '$225',
-      ceramic: 'N/A'
+      ceramic: 'N/A',
     },
     'full-bus': {
       essential: '$285',
       executive: '$385',
-      ceramic: 'N/A'
+      ceramic: 'N/A',
     },
     'coach-bus': {
       essential: '$485',
       executive: '$685',
-      ceramic: 'N/A'
+      ceramic: 'N/A',
     },
 
     // Yachts & Boats
     'small-yacht': {
       essential: '$285',
       executive: '$385',
-      ceramic: '+$200'
+      ceramic: '+$200',
     },
     'medium-yacht': {
       essential: '$485',
       executive: '$685',
-      ceramic: '+$300'
+      ceramic: '+$300',
     },
     'large-yacht': {
       essential: '$885',
       executive: '$1,485',
-      ceramic: '+$500'
+      ceramic: '+$500',
     },
     'super-yacht': {
       essential: 'Custom',
       executive: 'Quote',
-      ceramic: 'Quote'
+      ceramic: 'Quote',
     },
 
     // RVs
     'class-b-rv': {
       essential: '$285',
       executive: '$385',
-      ceramic: '+$200'
+      ceramic: '+$200',
     },
     'class-c-rv': {
       essential: '$485',
       executive: '$685',
-      ceramic: '+$300'
+      ceramic: '+$300',
     },
     'class-a-rv': {
       essential: '$885',
       executive: '$1,285',
-      ceramic: '+$400'
+      ceramic: '+$400',
     },
     'luxury-rv': {
       essential: '$1,485',
       executive: '$2,485',
-      ceramic: '+$600'
+      ceramic: '+$600',
     },
 
     // Seasonal & Special
     winter: {
       essential: '$385',
       executive: '$485',
-      ceramic: '$585'
+      ceramic: '$585',
     },
     'interior-ceramic': {
       essential: '$285',
       executive: '$385',
-      ceramic: '$485'
+      ceramic: '$485',
     },
     'exterior-ceramic': {
       essential: '$585',
       executive: '$685',
-      ceramic: '$785'
-    }
+      ceramic: '$785',
+    },
   };
 
   // Update prices if elements exist
@@ -991,19 +987,19 @@ function selectVehicle(element, vehicleType) {
  */
 function playAudio(audioUrl) {
   let audioElement = document.getElementById('storyAudio');
-  
+
   if (!audioElement) {
     audioElement = document.createElement('audio');
     audioElement.id = 'storyAudio';
     document.body.appendChild(audioElement);
   }
-  
+
   if (audioUrl) {
     audioElement.src = audioUrl;
   }
-  
+
   if (audioElement.paused) {
-    audioElement.play().catch(error => {
+    audioElement.play().catch((error) => {
       console.log('Audio playback error:', error);
     });
   } else {
@@ -1031,30 +1027,30 @@ function stopAudio() {
  */
 function handleContactFormSubmit(event) {
   event.preventDefault();
-  
+
   const form = event.target;
   const name = form.querySelector('input[name="name"]').value;
   const email = form.querySelector('input[name="email"]').value;
   const phone = form.querySelector('input[name="phone"]').value;
   const subject = form.querySelector('select[name="subject"]').value;
   const message = form.querySelector('textarea[name="message"]').value;
-  
+
   // Client-side validation
   if (!validateName(name)) {
     alert('Please enter a valid name (letters, spaces, hyphens only)');
     return;
   }
-  
+
   if (!email || !email.includes('@')) {
     alert('Please enter a valid email address');
     return;
   }
-  
+
   if (phone && !validatePhone(phone)) {
     alert('Please enter a valid phone number');
     return;
   }
-  
+
   // Show loading indicator
   const loader = document.getElementById('loadingIndicator');
   if (loader) loader.classList.add('active');
@@ -1070,7 +1066,9 @@ function handleContactFormSubmit(event) {
       message: sanitizeInput(message),
     }),
   })
-    .then(function (res) { return res.json(); })
+    .then(function (res) {
+      return res.json();
+    })
     .then(function (data) {
       if (loader) loader.classList.remove('active');
       if (data.success) {
@@ -1126,9 +1124,9 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Close dropdown when clicking outside
-  document.addEventListener('click', function(e) {
+  document.addEventListener('click', function (e) {
     const dropdowns = document.querySelectorAll('.services-dropdown');
-    dropdowns.forEach(dropdown => {
+    dropdowns.forEach((dropdown) => {
       const button = dropdown.querySelector('.services-dropdown-btn');
       if (!dropdown.contains(e.target)) {
         const menu = dropdown.querySelector('.dropdown-menu');
@@ -1146,3 +1144,32 @@ document.addEventListener('DOMContentLoaded', function () {
     initializeJukebox();
   }
 });
+
+// ===== GLOBAL ONCLICK HANDLERS =====
+// These functions are called directly from HTML onclick attributes and must
+// remain accessible on the global window object.
+window.toggleServicesDropdown = toggleServicesDropdown;
+window.openBookingModal = openBookingModal;
+window.selectVehicle = selectVehicle;
+window.playAudio = playAudio;
+window.stopAudio = stopAudio;
+window.handleContactFormSubmit = handleContactFormSubmit;
+
+// ===== TEST EXPORTS =====
+// Expose pure utility functions for Jest instrumentation while keeping the
+// file loadable as a plain browser script.
+if (typeof module !== 'undefined') {
+  module.exports = {
+    validatePhone,
+    validateName,
+    sanitizeInput,
+    showFieldError,
+    clearFieldError,
+    openBookingModal,
+    closeBookingModal,
+    showBookingSuccess,
+    selectVehicle,
+    playAudio,
+    stopAudio,
+  };
+}

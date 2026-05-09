@@ -1,359 +1,1138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Aircraft Detailing Services — Hands Detail Shop | Pittsburgh</title>
-    <meta name="description" content="Exclusive aircraft detailing services in Pittsburgh Area. Aviation-grade products. Single engine piston from $295 exterior wash, $650 full detail. Mobile service available.">
-    <meta name="keywords" content="aircraft detailing Pittsburgh, aviation detailing, private jet detailing, business jet detailing, aircraft cleaning, professional aircraft services">
-    <meta property="og:title" content="Premium Aircraft Detailing | Hands Detail Shop">
-    <meta property="og:description" content="Professional aircraft detailing for private aircraft and business jets. Aviation-grade products. Single engine from $295, full detail from $650.">
-    <meta name="theme-color" content="#1565c0">
-    <link rel="canonical" href="https://handsdetailshop.com/aircraft-services.html">
-    <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aircraft & Aviation Detailing Pittsburgh PA | Hands Detail Shop</title>
+    <meta
+      name="description"
+      content="Aviation-grade aircraft detailing in Pittsburgh — private jets, pistons & helicopters. We come to your hangar. Exterior from $295, full detail from $650. (412) 752-8684."
+    />
+    <meta
+      name="keywords"
+      content="aircraft detailing Pittsburgh PA, aviation detailing near me, private jet detailing Pittsburgh, business jet cleaning PA, propeller plane detailing Pittsburgh, aircraft exterior polishing PA, jet interior detailing Pittsburgh, aircraft ceramic coating Pennsylvania, airplane cleaning service Pittsburgh, helicopter detailing PA, aviation wax and polish Pittsburgh, aircraft maintenance cleaning PA, professional aircraft detailer Pittsburgh, FAA compliant aircraft cleaning, airport detailing service Pennsylvania, aircraft detailing Arnold PA"
+    />
+    <meta property="og:title" content="Premium Aircraft Detailing | Hands Detail Shop" />
+    <meta
+      property="og:description"
+      content="Professional aircraft detailing for private aircraft and business jets. Aviation-grade products. Single engine from $295, full detail from $650."
+    />
+    <meta name="theme-color" content="#1565c0" />
+    <link rel="canonical" href="https://handsdetailshop.com/aircraft-services.html" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
     <!-- Header Navigation -->
     <header id="header">
-        <div class="nav-container">
-            <div class="logo-section">
-                <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
-                    <img src="logo.png" alt="Hands Detail Shop Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div style="display: none; font-size: 1.5rem; font-weight: 800; color: #c0c0c0; font-style: italic;">HANDS DETAIL</div>
-                </a>
+      <div class="nav-container">
+        <div class="logo-section">
+          <a href="index.html" style="display: flex; align-items: center; text-decoration: none">
+            <img
+              src="logo.png"
+              alt="Hands Detail Shop Logo"
+              class="logo-img"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <div
+              style="
+                display: none;
+                font-size: 1.5rem;
+                font-weight: 800;
+                color: #c0c0c0;
+                font-style: italic;
+              "
+            >
+              HANDS DETAIL
             </div>
-
-            <nav class="nav-menu">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="our-story.html" class="nav-link">Our Story</a>
-                <div class="services-dropdown">
-                    <button class="services-dropdown-btn nav-link" onclick="toggleServicesDropdown(this)">Services</button>
-                    <div class="dropdown-menu">
-                        <a href="services.html" class="dropdown-item">📋 All Services Overview</a>
-                        <a href="personal-vehicles.html" class="dropdown-item">🚗 Personal Vehicles</a>
-                        <a href="marine-services.html" class="dropdown-item">⛵ Marine & Yachts</a>
-                        <a href="rv-services.html" class="dropdown-item">🚐 RV & Motorhomes</a>
-                        <a href="fleet-services.html" class="dropdown-item">🚛 Fleet & Commercial</a>
-                        <a href="motorcycle-services.html" class="dropdown-item">🏍 Motorcycle</a>
-                        <a href="aircraft-services.html" class="dropdown-item">✈️ Aircraft</a>
-                        <a href="under-the-hood.html" class="dropdown-item">⚙️ Mechanical Services</a>
-                    </div>
-                </div>
-                <a href="membership.html" class="nav-link">Membership</a>
-                <a href="gallery.html" class="nav-link">Gallery</a>
-                <a href="quote.html" class="nav-link">Quote</a>
-                <a href="reviews.html" class="nav-link">Reviews</a>
-                <a href="https://handsdetailshop.medium.com" target="_blank" class="nav-link">Blog</a>
-                <a href="contact.html" class="nav-link">Contact</a>
-                <a href="careers.html" class="nav-link">Careers</a>
-                <div class="contact-header">
-                    <span class="hours-header">🕒 Mon-Sat 8AM-6PM</span>
-                    <a href="tel:4127528684" class="btn-call">📞 Call</a>
-                    <a href="sms:4127528684" class="btn-text">💬 Text</a>
-                    <a href="#" onclick="openBookingModal(); return false;" class="cta-header">Book Now</a>
-                </div>
-            </nav>
-
-            <div class="mobile-menu-toggle" id="mobileToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+          </a>
         </div>
 
-        <nav class="mobile-nav" id="mobileNav">
-            <a href="index.html">Home</a>
-            <a href="our-story.html">Our Story</a>
-            <a href="services.html">All Services Overview</a>
-            <a href="personal-vehicles.html">🚗 Personal Vehicles</a>
-            <a href="marine-services.html">⛵ Marine & Yachts</a>
-            <a href="rv-services.html">🚐 RV & Motorhomes</a>
-            <a href="fleet-services.html">🚛 Fleet & Commercial</a>
-            <a href="motorcycle-services.html">🏍 Motorcycle</a>
-            <a href="aircraft-services.html">✈️ Aircraft</a>
-            <a href="under-the-hood.html">⚙️ Mechanical Services</a>
-            <a href="membership.html">Membership</a>
-            <a href="quote.html">Get Quote</a>
-            <a href="reviews.html">Reviews</a>
-            <a href="https://handsdetailshop.medium.com" target="_blank">Blog</a>
-            <a href="contact.html">Contact</a>
-            <a href="tel:4127528684" style="background: linear-gradient(135deg, #1565c0, #1e88e5, #42a5f5); text-align: center; margin-top: 10px; border: 1px solid rgba(160,160,160,0.3);">📞 Call Now</a>
-            <a href="sms:4127528684" style="background: rgba(50,50,50,0.5); text-align: center; margin-top: 10px; border: 1px solid rgba(160,160,160,0.3);">💬 Text Now</a>
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="our-story.html" class="nav-link">Our Story</a>
+          <div class="services-dropdown">
+            <button class="services-dropdown-btn nav-link" onclick="toggleServicesDropdown(this)">
+              Services
+            </button>
+            <div class="dropdown-menu">
+              <a href="services.html" class="dropdown-item">📋 All Services Overview</a>
+              <a href="personal-vehicles.html" class="dropdown-item">🚗 Personal Vehicles</a>
+              <a href="marine-services.html" class="dropdown-item">⛵ Marine & Yachts</a>
+              <a href="rv-services.html" class="dropdown-item">🚐 RV & Motorhomes</a>
+              <a href="fleet-services.html" class="dropdown-item">🚛 Fleet & Commercial</a>
+              <a href="motorcycle-services.html" class="dropdown-item">🏍 Motorcycle</a>
+              <a href="aircraft-services.html" class="dropdown-item">✈️ Aircraft</a>
+              <a href="under-the-hood.html" class="dropdown-item">⚙️ Mechanical Services</a>
+            </div>
+          </div>
+          <a href="membership.html" class="nav-link">Membership</a>
+          <a href="referral.html" class="nav-link">&#127873; Refer & Earn</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="quote.html" class="nav-link">Quote</a>
+
+          <a href="reviews.html" class="nav-link">Reviews</a>
+          <a href="pricing.html" class="nav-link">💰 Pricing</a>
+          <a href="blog.html" class="nav-link">Blog</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="careers.html" class="nav-link">Careers</a>
+          <div class="contact-header">
+            <span class="hours-header">🕒 Tue-Sun 8AM-6PM</span>
+            <a href="tel:4127528684" class="btn-call">📞 Call</a>
+            <a href="sms:4127528684" class="btn-text">💬 Text</a>
+            <a
+              href="#"
+              onclick="
+                openBookingModal();
+                return false;
+              "
+              class="cta-header"
+              >Book Now</a
+            >
+          </div>
         </nav>
+
+        <div class="mobile-menu-toggle" id="mobileToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav">
+        <a href="index.html">Home</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="services.html">All Services Overview</a>
+        <a href="personal-vehicles.html">🚗 Personal Vehicles</a>
+        <a href="marine-services.html">⛵ Marine & Yachts</a>
+        <a href="rv-services.html">🚐 RV & Motorhomes</a>
+        <a href="fleet-services.html">🚛 Fleet & Commercial</a>
+        <a href="motorcycle-services.html">🏍 Motorcycle</a>
+        <a href="aircraft-services.html">✈️ Aircraft</a>
+        <a href="under-the-hood.html">⚙️ Mechanical Services</a>
+        <a href="membership.html">Membership</a>
+        <a href="quote.html">Get Quote</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a
+          href="tel:4127528684"
+          style="
+            background: linear-gradient(135deg, #1565c0, #1e88e5, #42a5f5);
+            text-align: center;
+            margin-top: 10px;
+            border: 1px solid rgba(160, 160, 160, 0.3);
+          "
+          >📞 Call Now</a
+        >
+        <a
+          href="sms:4127528684"
+          style="
+            background: rgba(50, 50, 50, 0.5);
+            text-align: center;
+            margin-top: 10px;
+            border: 1px solid rgba(160, 160, 160, 0.3);
+          "
+          >💬 Text Now</a
+        >
+      </nav>
     </header>
 
     <!-- Promotional Banner -->
-    <div class="promo-banner" style="margin-top: 70px;">
-        🌞 Spring Into Summer: Book a full detail in April or May and receive 30% off your next exterior wash in July | 🛥️ Marine Season Opener: 15% off all marine detail packages in April & May | 🚛 Fleet First Look: First fleet vehicle 10% off for new fleet clients | 🔁 Refer & Ride: Refer a friend who books and pays and receive 30% off your next exterior wash | 📞 (412) 752-8684
+    <div class="promo-banner" style="margin-top: 70px">
+      🌞 Spring Into Summer: Book a full detail in April or May and receive 30% off your next
+      exterior wash in July | 🛥️ Marine Season Opener: 15% off all marine detail packages in April &
+      May | 🚛 Fleet First Look: First fleet vehicle 10% off for new fleet clients | 🔁 Refer &
+      Ride: Refer a friend who books and pays and receive 30% off your next exterior wash | 📞 (412)
+      752-8684
     </div>
 
     <!-- Hero Section -->
-    <section style="padding-top: 180px; background: linear-gradient(135deg, #0d1b2a 0%, #1a2942 50%, #0d1b2a 100%); position: relative; overflow: hidden; text-align: center;">
-        <div class="section-container" style="z-index: 2; position: relative;">
-            <h1 style="font-size: 3.5rem; color: #e0e0e0; margin-bottom: 15px; font-weight: 900; letter-spacing: -1px;">
-                ✈️ Premium Aircraft Detailing
-            </h1>
-            <p style="font-size: 1.3rem; color: #b3d9ff; margin-bottom: 30px;">
-                Professional mobile detailing for private aircraft, business jets & aviation
-            </p>
-            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-                <a href="#" onclick="openBookingModal(); return false;" class="cta-button" style="font-size: 1.1rem;">✈️ Book Aircraft Detail</a>
-                <a href="tel:4127528684" class="cta-button" style="background: rgba(66, 165, 245, 0.2); border: 2px solid #42a5f5; font-size: 1.1rem; color: #42a5f5;">📞 Call: (412) 752-8684</a>
-            </div>
+    <section
+      style="
+        padding-top: 180px;
+        background: linear-gradient(135deg, #0d1b2a 0%, #1a2942 50%, #0d1b2a 100%);
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      "
+    >
+      <div class="section-container" style="z-index: 2; position: relative">
+        <h1
+          style="
+            font-size: 3.5rem;
+            color: #e0e0e0;
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: -1px;
+          "
+        >
+          ✈️ Premium Aircraft Detailing
+        </h1>
+        <p style="font-size: 1.3rem; color: #b3d9ff; margin-bottom: 30px">
+          Professional mobile detailing for private aircraft, business jets & aviation
+        </p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap">
+          <a
+            href="#"
+            onclick="
+              openBookingModal();
+              return false;
+            "
+            class="cta-button"
+            style="font-size: 1.1rem"
+            >✈️ Book Aircraft Detail</a
+          >
+          <a
+            href="tel:4127528684"
+            class="cta-button"
+            style="
+              background: rgba(66, 165, 245, 0.2);
+              border: 2px solid #42a5f5;
+              font-size: 1.1rem;
+              color: #42a5f5;
+            "
+            >📞 Call: (412) 752-8684</a
+          >
         </div>
-        <div style="position: absolute; top: -50px; right: -50px; font-size: 25rem; opacity: 0.03; z-index: 1;">✈️</div>
+      </div>
+      <div
+        style="
+          position: absolute;
+          top: -50px;
+          right: -50px;
+          font-size: 25rem;
+          opacity: 0.03;
+          z-index: 1;
+        "
+      >
+        ✈️
+      </div>
     </section>
 
     <!-- Aircraft Packages Section -->
-    <section class="detail-section" style="background: linear-gradient(135deg, #0f1419 0%, #1a2942 50%, #0f1419 100%);border-top: 3px solid #42a5f5;">
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">✈️ Premium Aviation Detailing</h2>
-                <p class="section-subtitle">Professional aviation detailing — aviation-grade products used on every aircraft</p>
-                <p style="color: #66bb6a; margin-top: 15px; font-size: 1rem; font-weight: 600;">
-                    ⭐ EXCLUSIVE: Only premium aircraft detailing company in Pittsburgh region with mobile service capability
-                </p>
-            </div>
-
-            <!-- Pricing Note -->
-            <div style="margin-bottom: 40px; padding: 20px 25px; background: rgba(66, 165, 245, 0.1); border-radius: 12px; border-left: 4px solid #42a5f5;">
-                <p style="color: #b3d9ff; margin: 0; font-size: 0.95rem;">✈️ <strong>Aviation-grade products used on every aircraft.</strong> Clients may supply preferred products or request specific brands. Products sourced by HDS are invoiced at cost.</p>
-            </div>
-
-            <!-- Pricing Table -->
-            <div style="overflow-x: auto; margin-bottom: 40px;">
-                <table style="width: 100%; border-collapse: collapse; background: rgba(13, 27, 42, 0.8); border-radius: 12px; overflow: hidden;">
-                    <thead>
-                        <tr style="background: linear-gradient(135deg, rgba(66, 165, 245, 0.3), rgba(30, 136, 229, 0.2));">
-                            <th style="padding: 18px 20px; text-align: left; color: #90caf9; font-size: 1rem; border-bottom: 2px solid rgba(66, 165, 245, 0.4);">Service</th>
-                            <th style="padding: 18px 16px; text-align: center; color: #90caf9; font-size: 0.95rem; border-bottom: 2px solid rgba(66, 165, 245, 0.4);">✈️ Single Engine Piston</th>
-                            <th style="padding: 18px 16px; text-align: center; color: #90caf9; font-size: 0.95rem; border-bottom: 2px solid rgba(66, 165, 245, 0.4);">✈️ Twin Engine / Turboprop</th>
-                            <th style="padding: 18px 16px; text-align: center; color: #90caf9; font-size: 0.95rem; border-bottom: 2px solid rgba(66, 165, 245, 0.4);">🛩️ Light Jet</th>
-                            <th style="padding: 18px 16px; text-align: center; color: #90caf9; font-size: 0.95rem; border-bottom: 2px solid rgba(66, 165, 245, 0.4);">🚁 Helicopter</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr style="border-bottom: 1px solid rgba(66, 165, 245, 0.15);">
-                            <td style="padding: 20px 20px; color: #e0e0e0; font-weight: 600; font-size: 1rem;">
-                                Exterior Wash &amp; Dry
-                                <div style="color: #a0a0a0; font-size: 0.85rem; font-weight: 400; margin-top: 4px;">Hand wash, dry, basic wipe-down</div>
-                            </td>
-                            <td style="padding: 20px 16px; text-align: center; color: #42a5f5; font-weight: 700; font-size: 1.1rem;">$295</td>
-                            <td style="padding: 20px 16px; text-align: center; color: #42a5f5; font-weight: 700; font-size: 1.1rem;">$495</td>
-                            <td style="padding: 20px 16px; text-align: center; color: #42a5f5; font-weight: 700; font-size: 1.1rem;">$1,500+</td>
-                            <td style="padding: 20px 16px; text-align: center; color: #42a5f5; font-weight: 700; font-size: 1.1rem;">$1,200+</td>
-                        </tr>
-                        <tr style="border-bottom: 1px solid rgba(66, 165, 245, 0.15); background: rgba(66, 165, 245, 0.04);">
-                            <td style="padding: 20px 20px; color: #e0e0e0; font-weight: 600; font-size: 1rem;">
-                                Interior Detail
-                                <div style="color: #a0a0a0; font-size: 0.85rem; font-weight: 400; margin-top: 4px;">Cabin clean, seats, windows</div>
-                            </td>
-                            <td style="padding: 20px 16px; text-align: center; color: #42a5f5; font-weight: 700; font-size: 1.1rem;">$225</td>
-                            <td style="padding: 20px 16px; text-align: center; color: #42a5f5; font-weight: 700; font-size: 1.1rem;">$375</td>
-                            <td style="padding: 20px 16px; text-align: center; color: #64b5f6; font-weight: 600; font-size: 0.95rem; font-style: italic;">Custom Quote</td>
-                            <td style="padding: 20px 16px; text-align: center; color: #888; font-size: 0.9rem;">—</td>
-                        </tr>
-                        <tr style="background: rgba(66, 165, 245, 0.08);">
-                            <td style="padding: 20px 20px; color: #e0e0e0; font-weight: 600; font-size: 1rem;">
-                                Full Detail
-                                <div style="color: #a0a0a0; font-size: 0.85rem; font-weight: 400; margin-top: 4px;">Exterior + Interior combined</div>
-                            </td>
-                            <td style="padding: 20px 16px; text-align: center; color: #42a5f5; font-weight: 700; font-size: 1.1rem;">$650</td>
-                            <td style="padding: 20px 16px; text-align: center; color: #42a5f5; font-weight: 700; font-size: 1.1rem;">$950</td>
-                            <td style="padding: 20px 16px; text-align: center; color: #64b5f6; font-weight: 600; font-size: 0.95rem; font-style: italic;">Custom Quote</td>
-                            <td style="padding: 20px 16px; text-align: center; color: #64b5f6; font-weight: 600; font-size: 0.95rem; font-style: italic;">Custom Quote</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Service Cards -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-top: 10px;">
-                <!-- Exterior Wash & Dry -->
-                <div style="background: linear-gradient(135deg, #0d1b2a, #1a2942); border: 2px solid #42a5f5; border-radius: 15px; overflow: hidden;">
-                    <div style="background: linear-gradient(135deg, rgba(66, 165, 245, 0.2), rgba(100, 181, 246, 0.1)); padding: 25px; border-bottom: 1px solid rgba(66, 165, 245, 0.2);">
-                        <h3 style="color: #90caf9; margin: 0 0 8px; font-size: 1.3rem; font-weight: 700;">Exterior Wash &amp; Dry</h3>
-                        <p style="color: #a0a0a0; margin: 0; font-size: 0.9rem;">Single Engine $295 &nbsp;|&nbsp; Twin/Turboprop $495 &nbsp;|&nbsp; Light Jet $1,500+ &nbsp;|&nbsp; Helicopter $1,200+</p>
-                    </div>
-                    <div style="padding: 25px;">
-                        <ul style="list-style: none; padding: 0; color: #a0a0a0;">
-                            <li style="padding: 8px 0;">✓ Aviation-safe hand wash & dry</li>
-                            <li style="padding: 8px 0;">✓ Fuselage wipe-down</li>
-                            <li style="padding: 8px 0;">✓ Window & windscreen clean</li>
-                            <li style="padding: 8px 0;">✓ Tire & wheel wipe-down</li>
-                            <li style="padding: 8px 0;">✓ Tire dressing applied</li>
-                        </ul>
-                        <button onclick="openBookingModal('Aircraft Exterior Wash')" style="background: linear-gradient(135deg, #1565c0, #42a5f5); color: white; width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px;">Book Exterior Wash</button>
-                    </div>
-                </div>
-
-                <!-- Interior Detail -->
-                <div style="background: linear-gradient(135deg, #0d1b2a, #1a2942); border: 2px solid #1e88e5; border-radius: 15px; overflow: hidden;">
-                    <div style="background: linear-gradient(135deg, rgba(30, 136, 229, 0.2), rgba(66, 165, 245, 0.1)); padding: 25px; border-bottom: 1px solid rgba(30, 136, 229, 0.2);">
-                        <h3 style="color: #64b5f6; margin: 0 0 8px; font-size: 1.3rem; font-weight: 700;">Interior Detail</h3>
-                        <p style="color: #a0a0a0; margin: 0; font-size: 0.9rem;">Single Engine $225 &nbsp;|&nbsp; Twin/Turboprop $375 &nbsp;|&nbsp; Light Jet — Custom Quote</p>
-                    </div>
-                    <div style="padding: 25px;">
-                        <ul style="list-style: none; padding: 0; color: #a0a0a0;">
-                            <li style="padding: 8px 0;">✓ Cabin deep clean & sanitization</li>
-                            <li style="padding: 8px 0;">✓ Seat & upholstery cleaning</li>
-                            <li style="padding: 8px 0;">✓ Interior windows & viewports</li>
-                            <li style="padding: 8px 0;">✓ Carpet & floor detailing</li>
-                            <li style="padding: 8px 0;">✓ Odor elimination</li>
-                        </ul>
-                        <button onclick="openBookingModal('Aircraft Interior')" style="background: linear-gradient(135deg, #1565c0, #1e88e5); color: white; width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px;">Book Interior Detail</button>
-                    </div>
-                </div>
-
-                <!-- Full Detail -->
-                <div style="background: linear-gradient(135deg, #0f1419, #1a2942); border: 3px solid #42a5f5; border-radius: 15px; overflow: hidden; position: relative; box-shadow: 0 0 20px rgba(66, 165, 245, 0.3);">
-                    <div style="position: absolute; top: 0; left: 0; right: 0; background: linear-gradient(90deg, rgba(66, 165, 245, 0.4), rgba(66, 165, 245, 0.1)); padding: 8px; text-align: center; color: #90caf9; font-weight: 700; font-size: 0.85rem;">⭐ BEST VALUE</div>
-                    <div style="background: linear-gradient(135deg, rgba(66, 165, 245, 0.3), rgba(100, 181, 246, 0.15)); padding: 25px; padding-top: 45px; border-bottom: 1px solid rgba(66, 165, 245, 0.3);">
-                        <h3 style="color: #90caf9; margin: 0 0 8px; font-size: 1.3rem; font-weight: 700;">Full Detail</h3>
-                        <p style="color: #a0a0a0; margin: 0; font-size: 0.9rem;">Single Engine $650 &nbsp;|&nbsp; Twin/Turboprop $950 &nbsp;|&nbsp; Light Jet — Custom Quote &nbsp;|&nbsp; Helicopter — Custom Quote</p>
-                    </div>
-                    <div style="padding: 25px;">
-                        <ul style="list-style: none; padding: 0; color: #a0a0a0;">
-                            <li style="padding: 8px 0;">✓ Complete exterior wash & dry</li>
-                            <li style="padding: 8px 0;">✓ Full interior clean & sanitize</li>
-                            <li style="padding: 8px 0;">✓ Leather/seat conditioning</li>
-                            <li style="padding: 8px 0;">✓ Windscreen & windows polished</li>
-                            <li style="padding: 8px 0;">✓ Tires, wheels & gear detail</li>
-                            <li style="padding: 8px 0;">✓ Odor elimination treatment</li>
-                        </ul>
-                        <button onclick="openBookingModal('Aircraft Full Detail')" style="background: linear-gradient(135deg, #42a5f5, #64b5f6); color: white; width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px;">Book Full Detail</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Add-Ons Section -->
-            <div style="margin-top: 60px; border-top: 2px solid rgba(66, 165, 245, 0.2); padding-top: 40px;">
-                <h3 style="color: #90caf9; font-size: 1.8rem; margin-bottom: 10px;">⭐ Aircraft Specialties & Add-Ons</h3>
-                <p style="color: #a0a0a0; margin-bottom: 30px;">Enhance your aircraft package with premium specialized services</p>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-                    <div style="background: rgba(66, 165, 245, 0.1); border: 1px solid rgba(66, 165, 245, 0.3); border-radius: 12px; padding: 25px;">
-                        <h4 style="color: #90caf9; margin: 0 0 10px; font-weight: 700;">Windscreen Ceramic Coating</h4>
-                        <p style="color: #b8b8b8; margin: 0 0 15px; font-size: 0.95rem;">Premium glass protection for aircraft</p>
-                        <p style="color: #42a5f5; font-size: 1.3rem; font-weight: 700; margin: 0;">+$2,500 - $5,000</p>
-                        <ul style="color: #a0a0a0; font-size: 0.9rem; margin-top: 12px; padding-left: 18px;">
-                            <li>Hydrophobic coating</li>
-                            <li>UV protection</li>
-                            <li>3-year durability</li>
-                        </ul>
-                    </div>
-
-                    <div style="background: rgba(66, 165, 245, 0.1); border: 1px solid rgba(66, 165, 245, 0.3); border-radius: 12px; padding: 25px;">
-                        <h4 style="color: #90caf9; margin: 0 0 10px; font-weight: 700;">Engine & Compartment Detail</h4>
-                        <p style="color: #b8b8b8; margin: 0 0 15px; font-size: 0.95rem;">Professional engine restoration</p>
-                        <p style="color: #42a5f5; font-size: 1.3rem; font-weight: 700; margin: 0;">+$1,500 - $4,000</p>
-                        <ul style="color: #a0a0a0; font-size: 0.9rem; margin-top: 12px; padding-left: 18px;">
-                            <li>Engine degreasing</li>
-                            <li>Component polishing</li>
-                            <li>Protective coating</li>
-                            <li>Safety inspection</li>
-                        </ul>
-                    </div>
-
-                    <div style="background: rgba(66, 165, 245, 0.1); border: 1px solid rgba(66, 165, 245, 0.3); border-radius: 12px; padding: 25px;">
-                        <h4 style="color: #90caf9; margin: 0 0 10px; font-weight: 700;">Interior Refurbishment</h4>
-                        <p style="color: #b8b8b8; margin: 0 0 15px; font-size: 0.95rem;">Cabin refresh & restoration</p>
-                        <p style="color: #42a5f5; font-size: 1.3rem; font-weight: 700; margin: 0;">+$2,000 - $6,000</p>
-                        <ul style="color: #a0a0a0; font-size: 0.9rem; margin-top: 12px; padding-left: 18px;">
-                            <li>Leather restoration</li>
-                            <li>Upholstery cleaning</li>
-                            <li>Carpet extraction</li>
-                            <li>Custom scent</li>
-                        </ul>
-                    </div>
-
-                    <div style="background: rgba(66, 165, 245, 0.1); border: 1px solid rgba(66, 165, 245, 0.3); border-radius: 12px; padding: 25px;">
-                        <h4 style="color: #90caf9; margin: 0 0 10px; font-weight: 700;">Avionics Panel Cleaning</h4>
-                        <p style="color: #b8b8b8; margin: 0 0 15px; font-size: 0.95rem;">Safe technology care</p>
-                        <p style="color: #42a5f5; font-size: 1.3rem; font-weight: 700; margin: 0;">+$1,000 - $2,500</p>
-                        <ul style="color: #a0a0a0; font-size: 0.9rem; margin-top: 12px; padding-left: 18px;">
-                            <li>Anti-static cleaning</li>
-                            <li>Display polishing</li>
-                            <li>Control surface detail</li>
-                            <li>Systems safe</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CTA Section -->
-            <div style="background: linear-gradient(135deg, rgba(66, 165, 245, 0.15), rgba(100, 181, 246, 0.05)); border: 1px solid rgba(66, 165, 245, 0.3); border-radius: 15px; padding: 40px; margin-top: 50px; text-align: center;">
-                <h3 style="color: #e0e0e0; font-size: 1.5rem; margin-bottom: 15px;">✈️ Ready to Schedule Your Aircraft Detailing?</h3>
-                <p style="color: #a0a0a0; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto; font-size: 1.05rem;">
-                    Specialized mobile aircraft detailing with military-precision expertise. Only premium aviation detailing company in Pittsburgh with FBO partnerships and mobile service capability.
-                </p>
-                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-                    <a href="tel:4127528684" style="background: linear-gradient(135deg, #42a5f5, #64b5f6); color: white; padding: 16px 40px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1.05rem; display: inline-block;">📞 (412) 752-8684</a>
-                    <a href="#" onclick="openBookingModal(); return false;" style="background: rgba(66, 165, 245, 0.2); border: 2px solid #42a5f5; color: #42a5f5; padding: 14px 40px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1.05rem; display: inline-block;">✈️ Book Online</a>
-                </div>
-            </div>
+    <section
+      class="detail-section"
+      style="
+        background: linear-gradient(135deg, #0f1419 0%, #1a2942 50%, #0f1419 100%);
+        border-top: 3px solid #42a5f5;
+      "
+    >
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">✈️ Premium Aviation Detailing</h2>
+          <p class="section-subtitle">
+            Professional aviation detailing — aviation-grade products used on every aircraft
+          </p>
+          <p style="color: #66bb6a; margin-top: 15px; font-size: 1rem; font-weight: 600">
+            ⭐ EXCLUSIVE: Only premium aircraft detailing company in Pittsburgh region with mobile
+            service capability
+          </p>
         </div>
+
+        <!-- Pricing Note -->
+        <div
+          style="
+            margin-bottom: 40px;
+            padding: 20px 25px;
+            background: rgba(66, 165, 245, 0.1);
+            border-radius: 12px;
+            border-left: 4px solid #42a5f5;
+          "
+        >
+          <p style="color: #b3d9ff; margin: 0; font-size: 0.95rem">
+            ✈️ <strong>Aviation-grade products used on every aircraft.</strong> Clients may supply
+            preferred products or request specific brands. Products sourced by HDS are invoiced at
+            cost.
+          </p>
+        </div>
+
+        <!-- Pricing Table -->
+        <div style="overflow-x: auto; margin-bottom: 40px">
+          <table
+            style="
+              width: 100%;
+              border-collapse: collapse;
+              background: rgba(13, 27, 42, 0.8);
+              border-radius: 12px;
+              overflow: hidden;
+            "
+          >
+            <thead>
+              <tr
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    rgba(66, 165, 245, 0.3),
+                    rgba(30, 136, 229, 0.2)
+                  );
+                "
+              >
+                <th
+                  style="
+                    padding: 18px 20px;
+                    text-align: left;
+                    color: #90caf9;
+                    font-size: 1rem;
+                    border-bottom: 2px solid rgba(66, 165, 245, 0.4);
+                  "
+                >
+                  Service
+                </th>
+                <th
+                  style="
+                    padding: 18px 16px;
+                    text-align: center;
+                    color: #90caf9;
+                    font-size: 0.95rem;
+                    border-bottom: 2px solid rgba(66, 165, 245, 0.4);
+                  "
+                >
+                  ✈️ Single Engine Piston
+                </th>
+                <th
+                  style="
+                    padding: 18px 16px;
+                    text-align: center;
+                    color: #90caf9;
+                    font-size: 0.95rem;
+                    border-bottom: 2px solid rgba(66, 165, 245, 0.4);
+                  "
+                >
+                  ✈️ Twin Engine / Turboprop
+                </th>
+                <th
+                  style="
+                    padding: 18px 16px;
+                    text-align: center;
+                    color: #90caf9;
+                    font-size: 0.95rem;
+                    border-bottom: 2px solid rgba(66, 165, 245, 0.4);
+                  "
+                >
+                  🛩️ Light Jet
+                </th>
+                <th
+                  style="
+                    padding: 18px 16px;
+                    text-align: center;
+                    color: #90caf9;
+                    font-size: 0.95rem;
+                    border-bottom: 2px solid rgba(66, 165, 245, 0.4);
+                  "
+                >
+                  🚁 Helicopter
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(66, 165, 245, 0.15)">
+                <td style="padding: 20px 20px; color: #e0e0e0; font-weight: 600; font-size: 1rem">
+                  Exterior Wash &amp; Dry
+                  <div
+                    style="color: #a0a0a0; font-size: 0.85rem; font-weight: 400; margin-top: 4px"
+                  >
+                    Hand wash, dry, basic wipe-down
+                  </div>
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #42a5f5;
+                    font-weight: 700;
+                    font-size: 1.1rem;
+                  "
+                >
+                  $295
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #42a5f5;
+                    font-weight: 700;
+                    font-size: 1.1rem;
+                  "
+                >
+                  $495
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #42a5f5;
+                    font-weight: 700;
+                    font-size: 1.1rem;
+                  "
+                >
+                  $1,500+
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #42a5f5;
+                    font-weight: 700;
+                    font-size: 1.1rem;
+                  "
+                >
+                  $1,200+
+                </td>
+              </tr>
+              <tr
+                style="
+                  border-bottom: 1px solid rgba(66, 165, 245, 0.15);
+                  background: rgba(66, 165, 245, 0.04);
+                "
+              >
+                <td style="padding: 20px 20px; color: #e0e0e0; font-weight: 600; font-size: 1rem">
+                  Interior Detail
+                  <div
+                    style="color: #a0a0a0; font-size: 0.85rem; font-weight: 400; margin-top: 4px"
+                  >
+                    Cabin clean, seats, windows
+                  </div>
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #42a5f5;
+                    font-weight: 700;
+                    font-size: 1.1rem;
+                  "
+                >
+                  $225
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #42a5f5;
+                    font-weight: 700;
+                    font-size: 1.1rem;
+                  "
+                >
+                  $375
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #64b5f6;
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                    font-style: italic;
+                  "
+                >
+                  Custom Quote
+                </td>
+                <td style="padding: 20px 16px; text-align: center; color: #888; font-size: 0.9rem">
+                  —
+                </td>
+              </tr>
+              <tr style="background: rgba(66, 165, 245, 0.08)">
+                <td style="padding: 20px 20px; color: #e0e0e0; font-weight: 600; font-size: 1rem">
+                  Full Detail
+                  <div
+                    style="color: #a0a0a0; font-size: 0.85rem; font-weight: 400; margin-top: 4px"
+                  >
+                    Exterior + Interior combined
+                  </div>
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #42a5f5;
+                    font-weight: 700;
+                    font-size: 1.1rem;
+                  "
+                >
+                  $650
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #42a5f5;
+                    font-weight: 700;
+                    font-size: 1.1rem;
+                  "
+                >
+                  $950
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #64b5f6;
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                    font-style: italic;
+                  "
+                >
+                  Custom Quote
+                </td>
+                <td
+                  style="
+                    padding: 20px 16px;
+                    text-align: center;
+                    color: #64b5f6;
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                    font-style: italic;
+                  "
+                >
+                  Custom Quote
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Service Cards -->
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 10px;
+          "
+        >
+          <!-- Exterior Wash & Dry -->
+          <div
+            style="
+              background: linear-gradient(135deg, #0d1b2a, #1a2942);
+              border: 2px solid #42a5f5;
+              border-radius: 15px;
+              overflow: hidden;
+            "
+          >
+            <div
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(66, 165, 245, 0.2),
+                  rgba(100, 181, 246, 0.1)
+                );
+                padding: 25px;
+                border-bottom: 1px solid rgba(66, 165, 245, 0.2);
+              "
+            >
+              <h3 style="color: #90caf9; margin: 0 0 8px; font-size: 1.3rem; font-weight: 700">
+                Exterior Wash &amp; Dry
+              </h3>
+              <p style="color: #a0a0a0; margin: 0; font-size: 0.9rem">
+                Single Engine $295 &nbsp;|&nbsp; Twin/Turboprop $495 &nbsp;|&nbsp; Light Jet $1,500+
+                &nbsp;|&nbsp; Helicopter $1,200+
+              </p>
+            </div>
+            <div style="padding: 25px">
+              <ul style="list-style: none; padding: 0; color: #a0a0a0">
+                <li style="padding: 8px 0">✓ Aviation-safe hand wash & dry</li>
+                <li style="padding: 8px 0">✓ Fuselage wipe-down</li>
+                <li style="padding: 8px 0">✓ Window & windscreen clean</li>
+                <li style="padding: 8px 0">✓ Tire & wheel wipe-down</li>
+                <li style="padding: 8px 0">✓ Tire dressing applied</li>
+              </ul>
+              <button
+                onclick="openBookingModal('Aircraft Exterior Wash')"
+                style="
+                  background: linear-gradient(135deg, #1565c0, #42a5f5);
+                  color: white;
+                  width: 100%;
+                  padding: 14px;
+                  border: none;
+                  border-radius: 8px;
+                  font-weight: 700;
+                  cursor: pointer;
+                  margin-top: 10px;
+                "
+              >
+                Book Exterior Wash
+              </button>
+            </div>
+          </div>
+
+          <!-- Interior Detail -->
+          <div
+            style="
+              background: linear-gradient(135deg, #0d1b2a, #1a2942);
+              border: 2px solid #1e88e5;
+              border-radius: 15px;
+              overflow: hidden;
+            "
+          >
+            <div
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(30, 136, 229, 0.2),
+                  rgba(66, 165, 245, 0.1)
+                );
+                padding: 25px;
+                border-bottom: 1px solid rgba(30, 136, 229, 0.2);
+              "
+            >
+              <h3 style="color: #64b5f6; margin: 0 0 8px; font-size: 1.3rem; font-weight: 700">
+                Interior Detail
+              </h3>
+              <p style="color: #a0a0a0; margin: 0; font-size: 0.9rem">
+                Single Engine $225 &nbsp;|&nbsp; Twin/Turboprop $375 &nbsp;|&nbsp; Light Jet —
+                Custom Quote
+              </p>
+            </div>
+            <div style="padding: 25px">
+              <ul style="list-style: none; padding: 0; color: #a0a0a0">
+                <li style="padding: 8px 0">✓ Cabin deep clean & sanitization</li>
+                <li style="padding: 8px 0">✓ Seat & upholstery cleaning</li>
+                <li style="padding: 8px 0">✓ Interior windows & viewports</li>
+                <li style="padding: 8px 0">✓ Carpet & floor detailing</li>
+                <li style="padding: 8px 0">✓ Odor elimination</li>
+              </ul>
+              <button
+                onclick="openBookingModal('Aircraft Interior')"
+                style="
+                  background: linear-gradient(135deg, #1565c0, #1e88e5);
+                  color: white;
+                  width: 100%;
+                  padding: 14px;
+                  border: none;
+                  border-radius: 8px;
+                  font-weight: 700;
+                  cursor: pointer;
+                  margin-top: 10px;
+                "
+              >
+                Book Interior Detail
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Detail -->
+          <div
+            style="
+              background: linear-gradient(135deg, #0f1419, #1a2942);
+              border: 3px solid #42a5f5;
+              border-radius: 15px;
+              overflow: hidden;
+              position: relative;
+              box-shadow: 0 0 20px rgba(66, 165, 245, 0.3);
+            "
+          >
+            <div
+              style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(
+                  90deg,
+                  rgba(66, 165, 245, 0.4),
+                  rgba(66, 165, 245, 0.1)
+                );
+                padding: 8px;
+                text-align: center;
+                color: #90caf9;
+                font-weight: 700;
+                font-size: 0.85rem;
+              "
+            >
+              ⭐ BEST VALUE
+            </div>
+            <div
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(66, 165, 245, 0.3),
+                  rgba(100, 181, 246, 0.15)
+                );
+                padding: 25px;
+                padding-top: 45px;
+                border-bottom: 1px solid rgba(66, 165, 245, 0.3);
+              "
+            >
+              <h3 style="color: #90caf9; margin: 0 0 8px; font-size: 1.3rem; font-weight: 700">
+                Full Detail
+              </h3>
+              <p style="color: #a0a0a0; margin: 0; font-size: 0.9rem">
+                Single Engine $650 &nbsp;|&nbsp; Twin/Turboprop $950 &nbsp;|&nbsp; Light Jet —
+                Custom Quote &nbsp;|&nbsp; Helicopter — Custom Quote
+              </p>
+            </div>
+            <div style="padding: 25px">
+              <ul style="list-style: none; padding: 0; color: #a0a0a0">
+                <li style="padding: 8px 0">✓ Complete exterior wash & dry</li>
+                <li style="padding: 8px 0">✓ Full interior clean & sanitize</li>
+                <li style="padding: 8px 0">✓ Leather/seat conditioning</li>
+                <li style="padding: 8px 0">✓ Windscreen & windows polished</li>
+                <li style="padding: 8px 0">✓ Tires, wheels & gear detail</li>
+                <li style="padding: 8px 0">✓ Odor elimination treatment</li>
+              </ul>
+              <button
+                onclick="openBookingModal('Aircraft Full Detail')"
+                style="
+                  background: linear-gradient(135deg, #42a5f5, #64b5f6);
+                  color: white;
+                  width: 100%;
+                  padding: 14px;
+                  border: none;
+                  border-radius: 8px;
+                  font-weight: 700;
+                  cursor: pointer;
+                  margin-top: 10px;
+                "
+              >
+                Book Full Detail
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add-Ons Section -->
+        <div
+          style="margin-top: 60px; border-top: 2px solid rgba(66, 165, 245, 0.2); padding-top: 40px"
+        >
+          <h3 style="color: #90caf9; font-size: 1.8rem; margin-bottom: 10px">
+            ⭐ Aircraft Specialties & Add-Ons
+          </h3>
+          <p style="color: #a0a0a0; margin-bottom: 30px">
+            Enhance your aircraft package with premium specialized services
+          </p>
+
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+              gap: 20px;
+            "
+          >
+            <div
+              style="
+                background: rgba(66, 165, 245, 0.1);
+                border: 1px solid rgba(66, 165, 245, 0.3);
+                border-radius: 12px;
+                padding: 25px;
+              "
+            >
+              <h4 style="color: #90caf9; margin: 0 0 10px; font-weight: 700">
+                Windscreen Ceramic Coating
+              </h4>
+              <p style="color: #b8b8b8; margin: 0 0 15px; font-size: 0.95rem">
+                Premium glass protection for aircraft
+              </p>
+              <p style="color: #42a5f5; font-size: 1.3rem; font-weight: 700; margin: 0">
+                +$2,500 - $5,000
+              </p>
+              <ul style="color: #a0a0a0; font-size: 0.9rem; margin-top: 12px; padding-left: 18px">
+                <li>Hydrophobic coating</li>
+                <li>UV protection</li>
+                <li>3-year durability</li>
+              </ul>
+            </div>
+
+            <div
+              style="
+                background: rgba(66, 165, 245, 0.1);
+                border: 1px solid rgba(66, 165, 245, 0.3);
+                border-radius: 12px;
+                padding: 25px;
+              "
+            >
+              <h4 style="color: #90caf9; margin: 0 0 10px; font-weight: 700">
+                Engine & Compartment Detail
+              </h4>
+              <p style="color: #b8b8b8; margin: 0 0 15px; font-size: 0.95rem">
+                Professional engine restoration
+              </p>
+              <p style="color: #42a5f5; font-size: 1.3rem; font-weight: 700; margin: 0">
+                +$1,500 - $4,000
+              </p>
+              <ul style="color: #a0a0a0; font-size: 0.9rem; margin-top: 12px; padding-left: 18px">
+                <li>Engine degreasing</li>
+                <li>Component polishing</li>
+                <li>Protective coating</li>
+                <li>Safety inspection</li>
+              </ul>
+            </div>
+
+            <div
+              style="
+                background: rgba(66, 165, 245, 0.1);
+                border: 1px solid rgba(66, 165, 245, 0.3);
+                border-radius: 12px;
+                padding: 25px;
+              "
+            >
+              <h4 style="color: #90caf9; margin: 0 0 10px; font-weight: 700">
+                Interior Refurbishment
+              </h4>
+              <p style="color: #b8b8b8; margin: 0 0 15px; font-size: 0.95rem">
+                Cabin refresh & restoration
+              </p>
+              <p style="color: #42a5f5; font-size: 1.3rem; font-weight: 700; margin: 0">
+                +$2,000 - $6,000
+              </p>
+              <ul style="color: #a0a0a0; font-size: 0.9rem; margin-top: 12px; padding-left: 18px">
+                <li>Leather restoration</li>
+                <li>Upholstery cleaning</li>
+                <li>Carpet extraction</li>
+                <li>Custom scent</li>
+              </ul>
+            </div>
+
+            <div
+              style="
+                background: rgba(66, 165, 245, 0.1);
+                border: 1px solid rgba(66, 165, 245, 0.3);
+                border-radius: 12px;
+                padding: 25px;
+              "
+            >
+              <h4 style="color: #90caf9; margin: 0 0 10px; font-weight: 700">
+                Avionics Panel Cleaning
+              </h4>
+              <p style="color: #b8b8b8; margin: 0 0 15px; font-size: 0.95rem">
+                Safe technology care
+              </p>
+              <p style="color: #42a5f5; font-size: 1.3rem; font-weight: 700; margin: 0">
+                +$1,000 - $2,500
+              </p>
+              <ul style="color: #a0a0a0; font-size: 0.9rem; margin-top: 12px; padding-left: 18px">
+                <li>Anti-static cleaning</li>
+                <li>Display polishing</li>
+                <li>Control surface detail</li>
+                <li>Systems safe</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div
+          style="
+            background: linear-gradient(
+              135deg,
+              rgba(66, 165, 245, 0.15),
+              rgba(100, 181, 246, 0.05)
+            );
+            border: 1px solid rgba(66, 165, 245, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 50px;
+            text-align: center;
+          "
+        >
+          <h3 style="color: #e0e0e0; font-size: 1.5rem; margin-bottom: 15px">
+            ✈️ Ready to Schedule Your Aircraft Detailing?
+          </h3>
+          <p
+            style="
+              color: #a0a0a0;
+              margin-bottom: 30px;
+              max-width: 700px;
+              margin-left: auto;
+              margin-right: auto;
+              font-size: 1.05rem;
+            "
+          >
+            Specialized mobile aircraft detailing with military-precision expertise. Only premium
+            aviation detailing company in Pittsburgh with FBO partnerships and mobile service
+            capability.
+          </p>
+          <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap">
+            <a
+              href="tel:4127528684"
+              style="
+                background: linear-gradient(135deg, #42a5f5, #64b5f6);
+                color: white;
+                padding: 16px 40px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 1.05rem;
+                display: inline-block;
+              "
+              >📞 (412) 752-8684</a
+            >
+            <a
+              href="#"
+              onclick="
+                openBookingModal();
+                return false;
+              "
+              style="
+                background: rgba(66, 165, 245, 0.2);
+                border: 2px solid #42a5f5;
+                color: #42a5f5;
+                padding: 14px 40px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 1.05rem;
+                display: inline-block;
+              "
+              >✈️ Book Online</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Highlight Section -->
+    <section
+      style="
+        background: linear-gradient(
+          135deg,
+          rgba(255, 152, 0, 0.15) 0%,
+          rgba(66, 165, 245, 0.15) 100%
+        );
+        border: 2px solid rgba(255, 152, 0, 0.3);
+        padding: 50px 20px;
+        text-align: center;
+        margin: 40px 0;
+      "
+    >
+      <div class="section-container">
+        <h2 style="color: #ffb74d; font-size: 2rem; margin-bottom: 10px">
+          📚 Learn More on Our Blog
+        </h2>
+        <p
+          style="
+            color: #b3d9ff;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+          "
+        >
+          Discover expert tips, maintenance guides, and insider knowledge on auto detailing. Our
+          blog covers everything from paint protection to interior care.
+        </p>
+        <a
+          href="blog.html"
+          class="cta-button"
+          style="
+            background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
+            border: none;
+            font-size: 1.05rem;
+            padding: 15px 40px;
+            color: #1a1a1a;
+            font-weight: 600;
+          "
+          >Read Our Blog</a
+        >
+      </div>
+    </section>
+
+    <!-- EMAIL CAPTURE / LEAD MAGNET -->
+    <section
+      style="
+        background: linear-gradient(135deg, rgba(156, 39, 176, 0.1), rgba(233, 30, 99, 0.1));
+        border-top: 1px solid rgba(156, 39, 176, 0.3);
+        padding: 60px 20px;
+      "
+    >
+      <div class="section-container">
+        <div style="max-width: 600px; margin: 0 auto; text-align: center">
+          <h2 style="color: #e0e0e0; font-size: 1.8rem; margin-bottom: 15px">
+            📧 Free Weekly Car Care Tips
+          </h2>
+          <p style="color: #b3d9ff; margin-bottom: 20px; font-size: 1.05rem">
+            Get expert detailing advice, product recommendations, and exclusive member discounts
+            delivered to your inbox every week.
+          </p>
+          <form
+            onsubmit="handleEmailSignup(event)"
+            style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center"
+          >
+            <input
+              type="email"
+              placeholder="Your email address"
+              required
+              style="
+                flex: 1;
+                min-width: 200px;
+                padding: 12px 15px;
+                background: rgba(0, 0, 0, 0.3);
+                border: 1px solid rgba(156, 39, 176, 0.4);
+                border-radius: 6px;
+                color: #e0e0e0;
+                font-size: 0.95rem;
+              "
+            />
+            <button
+              type="submit"
+              style="
+                padding: 12px 25px;
+                background: linear-gradient(135deg, #9c27b0, #e91e63);
+                border: none;
+                border-radius: 6px;
+                color: white;
+                font-weight: 600;
+                cursor: pointer;
+                font-size: 0.95rem;
+              "
+            >
+              Subscribe
+            </button>
+          </form>
+          <p style="color: #888; font-size: 0.85rem; margin-top: 15px">
+            ✓ No spam · Unsubscribe anytime · We respect your privacy
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Email Capture -->
+    <section
+      style="
+        background: linear-gradient(135deg, #0d1b2a, #1a2942);
+        padding: 60px 20px;
+        border-top: 1px solid rgba(201, 168, 76, 0.15);
+        text-align: center;
+      "
+    >
+      <div style="max-width: 600px; margin: 0 auto">
+        <div style="font-size: 2.5rem; margin-bottom: 15px">📧</div>
+        <h2
+          style="
+            color: #e0e0e0;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            font-family: 'Georgia', serif;
+          "
+        >
+          Free Weekly Car Care Tips
+        </h2>
+        <p style="color: #9aa5b4; font-size: 1rem; margin-bottom: 30px; line-height: 1.6">
+          Join 500+ vehicle owners getting pro detailing tips, seasonal care reminders, and
+          exclusive discounts delivered weekly.
+        </p>
+        <form
+          onsubmit="handleEmailSignup(event, 'service_page')"
+          style="
+            display: flex;
+            gap: 12px;
+            max-width: 450px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+          "
+        >
+          <input
+            type="email"
+            required
+            placeholder="your@email.com"
+            name="email"
+            style="
+              flex: 1;
+              min-width: 220px;
+              padding: 14px 18px;
+              background: rgba(255, 255, 255, 0.08);
+              border: 1px solid rgba(201, 168, 76, 0.3);
+              border-radius: 8px;
+              color: #e0e0e0;
+              font-size: 1rem;
+              outline: none;
+            "
+          />
+          <button
+            type="submit"
+            id="email-signup-btn"
+            style="
+              padding: 14px 28px;
+              background: linear-gradient(135deg, #c9a84c, #e8cc80);
+              color: #0a0d0f;
+              font-weight: 700;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+              font-size: 1rem;
+              white-space: nowrap;
+            "
+          >
+            Subscribe Free
+          </button>
+        </form>
+        <p style="color: #5a6a7a; font-size: 0.8rem; margin-top: 15px">
+          No spam. Unsubscribe anytime. Your info stays private.
+        </p>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>Hands Detail Shop</h3>
-                <p>Professional mobile auto detailing services. We come to you!</p>
-                <p style="margin-top: 15px;">
-                    <strong>📞 Phone:</strong> (412) 752-8684<br>
-                    <strong>✉️ Email:</strong> <a href="mailto:NazirEl@handsdetailshop.com">NazirEl@handsdetailshop.com</a>
-                </p>
-                <div class="social-links">
-                    <a href="https://www.facebook.com/share/1FQft2edbP/" target="_blank" class="social-link">f</a>
-                    <a href="https://www.instagram.com/handsdetailshop" target="_blank" class="social-link">📷</a>
-                    <a href="https://handsdetailshop.medium.com" target="_blank" class="social-link">M</a>
-                </div>
-            </div>
-
-            <div class="footer-section">
-                <h3>Our Services</h3>
-                <ul class="footer-links">
-                    <li><a href="personal-vehicles.html">Personal Vehicle Detailing</a></li>
-                    <li><a href="membership.html">Monthly Residential Plans</a></li>
-                    <li><a href="fleet-services.html">Commercial Fleet Services</a></li>
-                    <li><a href="marine-services.html">Yacht & Marine Detailing</a></li>
-                    <li><a href="marine-services.html">RV & Motorhome Services</a></li>
-                    <li><a href="aircraft-services.html">Aircraft Detailing</a></li>
-                    <li><a href="motorcycle-services.html">Motorcycle Detailing</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h3>Mobile Service</h3>
-                <p>
-                    We come to you! Serving Pittsburgh area and surrounding communities.<br>
-                    <strong>Available:</strong> Monday – Saturday: 8AM – 6PM<br>
-                    Sunday: By Appointment
-                </p>
-            </div>
-
-            <div class="footer-section">
-                <h3>Service Area</h3>
-                <div class="partner-info">
-                    <h4>Mobile Service</h4>
-                    <p>
-                        We come directly to you!<br>
-                        <strong style="color: #a0a0a0;">Convenience at your location</strong>
-                    </p>
-                </div>
-                <p style="margin-top: 15px;">
-                    Proudly serving the Greater Pittsburgh area including Fox Chapel, Sewickley Heights, Upper St. Clair, Arnold, and surrounding communities.
-                </p>
-            </div>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Hands Detail Shop</h3>
+          <p>Professional mobile auto detailing services. We come to you!</p>
+          <p style="margin-top: 15px">
+            <strong>📞 Phone:</strong> (412) 752-8684<br />
+            <strong>✉️ Email:</strong>
+            <a href="mailto:NazirEl@handsdetailshop.com">NazirEl@handsdetailshop.com</a>
+          </p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/share/1FQft2edbP/" target="_blank" class="social-link"
+              >f</a
+            >
+            <a href="https://www.instagram.com/handsdetailshop" target="_blank" class="social-link"
+              >📷</a
+            >
+            <a href="blog.html" class="social-link">M</a>
+          </div>
         </div>
 
-        <div class="footer-bottom">
-            <p>&copy; 2026 Hands Detail Shop | Mobile Detailing Services | All Rights Reserved</p>
-            <p style="margin-top: 10px; font-size: 0.9rem;">Professional Auto Detailing Services | Pittsburgh Area | Licensed & Insured</p>
+        <div class="footer-section">
+          <h3>Our Services</h3>
+          <ul class="footer-links">
+            <li><a href="personal-vehicles.html">Personal Vehicle Detailing</a></li>
+            <li><a href="membership.html">Monthly Residential Plans</a></li>
+            <li><a href="fleet-services.html">Commercial Fleet Services</a></li>
+            <li><a href="marine-services.html">Yacht & Marine Detailing</a></li>
+            <li><a href="marine-services.html">RV & Motorhome Services</a></li>
+            <li><a href="aircraft-services.html">Aircraft Detailing</a></li>
+            <li><a href="motorcycle-services.html">Motorcycle Detailing</a></li>
+          </ul>
         </div>
+
+        <div class="footer-section">
+          <h3>Mobile Service</h3>
+          <p>
+            We come to you! Serving Pittsburgh area and surrounding communities.<br />
+            <strong>Available:</strong> Monday – Saturday: 8AM – 6PM<br />
+            Sunday: By Appointment
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Service Area</h3>
+          <div class="partner-info">
+            <h4>Mobile Service</h4>
+            <p>
+              We come directly to you!<br />
+              <strong style="color: #a0a0a0">Convenience at your location</strong>
+            </p>
+          </div>
+          <p style="margin-top: 15px">
+            Proudly serving the Greater Pittsburgh area including Fox Chapel, Sewickley Heights,
+            Upper St. Clair, Arnold, and surrounding communities.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hands Detail Shop | Mobile Detailing Services | All Rights Reserved</p>
+        <p style="margin-top: 10px; font-size: 0.9rem">
+          Professional Auto Detailing Services | Pittsburgh Area | Licensed & Insured
+        </p>
+      </div>
     </footer>
 
     <!-- Booking Modal -->
@@ -364,20 +1143,23 @@
 
     <!-- Aircraft Type filtering -->
     <script>
-        function toggleServicesDropdown(button) {
-            button.classList.toggle('active');
-        }
+      function toggleServicesDropdown(button) {
+        button.classList.toggle('active');
+      }
 
-        function toggleAircraftType(type, button) {
-            document.querySelectorAll('.aircraft-btn').forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-            
-            document.querySelectorAll('.aircraft-price').forEach(el => {
-                el.style.display = el.getAttribute('data-type') === type || type === 'all' && el.getAttribute('data-type') === 'all' ? 'inline' : 'none';
-            });
-        }
+      function toggleAircraftType(type, button) {
+        document.querySelectorAll('.aircraft-btn').forEach((btn) => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        document.querySelectorAll('.aircraft-price').forEach((el) => {
+          el.style.display =
+            el.getAttribute('data-type') === type ||
+            (type === 'all' && el.getAttribute('data-type') === 'all')
+              ? 'inline'
+              : 'none';
+        });
+      }
     </script>
     <script src="/chat-widget.js"></script>
-
-</body>
+  </body>
 </html>

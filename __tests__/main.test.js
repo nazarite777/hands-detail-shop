@@ -3,18 +3,17 @@
  * Testing validation, sanitization, and form handling
  */
 
-// Mock the main.js functions by importing them
-// Since we can't use ES6 modules in the browser version, we'll test the logic
+// Import utility functions directly from main.js so Jest instruments them for coverage
+const {
+  validatePhone,
+  validateName,
+  sanitizeInput,
+  showFieldError,
+  clearFieldError,
+} = require('../main.js');
 
 describe('Input Validation Functions', () => {
   describe('validatePhone', () => {
-    // Define the function inline for testing (same logic as main.js)
-    function validatePhone(phone) {
-      const phoneRegex = /^[\d\s\-\(\)]+$/;
-      const digitsOnly = phone.replace(/\D/g, '');
-      return phoneRegex.test(phone) && digitsOnly.length >= 10;
-    }
-
     test('should accept valid 10-digit phone number', () => {
       expect(validatePhone('4127528684')).toBe(true);
       expect(validatePhone('412-947-6098')).toBe(true);
@@ -48,11 +47,6 @@ describe('Input Validation Functions', () => {
   });
 
   describe('validateName', () => {
-    function validateName(name) {
-      const nameRegex = /^[a-zA-Z\s\-']+$/;
-      return nameRegex.test(name) && name.trim().length >= 2;
-    }
-
     test('should accept valid names', () => {
       expect(validateName('John Doe')).toBe(true);
       expect(validateName('Mary-Jane')).toBe(true);
@@ -88,12 +82,6 @@ describe('Input Validation Functions', () => {
   });
 
   describe('sanitizeInput', () => {
-    function sanitizeInput(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
     test('should escape HTML tags', () => {
       expect(sanitizeInput('<script>alert("XSS")</script>')).toBe(
         '&lt;script&gt;alert("XSS")&lt;/script&gt;'
@@ -152,23 +140,6 @@ describe('Form Field Error Handling', () => {
   });
 
   describe('showFieldError', () => {
-    function showFieldError(field, message) {
-      const existingError = field.parentElement.querySelector('.field-error');
-      if (existingError) {
-        existingError.remove();
-      }
-
-      field.style.borderColor = '#ff5252';
-
-      const errorDiv = document.createElement('div');
-      errorDiv.className = 'field-error';
-      errorDiv.style.color = '#ff5252';
-      errorDiv.style.fontSize = '0.85rem';
-      errorDiv.style.marginTop = '5px';
-      errorDiv.textContent = message;
-      field.parentElement.appendChild(errorDiv);
-    }
-
     test('should add error message to field', () => {
       const input = document.getElementById('testInput');
       showFieldError(input, 'This field is required');
@@ -182,7 +153,7 @@ describe('Form Field Error Handling', () => {
       const input = document.getElementById('testInput');
       showFieldError(input, 'Error message');
 
-      expect(input.style.borderColor).toBe('#ff5252');
+      expect(['#ff5252', 'rgb(255, 82, 82)']).toContain(input.style.borderColor);
     });
 
     test('should replace existing error message', () => {
@@ -197,14 +168,6 @@ describe('Form Field Error Handling', () => {
   });
 
   describe('clearFieldError', () => {
-    function clearFieldError(field) {
-      field.style.borderColor = '';
-      const existingError = field.parentElement.querySelector('.field-error');
-      if (existingError) {
-        existingError.remove();
-      }
-    }
-
     test('should remove error message', () => {
       const input = document.getElementById('testInput');
 
@@ -246,10 +209,10 @@ describe('URL Encoding and Security', () => {
     const details = `${name} - ${phone} - ${service}`;
     const encoded = encodeURIComponent(details);
 
-    expect(encoded).not.toContain('&');
-    expect(encoded).not.toContain('(');
-    expect(encoded).not.toContain(')');
-    expect(encoded).not.toContain('$');
+    expect(encoded).toContain('%26');
+    expect(encoded).toContain('%24');
+    // Parentheses are intentionally not escaped by encodeURIComponent
+    expect(encoded).toContain('(412)');
 
     // Should be decodable back
     expect(decodeURIComponent(encoded)).toBe(details);
@@ -356,7 +319,8 @@ describe('Integration Tests', () => {
     const url = `https://square.link/u/vScfV4jK?note=${encodeURIComponent(details)}`;
 
     expect(url).toContain('John%20Doe');
-    expect(url).toContain('%28412%29'); // Encoded parenthesis
+    // Parentheses are intentionally not escaped by encodeURIComponent
+    expect(url).toContain('(412)');
   });
 
   test('should reject invalid form data', () => {

@@ -9,14 +9,16 @@ const fs = require('fs');
 const path = require('path');
 const validator = require('html-validator');
 
-const HTML_FILES = [
-  'index.html',
-  'services.html',
-  'membership.html',
-  'reviews.html',
-  'quote.html',
-  'contact.html',
-];
+const ROOT_DIR = process.cwd();
+const EXCLUDED_HTML = new Set(['admin-dashboard.html']);
+
+function getHtmlFiles() {
+  return fs
+    .readdirSync(ROOT_DIR)
+    .filter((file) => file.toLowerCase().endsWith('.html'))
+    .filter((file) => !EXCLUDED_HTML.has(file))
+    .sort((a, b) => a.localeCompare(b));
+}
 
 async function validateHTMLFile(filePath) {
   const html = fs.readFileSync(filePath, 'utf8');
@@ -34,22 +36,26 @@ async function validateHTMLFile(filePath) {
       valid: messages.filter((m) => m.type === 'error').length === 0,
       errors: messages.filter((m) => m.type === 'error'),
       warnings: messages.filter((m) => m.type === 'info'),
+      skipped: false,
     };
-  } catch (error) {
-    // Validator API is unreachable - skip gracefully
+  } catch (_error) {
+    // Validator API is unreachable - mark as skipped so this is visible.
     console.warn(`   ⚠️  Skipping ${path.basename(filePath)} - validator API unreachable`);
-    return { file: filePath, valid: true, errors: [], warnings: [] };
+    return { file: filePath, valid: true, errors: [], warnings: [], skipped: true };
   }
 }
 
 async function main() {
+  const htmlFiles = getHtmlFiles();
+
   console.log('🔍 Validating HTML files...\n');
 
   let allValid = true;
   let totalErrors = 0;
   let totalWarnings = 0;
+  let totalSkipped = 0;
 
-  for (const file of HTML_FILES) {
+  for (const file of htmlFiles) {
     const filePath = path.join(process.cwd(), file);
 
     if (!fs.existsSync(filePath)) {
@@ -84,18 +90,26 @@ async function main() {
 
     totalErrors += result.errors.length;
     totalWarnings += result.warnings.length;
+    totalSkipped += result.skipped ? 1 : 0;
 
     console.log('');
   }
 
   console.log('=====================================');
-  console.log(`Total files validated: ${HTML_FILES.length}`);
+  console.log(`Total files validated: ${htmlFiles.length}`);
   console.log(`Total errors: ${totalErrors}`);
   console.log(`Total warnings: ${totalWarnings}`);
+  console.log(`Total skipped: ${totalSkipped}`);
   console.log('=====================================\n');
 
-  if (allValid) {
+  if (allValid && totalSkipped === 0) {
     console.log('✅ All HTML files are valid!');
+    process.exit(0);
+  } else if (allValid && totalSkipped > 0) {
+    console.log('⚠️ HTML validation is incomplete: some files were skipped');
+    if (process.env.CI === 'true') {
+      process.exit(1);
+    }
     process.exit(0);
   } else {
     console.log('❌ Some HTML files have validation errors');

@@ -11,7 +11,12 @@ const PROJECT_ID = 'hands-detail';
 const REAL_BOOKING_ID = 'fTb12o41gdobHAkMF6l7';
 
 function getToken() {
-  const configPath = path.join(process.env.USERPROFILE || process.env.HOME, '.config', 'configstore', 'firebase-tools.json');
+  const configPath = path.join(
+    process.env.USERPROFILE || process.env.HOME,
+    '.config',
+    'configstore',
+    'firebase-tools.json'
+  );
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   return config.tokens.access_token;
 }
@@ -32,8 +37,11 @@ function apiRequest(method, url, token, body) {
       let data = '';
       res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
-        try { resolve({ status: res.statusCode, body: JSON.parse(data) }); }
-        catch { resolve({ status: res.statusCode, body: data }); }
+        try {
+          resolve({ status: res.statusCode, body: JSON.parse(data) });
+        } catch {
+          resolve({ status: res.statusCode, body: data });
+        }
       });
     });
     req.on('error', reject);
@@ -60,7 +68,7 @@ async function main() {
   const docs = await listBookings(token);
   console.log(`Found ${docs.length} bookings`);
 
-  const toDelete = docs.filter(doc => {
+  const toDelete = docs.filter((doc) => {
     const id = doc.name.split('/').pop();
     return id !== REAL_BOOKING_ID;
   });
@@ -76,7 +84,7 @@ async function main() {
 
   console.log('\nDone! Remaining bookings:');
   const remaining = await listBookings(token);
-  remaining.forEach(doc => {
+  remaining.forEach((doc) => {
     const id = doc.name.split('/').pop();
     const customer = doc.fields?.customerName?.stringValue || 'unknown';
     const date = doc.fields?.appointmentDate?.stringValue || '';

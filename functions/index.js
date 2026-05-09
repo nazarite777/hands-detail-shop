@@ -8,8 +8,6 @@ admin.initializeApp();
 // Enable CORS
 const corsHandler = cors({ origin: true });
 
-
-
 // System prompt for Claude
 const SYSTEM_PROMPT = `You are Claude, a helpful AI assistant for Hands Detail Shop, a premium mobile auto detailing service in the Pittsburgh area. You represent Nazir El's 16 years of Air Force-trained excellence in precision detailing.
 
@@ -17,7 +15,7 @@ BUSINESS CONTEXT:
 - Owner: Nazir El (Air Force Veteran, 16 years professional experience, 5,000+ vehicles detailed)
 - Service: Mobile auto detailing - we come to your location!
 - Service Area: Pittsburgh PA and 2-hour radius (covers PA, OH, WV, MD)
-- Hours: Monday-Saturday 8AM-6PM, Sunday by appointment
+- Hours: Tuesday-Sunday 8AM-6PM
 - Phone: (412) 752-8684 | Text: (412) 752-8684
 - Email: NazirEl@handsdetailshop.com
 - Website: handsdetailshop.com
@@ -345,349 +343,390 @@ TONE: Friendly, professional, knowledgeable, confident. Show genuine care about 
  * Claude AI REST API - Cloud Function
  * Handles AI requests from the frontend without exposing the API key
  */
-exports.claudeAI = functions.runWith({ secrets: ['ANTHROPIC_API_KEY'] }).https.onRequest((request, response) => {
-  return corsHandler(request, response, async () => {
-    try {
-      // Only allow POST requests
-      if (request.method !== 'POST') {
-        return response.status(405).json({ error: 'Method not allowed' });
-      }
+exports.claudeAI = functions
+  .runWith({ secrets: ['ANTHROPIC_API_KEY'] })
+  .https.onRequest((request, response) => {
+    return corsHandler(request, response, async () => {
+      try {
+        // Only allow POST requests
+        if (request.method !== 'POST') {
+          return response.status(405).json({ error: 'Method not allowed' });
+        }
 
-      const { message } = request.body;
+        const { message } = request.body;
 
-      if (!message || typeof message !== 'string') {
-        return response.status(400).json({ error: 'Message is required' });
-      }
+        if (!message || typeof message !== 'string') {
+          return response.status(400).json({ error: 'Message is required' });
+        }
 
-      // Input length validation to prevent abuse
-      if (message.length > 2000) {
-        return response.status(400).json({ error: 'Message too long (max 2000 characters)' });
-      }
+        // Input length validation to prevent abuse
+        if (message.length > 2000) {
+          return response.status(400).json({ error: 'Message too long (max 2000 characters)' });
+        }
 
-      console.log('🤖 Claude request received:', message.substring(0, 50) + '...');
+        console.log('🤖 Claude request received:', message.substring(0, 50) + '...');
 
-      const apiKey = process.env.ANTHROPIC_API_KEY;
-      
-      if (!apiKey) {
-        console.error('❌ API key not configured');
-        return response.status(500).json({ error: 'API key not configured' });
-      }
+        const apiKey = process.env.ANTHROPIC_API_KEY;
 
-      console.log('🔑 Using API key starting with:', apiKey.substring(0, 20) + '...');
+        if (!apiKey) {
+          console.error('❌ API key not configured');
+          return response.status(500).json({ error: 'API key not configured' });
+        }
 
-      // Call Anthropic API
-      const anthropicResponse = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'claude-opus-4-1',
-          max_tokens: 1024,
-          system: SYSTEM_PROMPT,
-          messages: [{
-            role: 'user',
-            content: message
-          }]
-        })
-      });
+        console.log('🔑 Using API key starting with:', apiKey.substring(0, 20) + '...');
 
-      if (!anthropicResponse.ok) {
-        const errorData = await anthropicResponse.json();
-        console.error('❌ Anthropic API error:', anthropicResponse.status, errorData);
-        return response.status(anthropicResponse.status).json({
-          error: 'API Error',
-          details: errorData.error?.message || 'Unknown error'
+        // Call Anthropic API
+        const anthropicResponse = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: {
+            'x-api-key': apiKey,
+            'anthropic-version': '2023-06-01',
+            'content-type': 'application/json',
+          },
+          body: JSON.stringify({
+            model: 'claude-opus-4-1',
+            max_tokens: 1024,
+            system: SYSTEM_PROMPT,
+            messages: [
+              {
+                role: 'user',
+                content: message,
+              },
+            ],
+          }),
+        });
+
+        if (!anthropicResponse.ok) {
+          const errorData = await anthropicResponse.json();
+          console.error('❌ Anthropic API error:', anthropicResponse.status, errorData);
+          return response.status(anthropicResponse.status).json({
+            error: 'API Error',
+            details: errorData.error?.message || 'Unknown error',
+          });
+        }
+
+        const data = await anthropicResponse.json();
+        const assistantMessage = data.content[0].text;
+
+        console.log('✅ Claude response sent');
+        return response.status(200).json({
+          reply: assistantMessage,
+        });
+      } catch (error) {
+        console.error('❌ Cloud Function error:', error);
+        return response.status(500).json({
+          error: 'Internal server error',
+          details: error.message,
         });
       }
-
-      const data = await anthropicResponse.json();
-      const assistantMessage = data.content[0].text;
-
-      console.log('✅ Claude response sent');
-      return response.status(200).json({
-        reply: assistantMessage
-      });
-
-    } catch (error) {
-      console.error('❌ Cloud Function error:', error);
-      return response.status(500).json({
-        error: 'Internal server error',
-        details: error.message
-      });
-    }
+    });
   });
-});
 
 console.log('🚀 Claude AI Cloud Function loaded');
 
 /**
  * Claude Chat - Chat endpoint for booking interface
  */
-exports.claudeChat = functions.runWith({ secrets: ['ANTHROPIC_API_KEY'] }).https.onRequest((request, response) => {
-  return corsHandler(request, response, async () => {
-    try {
-      if (request.method !== 'POST') {
-        return response.status(405).json({ error: 'Method not allowed' });
-      }
-
-      // Support both old format (message, history) and new format (model, messages, system, max_tokens)
-      let messages = request.body.messages;
-      let model = request.body.model || 'claude-opus-4-1';
-      let maxTokens = Math.min(request.body.max_tokens || 400, 1500);
-      let system = request.body.system || SYSTEM_PROMPT;
-
-      // Fallback to old format if new format not provided
-      if (!messages && request.body.message) {
-        const history = request.body.history && Array.isArray(request.body.history) ? request.body.history : [];
-        messages = [...history, { role: 'user', content: request.body.message }];
-      }
-
-      if (!messages || !Array.isArray(messages) || messages.length === 0) {
-        return response.status(400).json({ error: 'Messages required' });
-      }
-
-      // Limit conversation history to prevent abuse (keep last 20 messages)
-      if (messages.length > 20) {
-        messages = messages.slice(-20);
-      }
-
-      // Validate individual messages
-      for (const msg of messages) {
-        if (!msg.role || !msg.content || typeof msg.content !== 'string') {
-          return response.status(400).json({ error: 'Invalid message format' });
+exports.claudeChat = functions
+  .runWith({ secrets: ['ANTHROPIC_API_KEY'] })
+  .https.onRequest((request, response) => {
+    return corsHandler(request, response, async () => {
+      try {
+        if (request.method !== 'POST') {
+          return response.status(405).json({ error: 'Method not allowed' });
         }
-        if (msg.content.length > 2000) {
-          return response.status(400).json({ error: 'Individual message too long (max 2000 characters)' });
+
+        // Support both old format (message, history) and new format (model, messages, system, max_tokens)
+        let messages = request.body.messages;
+        const requestedModel = request.body.model;
+        let maxTokens = Math.min(request.body.max_tokens || 400, 1500);
+        let system = request.body.system || SYSTEM_PROMPT;
+
+        // Fallback to old format if new format not provided
+        if (!messages && request.body.message) {
+          const history =
+            request.body.history && Array.isArray(request.body.history) ? request.body.history : [];
+          messages = [...history, { role: 'user', content: request.body.message }];
         }
-      }
 
-      const apiKey = process.env.ANTHROPIC_API_KEY;
-      
-      if (!apiKey) {
-        console.error('❌ API key not configured');
-        return response.status(500).json({ error: 'API key not configured' });
-      }
+        if (!messages || !Array.isArray(messages) || messages.length === 0) {
+          return response.status(400).json({ error: 'Messages required' });
+        }
 
-      console.log('🔑 Using API key starting with:', apiKey.substring(0, 20) + '...');
+        // Limit conversation history to prevent abuse (keep last 20 messages)
+        if (messages.length > 20) {
+          messages = messages.slice(-20);
+        }
 
-      const anthropicResponse = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: model,
-          max_tokens: maxTokens,
-          system: system,
-          messages: messages
-        })
-      });
+        // Validate individual messages
+        for (const msg of messages) {
+          if (!msg.role || !msg.content || typeof msg.content !== 'string') {
+            return response.status(400).json({ error: 'Invalid message format' });
+          }
+          if (msg.content.length > 2000) {
+            return response
+              .status(400)
+              .json({ error: 'Individual message too long (max 2000 characters)' });
+          }
+        }
 
-      if (!anthropicResponse.ok) {
-        const errorData = await anthropicResponse.json();
-        return response.status(anthropicResponse.status).json({
-          error: 'API Error',
-          details: errorData.error?.message || 'Unknown error'
+        const apiKey = process.env.ANTHROPIC_API_KEY;
+
+        if (!apiKey) {
+          console.error('❌ API key not configured');
+          return response.status(500).json({ error: 'API key not configured' });
+        }
+
+        console.log('🔑 Using API key starting with:', apiKey.substring(0, 20) + '...');
+
+        const modelCandidates = requestedModel
+          ? [requestedModel]
+          : ['claude-opus-4-1', 'claude-3-7-sonnet-latest', 'claude-3-5-sonnet-latest'];
+
+        let data = null;
+        let lastErrorStatus = 500;
+        let lastErrorDetails = 'Unknown error';
+
+        for (const model of modelCandidates) {
+          const anthropicResponse = await fetch('https://api.anthropic.com/v1/messages', {
+            method: 'POST',
+            headers: {
+              'x-api-key': apiKey,
+              'anthropic-version': '2023-06-01',
+              'content-type': 'application/json',
+            },
+            body: JSON.stringify({
+              model,
+              max_tokens: maxTokens,
+              system,
+              messages,
+            }),
+          });
+
+          if (anthropicResponse.ok) {
+            data = await anthropicResponse.json();
+            break;
+          }
+
+          let errorData = {};
+          try {
+            errorData = await anthropicResponse.json();
+          } catch {
+            errorData = {};
+          }
+
+          lastErrorStatus = anthropicResponse.status;
+          lastErrorDetails = errorData.error?.message || 'Unknown error';
+          console.warn(`Claude model ${model} failed:`, lastErrorDetails);
+        }
+
+        if (!data) {
+          return response.status(lastErrorStatus).json({
+            error: 'API Error',
+            details: lastErrorDetails,
+          });
+        }
+
+        const assistantMessage = data.content[0].text;
+
+        return response.status(200).json({
+          content: [{ text: assistantMessage }],
+          reply: assistantMessage,
+          message: assistantMessage,
+        });
+      } catch (error) {
+        console.error('❌ Claude Chat error:', error);
+        return response.status(500).json({
+          error: 'Internal server error',
+          details: error.message,
         });
       }
-
-      const data = await anthropicResponse.json();
-      const assistantMessage = data.content[0].text;
-
-      return response.status(200).json({
-        content: [{ text: assistantMessage }],
-        reply: assistantMessage,
-        message: assistantMessage
-      });
-
-    } catch (error) {
-      console.error('❌ Claude Chat error:', error);
-      return response.status(500).json({
-        error: 'Internal server error',
-        details: error.message
-      });
-    }
+    });
   });
-});
 
 /**
  * Process Booking - Handle Square payments and create bookings
  */
-exports.processBooking = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'GMAIL_PASSWORD', 'GOOGLE_API_KEY'] }).https.onRequest((request, response) => {
-  return corsHandler(request, response, async () => {
-    try {
-      const normalizeAppointmentTime = (timeValue) => {
-        if (!timeValue) return '';
+exports.processBooking = functions
+  .runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'GMAIL_PASSWORD', 'GOOGLE_API_KEY'] })
+  .https.onRequest((request, response) => {
+    return corsHandler(request, response, async () => {
+      try {
+        const normalizeAppointmentTime = (timeValue) => {
+          if (!timeValue) return '';
 
-        const trimmed = String(timeValue).trim();
-        if (/^\d{2}:\d{2}$/.test(trimmed)) {
-          return trimmed;
+          const trimmed = String(timeValue).trim();
+          if (/^\d{2}:\d{2}$/.test(trimmed)) {
+            return trimmed;
+          }
+
+          const match = trimmed.match(/^(\d{1,2}):(\d{2})\s*([AP]M)$/i);
+          if (!match) {
+            return trimmed;
+          }
+
+          let hours = parseInt(match[1], 10);
+          const minutes = match[2];
+          const meridiem = match[3].toUpperCase();
+
+          if (meridiem === 'PM' && hours !== 12) hours += 12;
+          if (meridiem === 'AM' && hours === 12) hours = 0;
+
+          return `${String(hours).padStart(2, '0')}:${minutes}`;
+        };
+
+        const formatDisplayTime = (timeValue) => {
+          const normalized = normalizeAppointmentTime(timeValue);
+          if (!normalized) return 'TBD';
+
+          const [hours, minutes] = normalized.split(':');
+          const parsedHours = parseInt(hours, 10);
+          const displayHours = parsedHours % 12 || 12;
+          const meridiem = parsedHours >= 12 ? 'PM' : 'AM';
+          return `${displayHours}:${minutes} ${meridiem}`;
+        };
+
+        if (request.method !== 'POST') {
+          return response.status(405).json({ error: 'Method not allowed' });
         }
 
-        const match = trimmed.match(/^(\d{1,2}):(\d{2})\s*([AP]M)$/i);
-        if (!match) {
-          return trimmed;
+        // Support both flat and nested payload formats from the frontend
+        const body = request.body;
+        const sourceId = body.sourceId;
+        const amountCents =
+          body.amountCents || (body.amount ? Math.round(body.amount * 100) : 3000);
+        const customerName = (body.customer && body.customer.name) || body.customerName || '';
+        const customerEmail = (body.customer && body.customer.email) || body.customerEmail || '';
+        const customerPhone = (body.customer && body.customer.phone) || body.customerPhone || '';
+        const customerVehicle =
+          (body.customer && body.customer.vehicle) || body.customerVehicle || '';
+        const customerAddress =
+          (body.customer && body.customer.address) || body.customerAddress || '';
+        const customerNotes = (body.customer && body.customer.notes) || body.customerNotes || '';
+        const serviceType = (body.booking && body.booking.service) || body.serviceType || '';
+        const servicePrice = (body.booking && body.booking.price) || body.servicePrice || '';
+        const appointmentDate = (body.booking && body.booking.date) || body.appointmentDate || '';
+        const appointmentTimeRaw =
+          (body.booking && body.booking.time) || body.appointmentTime || '';
+        const appointmentTime = normalizeAppointmentTime(appointmentTimeRaw);
+        const appointmentTimeDisplay = formatDisplayTime(appointmentTime);
+
+        const isDateBlocked = (dateString) => {
+          // Temporary closure: May 2 through May 12, 2026
+          return dateString >= '2026-05-02' && dateString <= '2026-05-12';
+        };
+
+        if (!sourceId) {
+          return response.status(400).json({ error: 'Payment source ID is required' });
+        }
+        if (!customerName || !customerPhone) {
+          return response.status(400).json({ error: 'Customer name and phone are required' });
+        }
+        if (!serviceType || !appointmentDate || !appointmentTime) {
+          return response.status(400).json({ error: 'Service, date, and time are required' });
+        }
+        if (isDateBlocked(appointmentDate)) {
+          return response
+            .status(400)
+            .json({ error: 'We are closed May 2 through May 12. Please select May 13 or later.' });
         }
 
-        let hours = parseInt(match[1], 10);
-        const minutes = match[2];
-        const meridiem = match[3].toUpperCase();
+        // Get Square access token
+        const squareAccessToken = process.env.SQUARE_ACCESS_TOKEN;
+        if (!squareAccessToken) {
+          return response.status(500).json({ error: 'Square not configured' });
+        }
 
-        if (meridiem === 'PM' && hours !== 12) hours += 12;
-        if (meridiem === 'AM' && hours === 12) hours = 0;
+        // Process payment with Square
+        const { Client, Environment } = require('square');
+        const squareClient = new Client({
+          accessToken: squareAccessToken,
+          environment: Environment.Production,
+        });
 
-        return `${String(hours).padStart(2, '0')}:${minutes}`;
-      };
+        const paymentsApi = squareClient.paymentsApi;
+        const result = await paymentsApi.createPayment({
+          sourceId: sourceId,
+          amountMoney: {
+            amount: BigInt(amountCents),
+            currency: 'USD',
+          },
+          idempotencyKey: require('crypto').randomUUID(),
+          note: `Hands Detail - ${serviceType} on ${appointmentDate} at ${appointmentTimeDisplay} for ${customerName}`,
+        });
 
-      const formatDisplayTime = (timeValue) => {
-        const normalized = normalizeAppointmentTime(timeValue);
-        if (!normalized) return 'TBD';
+        if (!result.result.payment.id) {
+          throw new Error('Payment failed');
+        }
 
-        const [hours, minutes] = normalized.split(':');
-        const parsedHours = parseInt(hours, 10);
-        const displayHours = parsedHours % 12 || 12;
-        const meridiem = parsedHours >= 12 ? 'PM' : 'AM';
-        return `${displayHours}:${minutes} ${meridiem}`;
-      };
+        // Save booking to Firestore
+        const firestore = admin.firestore();
+        const bookingRef = firestore.collection('bookings').doc();
 
-      if (request.method !== 'POST') {
-        return response.status(405).json({ error: 'Method not allowed' });
-      }
+        // Calculate service duration based on service type
+        const serviceDurations = {
+          'ESSENTIAL DETAIL': 2.5,
+          'EXECUTIVE DETAIL': 4.5,
+          'SIGNATURE PRESTIGE': 6.5,
+          'PRESIDENTIAL ELITE': 9,
+          'ULTIMATE ARMOR': 13,
+        };
+        const duration = serviceDurations[serviceType] || 4;
 
-      // Support both flat and nested payload formats from the frontend
-      const body = request.body;
-      const sourceId = body.sourceId;
-      const amountCents = body.amountCents || (body.amount ? Math.round(body.amount * 100) : 3000);
-      const customerName = (body.customer && body.customer.name) || body.customerName || '';
-      const customerEmail = (body.customer && body.customer.email) || body.customerEmail || '';
-      const customerPhone = (body.customer && body.customer.phone) || body.customerPhone || '';
-      const customerVehicle = (body.customer && body.customer.vehicle) || body.customerVehicle || '';
-      const customerAddress = (body.customer && body.customer.address) || body.customerAddress || '';
-      const customerNotes = (body.customer && body.customer.notes) || body.customerNotes || '';
-      const serviceType = (body.booking && body.booking.service) || body.serviceType || '';
-      const servicePrice = (body.booking && body.booking.price) || body.servicePrice || '';
-      const appointmentDate = (body.booking && body.booking.date) || body.appointmentDate || '';
-      const appointmentTimeRaw = (body.booking && body.booking.time) || body.appointmentTime || '';
-      const appointmentTime = normalizeAppointmentTime(appointmentTimeRaw);
-      const appointmentTimeDisplay = formatDisplayTime(appointmentTime);
+        await bookingRef.set({
+          id: bookingRef.id,
+          customerName: customerName,
+          customerEmail: customerEmail,
+          customerPhone: customerPhone,
+          customerVehicle: customerVehicle,
+          customerAddress: customerAddress,
+          customerNotes: customerNotes,
+          serviceType: serviceType,
+          servicePrice: servicePrice,
+          appointmentDate: appointmentDate,
+          appointmentTime: appointmentTime,
+          duration: duration,
+          paymentId: result.result.payment.id,
+          amountCents: amountCents,
+          status: 'confirmed',
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
 
-      const isDateBlocked = (dateString) => {
-        // Temporary closure: May 1 through May 11, 2026
-        return dateString >= '2026-05-01' && dateString <= '2026-05-11';
-      };
+        // Also save public version (time, city, service, duration — no personal info)
+        const cityOnly = customerAddress
+          ? customerAddress.split(',').slice(-2).join(',').trim()
+          : customerAddress;
+        await firestore.collection('public_schedule').add({
+          service: serviceType,
+          date: appointmentDate,
+          time: appointmentTime,
+          city: cityOnly,
+          duration: duration,
+          status: 'booked',
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
 
-      if (!sourceId) {
-        return response.status(400).json({ error: 'Payment source ID is required' });
-      }
-      if (!customerName || !customerPhone) {
-        return response.status(400).json({ error: 'Customer name and phone are required' });
-      }
-      if (!serviceType || !appointmentDate || !appointmentTime) {
-        return response.status(400).json({ error: 'Service, date, and time are required' });
-      }
-      if (isDateBlocked(appointmentDate)) {
-        return response.status(400).json({ error: 'We are closed May 1 through May 11. Please select May 12 or later.' });
-      }
+        // Send confirmation email (only if customer email provided and Gmail configured)
+        if (customerEmail) {
+          try {
+            const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
+            const gmailPassword = process.env.GMAIL_PASSWORD;
 
-      // Get Square access token
-      const squareAccessToken = process.env.SQUARE_ACCESS_TOKEN;
-      if (!squareAccessToken) {
-        return response.status(500).json({ error: 'Square not configured' });
-      }
+            if (gmailPassword) {
+              const nodemailer = require('nodemailer');
+              const transporter = nodemailer.createTransport({
+                service: 'Gmail',
+                auth: {
+                  user: gmailEmail,
+                  pass: gmailPassword,
+                },
+              });
 
-      // Process payment with Square
-      const { Client, Environment } = require('square');
-      const squareClient = new Client({
-        accessToken: squareAccessToken,
-        environment: Environment.Production,
-      });
-
-      const paymentsApi = squareClient.paymentsApi;
-      const result = await paymentsApi.createPayment({
-        sourceId: sourceId,
-        amountMoney: {
-          amount: BigInt(amountCents),
-          currency: 'USD'
-        },
-        idempotencyKey: require('crypto').randomUUID(),
-        note: `Hands Detail - ${serviceType} on ${appointmentDate} at ${appointmentTimeDisplay} for ${customerName}`,
-      });
-
-      if (!result.result.payment.id) {
-        throw new Error('Payment failed');
-      }
-
-      // Save booking to Firestore
-      const firestore = admin.firestore();
-      const bookingRef = firestore.collection('bookings').doc();
-      
-      // Calculate service duration based on service type
-      const serviceDurations = {
-        'ESSENTIAL DETAIL': 2.5,
-        'EXECUTIVE DETAIL': 4.5,
-        'SIGNATURE PRESTIGE': 6.5,
-        'PRESIDENTIAL ELITE': 9,
-        'ULTIMATE ARMOR': 13,
-      };
-      const duration = serviceDurations[serviceType] || 4;
-      
-      await bookingRef.set({
-        id: bookingRef.id,
-        customerName: customerName,
-        customerEmail: customerEmail,
-        customerPhone: customerPhone,
-        customerVehicle: customerVehicle,
-        customerAddress: customerAddress,
-        customerNotes: customerNotes,
-        serviceType: serviceType,
-        servicePrice: servicePrice,
-        appointmentDate: appointmentDate,
-        appointmentTime: appointmentTime,
-        duration: duration,
-        paymentId: result.result.payment.id,
-        amountCents: amountCents,
-        status: 'confirmed',
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
-
-      // Also save public version (time, city, service, duration — no personal info)
-      const cityOnly = customerAddress ? customerAddress.split(',').slice(-2).join(',').trim() : customerAddress;
-      await firestore.collection('public_schedule').add({
-        service: serviceType,
-        date: appointmentDate,
-        time: appointmentTime,
-        city: cityOnly,
-        duration: duration,
-        status: 'booked',
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
-
-      // Send confirmation email (only if customer email provided and Gmail configured)
-      if (customerEmail) {
-        try {
-          const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
-          const gmailPassword = process.env.GMAIL_PASSWORD;
-
-          if (gmailPassword) {
-            const nodemailer = require('nodemailer');
-            const transporter = nodemailer.createTransport({
-              service: 'Gmail',
-              auth: {
-                user: gmailEmail,
-                pass: gmailPassword,
-              }
-            });
-
-            await transporter.sendMail({
-              from: gmailEmail,
-              to: customerEmail,
-              subject: `Booking Confirmation - ${serviceType} Service`,
-              html: `
+              await transporter.sendMail({
+                from: gmailEmail,
+                to: customerEmail,
+                subject: `Booking Confirmation - ${serviceType} Service`,
+                html: `
                 <h2>Your Booking is Confirmed!</h2>
                 <p>Hi ${customerName},</p>
                 <p><strong>Service:</strong> ${serviceType} (${servicePrice})</p>
@@ -699,15 +738,15 @@ exports.processBooking = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'G
                 <p>Nazir will reach out to confirm your appointment window.</p>
                 <p>Questions? Call or text <strong>(412) 752-8684</strong></p>
                 <p>Thank you for choosing Hands Detail Shop!</p>
-              `
-            });
+              `,
+              });
 
-            // Also notify the business owner
-            await transporter.sendMail({
-              from: gmailEmail,
-              to: gmailEmail,
-              subject: `New Booking: ${serviceType} - ${customerName}`,
-              html: `
+              // Also notify the business owner
+              await transporter.sendMail({
+                from: gmailEmail,
+                to: gmailEmail,
+                subject: `New Booking: ${serviceType} - ${customerName}`,
+                html: `
                 <h2>New Booking Received!</h2>
                 <p><strong>Customer:</strong> ${customerName}</p>
                 <p><strong>Phone:</strong> ${customerPhone}</p>
@@ -721,134 +760,140 @@ exports.processBooking = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'G
                 <p><strong>Deposit:</strong> $${(amountCents / 100).toFixed(2)}</p>
                 <p><strong>Payment ID:</strong> ${result.result.payment.id}</p>
                 <p><strong>Booking ID:</strong> ${bookingRef.id}</p>
-              `
-            });
-          } else {
-            console.warn('Gmail password not configured - skipping email');
-          }
-        } catch (emailError) {
-          console.warn('Email sending failed (non-blocking):', emailError.message);
-        }
-      }
-
-      // Add to Google Calendar if credentials available
-      const googleCalendarId = process.env.GOOGLE_CALENDAR_ID;
-      const googleApiKey = process.env.GOOGLE_API_KEY;
-
-      if (googleCalendarId && googleApiKey) {
-        try {
-          const eventDate = new Date(`${appointmentDate}T${appointmentTime}:00`);
-          const endTime = new Date(eventDate.getTime() + 2 * 60 * 60 * 1000);
-
-          const eventPayload = {
-            summary: `${serviceType} - ${customerName}`,
-            description: `Booking ID: ${bookingRef.id}\nCustomer: ${customerName}\nEmail: ${customerEmail}`,
-            start: { dateTime: eventDate.toISOString() },
-            end: { dateTime: endTime.toISOString() },
-            reminders: {
-              useDefault: true,
-              overrides: [
-                { method: 'email', minutes: 24 * 60 },
-                { method: 'popup', minutes: 60 }
-              ]
+              `,
+              });
+            } else {
+              console.warn('Gmail password not configured - skipping email');
             }
-          };
-
-          const calendarResponse = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(googleCalendarId)}/events?key=${googleApiKey}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(eventPayload)
-          });
-
-          if (!calendarResponse.ok) {
-            console.warn('Calendar sync warning:', calendarResponse.status);
+          } catch (emailError) {
+            console.warn('Email sending failed (non-blocking):', emailError.message);
           }
-        } catch (calendarError) {
-          console.warn('Calendar sync failed:', calendarError.message);
         }
+
+        // Add to Google Calendar if credentials available
+        const googleCalendarId = process.env.GOOGLE_CALENDAR_ID;
+        const googleApiKey = process.env.GOOGLE_API_KEY;
+
+        if (googleCalendarId && googleApiKey) {
+          try {
+            const eventDate = new Date(`${appointmentDate}T${appointmentTime}:00`);
+            const endTime = new Date(eventDate.getTime() + 2 * 60 * 60 * 1000);
+
+            const eventPayload = {
+              summary: `${serviceType} - ${customerName}`,
+              description: `Booking ID: ${bookingRef.id}\nCustomer: ${customerName}\nEmail: ${customerEmail}`,
+              start: { dateTime: eventDate.toISOString() },
+              end: { dateTime: endTime.toISOString() },
+              reminders: {
+                useDefault: true,
+                overrides: [
+                  { method: 'email', minutes: 24 * 60 },
+                  { method: 'popup', minutes: 60 },
+                ],
+              },
+            };
+
+            const calendarResponse = await fetch(
+              `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(googleCalendarId)}/events?key=${googleApiKey}`,
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(eventPayload),
+              }
+            );
+
+            if (!calendarResponse.ok) {
+              console.warn('Calendar sync warning:', calendarResponse.status);
+            }
+          } catch (calendarError) {
+            console.warn('Calendar sync failed:', calendarError.message);
+          }
+        }
+
+        return response.status(200).json({
+          success: true,
+          bookingId: bookingRef.id,
+          paymentId: result.result.payment.id,
+          message: 'Booking confirmed!',
+        });
+      } catch (error) {
+        console.error('❌ Booking error:', error);
+        return response.status(500).json({
+          error: 'Booking failed',
+          details: error.message,
+        });
       }
-
-      return response.status(200).json({
-        success: true,
-        bookingId: bookingRef.id,
-        paymentId: result.result.payment.id,
-        message: 'Booking confirmed!'
-      });
-
-    } catch (error) {
-      console.error('❌ Booking error:', error);
-      return response.status(500).json({
-        error: 'Booking failed',
-        details: error.message
-      });
-    }
+    });
   });
-});
 
 /**
  * Submit Booking Inquiry - Chat-collected booking requests (no payment at this stage)
  * Saves inquiry to Firestore and notifies Nazir. Deposit collected separately on confirmation.
  */
-exports.submitBookingInquiry = functions.runWith({ secrets: ['GMAIL_PASSWORD'] }).https.onRequest((request, response) => {
-  return corsHandler(request, response, async () => {
-    try {
-      if (request.method !== 'POST') {
-        return response.status(405).json({ error: 'Method not allowed' });
-      }
-
-      const body = request.body;
-      const name    = (body.name    || '').toString().trim().substring(0, 100);
-      const phone   = (body.phone   || '').toString().trim().substring(0, 30);
-      const email   = (body.email   || '').toString().trim().substring(0, 200);
-      const vehicle = (body.vehicle || '').toString().trim().substring(0, 100);
-      const address = (body.address || '').toString().trim().substring(0, 200);
-      const service = (body.service || '').toString().trim().substring(0, 100);
-      const date    = (body.date    || '').toString().trim().substring(0, 20);
-      const time    = (body.time    || '').toString().trim().substring(0, 10);
-      const notes   = (body.notes   || '').toString().trim().substring(0, 500);
-
-      if (!name || !phone || !service || !date) {
-        return response.status(400).json({ error: 'Name, phone, service, and date are required' });
-      }
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        return response.status(400).json({ error: 'Invalid date format (expected YYYY-MM-DD)' });
-      }
-
-      const firestore = admin.firestore();
-      const ref = firestore.collection('bookings').doc();
-      await ref.set({
-        id: ref.id,
-        customerName: name,
-        customerPhone: phone,
-        customerEmail: email,
-        customerVehicle: vehicle,
-        customerAddress: address,
-        customerNotes: notes,
-        serviceType: service,
-        appointmentDate: date,
-        appointmentTime: time || 'TBD',
-        status: 'inquiry',
-        source: 'chat',
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
-
-      // Notify Nazir by email
+exports.submitBookingInquiry = functions
+  .runWith({ secrets: ['GMAIL_PASSWORD'] })
+  .https.onRequest((request, response) => {
+    return corsHandler(request, response, async () => {
       try {
-        const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
-        const gmailPassword = process.env.GMAIL_PASSWORD;
-        if (gmailPassword) {
-          const nodemailer = require('nodemailer');
-          const transporter = nodemailer.createTransport({
-            service: 'Gmail',
-            auth: { user: gmailEmail, pass: gmailPassword }
-          });
-          await transporter.sendMail({
-            from: gmailEmail,
-            to: gmailEmail,
-            subject: `📅 New Chat Booking Inquiry: ${service} — ${name}`,
-            html: `
+        if (request.method !== 'POST') {
+          return response.status(405).json({ error: 'Method not allowed' });
+        }
+
+        const body = request.body;
+        const name = (body.name || '').toString().trim().substring(0, 100);
+        const phone = (body.phone || '').toString().trim().substring(0, 30);
+        const email = (body.email || '').toString().trim().substring(0, 200);
+        const vehicle = (body.vehicle || '').toString().trim().substring(0, 100);
+        const address = (body.address || '').toString().trim().substring(0, 200);
+        const service = (body.service || '').toString().trim().substring(0, 100);
+        const date = (body.date || '').toString().trim().substring(0, 20);
+        const time = (body.time || '').toString().trim().substring(0, 10);
+        const notes = (body.notes || '').toString().trim().substring(0, 500);
+
+        if (!name || !phone || !service || !date) {
+          return response
+            .status(400)
+            .json({ error: 'Name, phone, service, and date are required' });
+        }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+          return response.status(400).json({ error: 'Invalid date format (expected YYYY-MM-DD)' });
+        }
+
+        const firestore = admin.firestore();
+        const ref = firestore.collection('bookings').doc();
+        await ref.set({
+          id: ref.id,
+          customerName: name,
+          customerPhone: phone,
+          customerEmail: email,
+          customerVehicle: vehicle,
+          customerAddress: address,
+          customerNotes: notes,
+          serviceType: service,
+          appointmentDate: date,
+          appointmentTime: time || 'TBD',
+          status: 'inquiry',
+          source: 'chat',
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
+
+        // Notify Nazir by email
+        try {
+          const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
+          const gmailPassword = process.env.GMAIL_PASSWORD;
+          if (gmailPassword) {
+            const nodemailer = require('nodemailer');
+            const transporter = nodemailer.createTransport({
+              service: 'Gmail',
+              auth: { user: gmailEmail, pass: gmailPassword },
+            });
+            await transporter.sendMail({
+              from: gmailEmail,
+              to: gmailEmail,
+              subject: `📅 New Chat Booking Inquiry: ${service} — ${name}`,
+              html: `
               <h2>New Booking Inquiry (via Chat)</h2>
               <p><strong>Name:</strong> ${name}</p>
               <p><strong>Phone:</strong> ${phone}</p>
@@ -862,14 +907,14 @@ exports.submitBookingInquiry = functions.runWith({ secrets: ['GMAIL_PASSWORD'] }
               <p><strong>Booking ID:</strong> ${ref.id}</p>
               <hr>
               <p><em>No deposit collected yet — call or text the customer to confirm and collect the $30 deposit.</em></p>
-            `
-          });
-          if (email) {
-            await transporter.sendMail({
-              from: gmailEmail,
-              to: email,
-              subject: `Booking Request Received — Hands Detail Shop`,
-              html: `
+            `,
+            });
+            if (email) {
+              await transporter.sendMail({
+                from: gmailEmail,
+                to: email,
+                subject: `Booking Request Received — Hands Detail Shop`,
+                html: `
                 <h2>We received your booking request!</h2>
                 <p>Hi ${name},</p>
                 <p>Nazir will reach out to you at <strong>${phone}</strong> to confirm your appointment and collect the $30 deposit to lock it in.</p>
@@ -878,83 +923,89 @@ exports.submitBookingInquiry = functions.runWith({ secrets: ['GMAIL_PASSWORD'] }
                 <p><strong>Requested Time:</strong> ${time || 'TBD'}</p>
                 <p>Questions? Call or text <strong>(412) 752-8684</strong></p>
                 <p>Thank you for choosing Hands Detail Shop!</p>
-              `
-            });
+              `,
+              });
+            }
           }
+        } catch (emailError) {
+          console.warn('Email notification failed (non-blocking):', emailError.message);
         }
-      } catch (emailError) {
-        console.warn('Email notification failed (non-blocking):', emailError.message);
-      }
 
-      return response.status(200).json({ success: true, bookingId: ref.id });
-    } catch (error) {
-      console.error('❌ submitBookingInquiry error:', error);
-      return response.status(500).json({ error: 'Failed to submit booking', details: error.message });
-    }
+        return response.status(200).json({ success: true, bookingId: ref.id });
+      } catch (error) {
+        console.error('❌ submitBookingInquiry error:', error);
+        return response
+          .status(500)
+          .json({ error: 'Failed to submit booking', details: error.message });
+      }
+    });
   });
-});
 
 /**
  * Submit Review - Save customer review to Firestore pending_reviews collection
  * Notifies business owner by email. Reviews require manual approval before display.
  */
-exports.submitReview = functions.runWith({ secrets: ['GMAIL_PASSWORD'] }).https.onRequest((request, response) => {
-  return corsHandler(request, response, async () => {
-    try {
-      if (request.method !== 'POST') {
-        return response.status(405).json({ error: 'Method not allowed' });
-      }
+exports.submitReview = functions
+  .runWith({ secrets: ['GMAIL_PASSWORD'] })
+  .https.onRequest((request, response) => {
+    return corsHandler(request, response, async () => {
+      try {
+        if (request.method !== 'POST') {
+          return response.status(405).json({ error: 'Method not allowed' });
+        }
 
-      const { name, rating, text, email, area } = request.body;
+        const { name, rating, text, email, area } = request.body;
 
-      // Validate required fields
-      if (!name || typeof name !== 'string' || name.trim().length < 2) {
-        return response.status(400).json({ error: 'Valid name is required (min 2 characters)' });
-      }
-      if (!rating || typeof rating !== 'number' || rating < 1 || rating > 5) {
-        return response.status(400).json({ error: 'Rating must be 1–5' });
-      }
-      if (!text || typeof text !== 'string' || text.trim().length < 10) {
-        return response.status(400).json({ error: 'Review text must be at least 10 characters' });
-      }
-      // Input length guards
-      if (name.trim().length > 100) return response.status(400).json({ error: 'Name too long' });
-      if (text.trim().length > 2000) return response.status(400).json({ error: 'Review text too long (max 2000 chars)' });
-      if (email && email.length > 200) return response.status(400).json({ error: 'Email too long' });
-      if (area && area.length > 100) return response.status(400).json({ error: 'Area too long' });
+        // Validate required fields
+        if (!name || typeof name !== 'string' || name.trim().length < 2) {
+          return response.status(400).json({ error: 'Valid name is required (min 2 characters)' });
+        }
+        if (!rating || typeof rating !== 'number' || rating < 1 || rating > 5) {
+          return response.status(400).json({ error: 'Rating must be 1–5' });
+        }
+        if (!text || typeof text !== 'string' || text.trim().length < 10) {
+          return response.status(400).json({ error: 'Review text must be at least 10 characters' });
+        }
+        // Input length guards
+        if (name.trim().length > 100) return response.status(400).json({ error: 'Name too long' });
+        if (text.trim().length > 2000)
+          return response.status(400).json({ error: 'Review text too long (max 2000 chars)' });
+        if (email && email.length > 200)
+          return response.status(400).json({ error: 'Email too long' });
+        if (area && area.length > 100) return response.status(400).json({ error: 'Area too long' });
 
-      // Save to Firestore pending_reviews (requires admin approval before display)
-      const firestore = admin.firestore();
-      const reviewRef = firestore.collection('pending_reviews').doc();
-      await reviewRef.set({
-        id: reviewRef.id,
-        name: name.trim(),
-        rating: rating,
-        text: text.trim(),
-        email: (email || '').trim(),
-        area: (area || '').trim(),
-        approved: false,
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
+        // Save to Firestore pending_reviews (requires admin approval before display)
+        const firestore = admin.firestore();
+        const reviewRef = firestore.collection('pending_reviews').doc();
+        await reviewRef.set({
+          id: reviewRef.id,
+          name: name.trim(),
+          rating: rating,
+          text: text.trim(),
+          email: (email || '').trim(),
+          area: (area || '').trim(),
+          approved: false,
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
 
-      console.log('✅ Review saved:', reviewRef.id, 'from', name.trim());
+        console.log('✅ Review saved:', reviewRef.id, 'from', name.trim());
 
-      // Notify business owner by email
-      const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
-      const gmailPassword = process.env.GMAIL_PASSWORD;
-      if (gmailPassword) {
-        try {
-          const nodemailer = require('nodemailer');
-          const transporter = nodemailer.createTransport({
-            service: 'Gmail',
-            auth: { user: gmailEmail, pass: gmailPassword },
-          });
-          const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-          await transporter.sendMail({
-            from: gmailEmail,
-            to: gmailEmail,
-            subject: `New Review Submitted: ${stars} from ${name.trim()}`,
-            html: `
+        // Notify business owner by email
+        const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
+        const gmailPassword = process.env.GMAIL_PASSWORD;
+        if (gmailPassword) {
+          try {
+            const nodemailer = require('nodemailer');
+            const transporter = nodemailer.createTransport({
+              service: 'Gmail',
+              auth: { user: gmailEmail, pass: gmailPassword },
+            });
+            const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+            await transporter.sendMail({
+              from: gmailEmail,
+              to: gmailEmail,
+              subject: `New Review Submitted: ${stars} from ${name.trim()}`,
+              html: `
               <h2>New Customer Review — Pending Approval</h2>
               <p><strong>Name:</strong> ${name.trim()}</p>
               <p><strong>Rating:</strong> ${stars} (${rating}/5)</p>
@@ -965,84 +1016,95 @@ exports.submitReview = functions.runWith({ secrets: ['GMAIL_PASSWORD'] }).https.
               <p><strong>Review ID:</strong> ${reviewRef.id}</p>
               <p style="color:#888;font-size:0.9em;">Log in to Firebase Console to approve this review for public display.</p>
             `,
-          });
-        } catch (emailErr) {
-          console.warn('Email notification failed (non-blocking):', emailErr.message);
+            });
+          } catch (emailErr) {
+            console.warn('Email notification failed (non-blocking):', emailErr.message);
+          }
         }
+
+        return response.status(200).json({
+          success: true,
+          message: 'Review submitted successfully and is pending approval.',
+        });
+      } catch (error) {
+        console.error('❌ submitReview error:', error);
+        return response
+          .status(500)
+          .json({ error: 'Internal server error', details: error.message });
       }
-
-      return response.status(200).json({
-        success: true,
-        message: 'Review submitted successfully and is pending approval.',
-      });
-
-    } catch (error) {
-      console.error('❌ submitReview error:', error);
-      return response.status(500).json({ error: 'Internal server error', details: error.message });
-    }
+    });
   });
-});
 
 // ─────────────────────────────────────────────────────────────────────────────
 // submitContact — saves contact form to Firestore and emails the business
 // ─────────────────────────────────────────────────────────────────────────────
-exports.submitContact = functions.runWith({ secrets: ['GMAIL_PASSWORD'] }).https.onRequest((request, response) => {
-  return corsHandler(request, response, async () => {
-    try {
-      if (request.method !== 'POST') {
-        return response.status(405).json({ error: 'Method not allowed' });
-      }
+exports.submitContact = functions
+  .runWith({ secrets: ['GMAIL_PASSWORD'] })
+  .https.onRequest((request, response) => {
+    return corsHandler(request, response, async () => {
+      try {
+        if (request.method !== 'POST') {
+          return response.status(405).json({ error: 'Method not allowed' });
+        }
 
-      const { name, email, phone, subject, message } = request.body;
+        const { name, email, phone, subject, message } = request.body;
 
-      // Validate required fields
-      if (!name || typeof name !== 'string' || name.trim().length < 2) {
-        return response.status(400).json({ error: 'Valid name is required (min 2 characters)' });
-      }
-      if (!email || typeof email !== 'string' || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
-        return response.status(400).json({ error: 'Valid email address is required' });
-      }
-      if (!message || typeof message !== 'string' || message.trim().length < 5) {
-        return response.status(400).json({ error: 'Message must be at least 5 characters' });
-      }
-      // Input length guards
-      if (name.trim().length > 100)    return response.status(400).json({ error: 'Name too long' });
-      if (email.trim().length > 200)   return response.status(400).json({ error: 'Email too long' });
-      if (phone && phone.length > 30)  return response.status(400).json({ error: 'Phone too long' });
-      if (subject && subject.length > 200) return response.status(400).json({ error: 'Subject too long' });
-      if (message.trim().length > 5000) return response.status(400).json({ error: 'Message too long (max 5000 chars)' });
+        // Validate required fields
+        if (!name || typeof name !== 'string' || name.trim().length < 2) {
+          return response.status(400).json({ error: 'Valid name is required (min 2 characters)' });
+        }
+        if (
+          !email ||
+          typeof email !== 'string' ||
+          !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())
+        ) {
+          return response.status(400).json({ error: 'Valid email address is required' });
+        }
+        if (!message || typeof message !== 'string' || message.trim().length < 5) {
+          return response.status(400).json({ error: 'Message must be at least 5 characters' });
+        }
+        // Input length guards
+        if (name.trim().length > 100) return response.status(400).json({ error: 'Name too long' });
+        if (email.trim().length > 200)
+          return response.status(400).json({ error: 'Email too long' });
+        if (phone && phone.length > 30)
+          return response.status(400).json({ error: 'Phone too long' });
+        if (subject && subject.length > 200)
+          return response.status(400).json({ error: 'Subject too long' });
+        if (message.trim().length > 5000)
+          return response.status(400).json({ error: 'Message too long (max 5000 chars)' });
 
-      // Save to Firestore
-      const firestore = admin.firestore();
-      const docRef = firestore.collection('contact_submissions').doc();
-      await docRef.set({
-        id: docRef.id,
-        name: name.trim(),
-        email: email.trim(),
-        phone: (phone || '').trim(),
-        subject: (subject || '').trim(),
-        message: message.trim(),
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
+        // Save to Firestore
+        const firestore = admin.firestore();
+        const docRef = firestore.collection('contact_submissions').doc();
+        await docRef.set({
+          id: docRef.id,
+          name: name.trim(),
+          email: email.trim(),
+          phone: (phone || '').trim(),
+          subject: (subject || '').trim(),
+          message: message.trim(),
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
 
-      console.log('✅ Contact form saved:', docRef.id, 'from', name.trim());
+        console.log('✅ Contact form saved:', docRef.id, 'from', name.trim());
 
-      // Email business owner
-      const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
-      const gmailPassword = process.env.GMAIL_PASSWORD;
-      if (gmailPassword) {
-        try {
-          const nodemailer = require('nodemailer');
-          const transporter = nodemailer.createTransport({
-            service: 'Gmail',
-            auth: { user: gmailEmail, pass: gmailPassword },
-          });
-          await transporter.sendMail({
-            from: gmailEmail,
-            to: gmailEmail,
-            replyTo: email.trim(),
-            subject: `New Contact Form: ${(subject || 'General Inquiry').trim()} — from ${name.trim()}`,
-            html: `
+        // Email business owner
+        const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
+        const gmailPassword = process.env.GMAIL_PASSWORD;
+        if (gmailPassword) {
+          try {
+            const nodemailer = require('nodemailer');
+            const transporter = nodemailer.createTransport({
+              service: 'Gmail',
+              auth: { user: gmailEmail, pass: gmailPassword },
+            });
+            await transporter.sendMail({
+              from: gmailEmail,
+              to: gmailEmail,
+              replyTo: email.trim(),
+              subject: `New Contact Form: ${(subject || 'General Inquiry').trim()} — from ${name.trim()}`,
+              html: `
               <h2>New Contact Form Submission</h2>
               <p><strong>Name:</strong> ${name.trim()}</p>
               <p><strong>Email:</strong> <a href="mailto:${email.trim()}">${email.trim()}</a></p>
@@ -1052,105 +1114,146 @@ exports.submitContact = functions.runWith({ secrets: ['GMAIL_PASSWORD'] }).https
               <blockquote style="border-left:4px solid #1e88e5;padding-left:12px;color:#333;white-space:pre-wrap;">${message.trim()}</blockquote>
               <p style="color:#888;font-size:0.9em;">Submission ID: ${docRef.id}</p>
             `,
-          });
-        } catch (emailErr) {
-          console.warn('Email notification failed (non-blocking):', emailErr.message);
+            });
+          } catch (emailErr) {
+            console.warn('Email notification failed (non-blocking):', emailErr.message);
+          }
         }
+
+        return response.status(200).json({
+          success: true,
+          message: 'Message sent successfully! We will get back to you shortly.',
+        });
+      } catch (error) {
+        console.error('❌ submitContact error:', error);
+        return response
+          .status(500)
+          .json({ error: 'Internal server error', details: error.message });
       }
-
-      return response.status(200).json({
-        success: true,
-        message: 'Message sent successfully! We will get back to you shortly.',
-      });
-
-    } catch (error) {
-      console.error('❌ submitContact error:', error);
-      return response.status(500).json({ error: 'Internal server error', details: error.message });
-    }
+    });
   });
-});
 
 // ─────────────────────────────────────────────────────────────────────────────
 // processGiftCertificate — charge card and issue gift certificate
 // ─────────────────────────────────────────────────────────────────────────────
-exports.processGiftCertificate = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'GMAIL_PASSWORD'] }).https.onRequest((request, response) => {
-  return corsHandler(request, response, async () => {
-    try {
-      if (request.method !== 'POST') {
-        return response.status(405).json({ error: 'Method not allowed' });
-      }
+exports.processGiftCertificate = functions
+  .runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'GMAIL_PASSWORD'] })
+  .https.onRequest((request, response) => {
+    return corsHandler(request, response, async () => {
+      try {
+        if (request.method !== 'POST') {
+          return response.status(405).json({ error: 'Method not allowed' });
+        }
 
-      const { sourceId, amountCents, purchaserName, purchaserEmail, recipientName, recipientEmail, giftMessage } = request.body;
+        const {
+          sourceId,
+          amountCents,
+          purchaserName,
+          purchaserEmail,
+          recipientName,
+          recipientEmail,
+          giftMessage,
+        } = request.body;
 
-      // Validate required fields
-      if (!sourceId) return response.status(400).json({ error: 'Payment source required' });
-      if (!amountCents || typeof amountCents !== 'number' || amountCents < 2500) {
-        return response.status(400).json({ error: 'Minimum gift certificate amount is $25' });
-      }
-      if (!purchaserName || typeof purchaserName !== 'string' || purchaserName.trim().length < 2) {
-        return response.status(400).json({ error: 'Your name is required' });
-      }
-      if (!purchaserEmail || typeof purchaserEmail !== 'string' || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(purchaserEmail.trim())) {
-        return response.status(400).json({ error: 'Valid email is required to receive the certificate' });
-      }
-      if (!recipientName || typeof recipientName !== 'string' || recipientName.trim().length < 2) {
-        return response.status(400).json({ error: 'Recipient name is required' });
-      }
-      // Length guards
-      if (purchaserName.trim().length > 100) return response.status(400).json({ error: 'Name too long' });
-      if (purchaserEmail.trim().length > 200) return response.status(400).json({ error: 'Email too long' });
-      if (recipientName.trim().length > 100) return response.status(400).json({ error: 'Recipient name too long' });
-      if (recipientEmail && recipientEmail.length > 200) return response.status(400).json({ error: 'Recipient email too long' });
-      if (giftMessage && giftMessage.length > 500) return response.status(400).json({ error: 'Message too long (max 500 chars)' });
+        // Validate required fields
+        if (!sourceId) return response.status(400).json({ error: 'Payment source required' });
+        if (!amountCents || typeof amountCents !== 'number' || amountCents < 2500) {
+          return response.status(400).json({ error: 'Minimum gift certificate amount is $25' });
+        }
+        if (
+          !purchaserName ||
+          typeof purchaserName !== 'string' ||
+          purchaserName.trim().length < 2
+        ) {
+          return response.status(400).json({ error: 'Your name is required' });
+        }
+        if (
+          !purchaserEmail ||
+          typeof purchaserEmail !== 'string' ||
+          !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(purchaserEmail.trim())
+        ) {
+          return response
+            .status(400)
+            .json({ error: 'Valid email is required to receive the certificate' });
+        }
+        if (
+          !recipientName ||
+          typeof recipientName !== 'string' ||
+          recipientName.trim().length < 2
+        ) {
+          return response.status(400).json({ error: 'Recipient name is required' });
+        }
+        // Length guards
+        if (purchaserName.trim().length > 100)
+          return response.status(400).json({ error: 'Name too long' });
+        if (purchaserEmail.trim().length > 200)
+          return response.status(400).json({ error: 'Email too long' });
+        if (recipientName.trim().length > 100)
+          return response.status(400).json({ error: 'Recipient name too long' });
+        if (recipientEmail && recipientEmail.length > 200)
+          return response.status(400).json({ error: 'Recipient email too long' });
+        if (giftMessage && giftMessage.length > 500)
+          return response.status(400).json({ error: 'Message too long (max 500 chars)' });
 
-      const squareAccessToken = process.env.SQUARE_ACCESS_TOKEN;
-      if (!squareAccessToken) return response.status(500).json({ error: 'Payment not configured' });
+        const squareAccessToken = process.env.SQUARE_ACCESS_TOKEN;
+        if (!squareAccessToken)
+          return response.status(500).json({ error: 'Payment not configured' });
 
-      const { Client, Environment } = require('square');
-      const squareClient = new Client({ accessToken: squareAccessToken, environment: Environment.Production });
+        const { Client, Environment } = require('square');
+        const squareClient = new Client({
+          accessToken: squareAccessToken,
+          environment: Environment.Production,
+        });
 
-      const payResult = await squareClient.paymentsApi.createPayment({
-        sourceId,
-        amountMoney: { amount: BigInt(amountCents), currency: 'USD' },
-        idempotencyKey: require('crypto').randomUUID(),
-        note: `Gift Cert $${(amountCents / 100).toFixed(2)} — for ${recipientName.trim()} from ${purchaserName.trim()}`,
-      });
+        const payResult = await squareClient.paymentsApi.createPayment({
+          sourceId,
+          amountMoney: { amount: BigInt(amountCents), currency: 'USD' },
+          idempotencyKey: require('crypto').randomUUID(),
+          note: `Gift Cert $${(amountCents / 100).toFixed(2)} — for ${recipientName.trim()} from ${purchaserName.trim()}`,
+        });
 
-      if (!payResult.result.payment || !payResult.result.payment.id) {
-        throw new Error('Payment failed');
-      }
+        if (!payResult.result.payment || !payResult.result.payment.id) {
+          throw new Error('Payment failed');
+        }
 
-      // Generate unique certificate code
-      const certCode = 'HDS-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2, 4).toUpperCase();
+        // Generate unique certificate code
+        const certCode =
+          'HDS-' +
+          Date.now().toString(36).toUpperCase() +
+          '-' +
+          Math.random().toString(36).substr(2, 4).toUpperCase();
 
-      // Save to Firestore
-      const firestore = admin.firestore();
-      const certRef = firestore.collection('gift_certificates').doc();
-      await certRef.set({
-        id: certRef.id,
-        code: certCode,
-        amountCents,
-        purchaserName: purchaserName.trim(),
-        purchaserEmail: purchaserEmail.trim(),
-        recipientName: recipientName.trim(),
-        recipientEmail: (recipientEmail || '').trim(),
-        giftMessage: (giftMessage || '').trim(),
-        paymentId: payResult.result.payment.id,
-        redeemed: false,
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
+        // Save to Firestore
+        const firestore = admin.firestore();
+        const certRef = firestore.collection('gift_certificates').doc();
+        await certRef.set({
+          id: certRef.id,
+          code: certCode,
+          amountCents,
+          purchaserName: purchaserName.trim(),
+          purchaserEmail: purchaserEmail.trim(),
+          recipientName: recipientName.trim(),
+          recipientEmail: (recipientEmail || '').trim(),
+          giftMessage: (giftMessage || '').trim(),
+          paymentId: payResult.result.payment.id,
+          redeemed: false,
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
 
-      console.log('✅ Gift certificate issued:', certCode, 'for', recipientName.trim());
+        console.log('✅ Gift certificate issued:', certCode, 'for', recipientName.trim());
 
-      // Send emails
-      const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
-      const gmailPassword = process.env.GMAIL_PASSWORD;
-      if (gmailPassword) {
-        try {
-          const nodemailer = require('nodemailer');
-          const transporter = nodemailer.createTransport({ service: 'Gmail', auth: { user: gmailEmail, pass: gmailPassword } });
+        // Send emails
+        const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
+        const gmailPassword = process.env.GMAIL_PASSWORD;
+        if (gmailPassword) {
+          try {
+            const nodemailer = require('nodemailer');
+            const transporter = nodemailer.createTransport({
+              service: 'Gmail',
+              auth: { user: gmailEmail, pass: gmailPassword },
+            });
 
-          const certHtml = `
+            const certHtml = `
             <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
               <div style="background:#0A0A08;padding:30px;text-align:center;border-radius:12px 12px 0 0;">
                 <h1 style="color:#C9A84C;margin:0;font-size:1.8rem;">🎁 Gift Certificate</h1>
@@ -1175,30 +1278,30 @@ exports.processGiftCertificate = functions.runWith({ secrets: ['SQUARE_ACCESS_TO
               </div>
             </div>`;
 
-          // Email to purchaser
-          await transporter.sendMail({
-            from: gmailEmail,
-            to: purchaserEmail.trim(),
-            subject: `🎁 Your Gift Certificate for ${recipientName.trim()} — Hands Detail Shop`,
-            html: certHtml,
-          });
-
-          // Email to recipient if provided
-          if (recipientEmail && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(recipientEmail.trim())) {
+            // Email to purchaser
             await transporter.sendMail({
               from: gmailEmail,
-              to: recipientEmail.trim(),
-              subject: `You received a gift from ${purchaserName.trim()}! 🎁 Hands Detail Shop`,
+              to: purchaserEmail.trim(),
+              subject: `🎁 Your Gift Certificate for ${recipientName.trim()} — Hands Detail Shop`,
               html: certHtml,
             });
-          }
 
-          // Notify business owner
-          await transporter.sendMail({
-            from: gmailEmail,
-            to: gmailEmail,
-            subject: `New Gift Certificate Sold: $${(amountCents / 100).toFixed(2)} — ${purchaserName.trim()}`,
-            html: `
+            // Email to recipient if provided
+            if (recipientEmail && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(recipientEmail.trim())) {
+              await transporter.sendMail({
+                from: gmailEmail,
+                to: recipientEmail.trim(),
+                subject: `You received a gift from ${purchaserName.trim()}! 🎁 Hands Detail Shop`,
+                html: certHtml,
+              });
+            }
+
+            // Notify business owner
+            await transporter.sendMail({
+              from: gmailEmail,
+              to: gmailEmail,
+              subject: `New Gift Certificate Sold: $${(amountCents / 100).toFixed(2)} — ${purchaserName.trim()}`,
+              html: `
               <h2>New Gift Certificate Purchase</h2>
               <p><strong>Purchaser:</strong> ${purchaserName.trim()} (${purchaserEmail.trim()})</p>
               <p><strong>Recipient:</strong> ${recipientName.trim()} (${recipientEmail || 'no email'})</p>
@@ -1206,108 +1309,136 @@ exports.processGiftCertificate = functions.runWith({ secrets: ['SQUARE_ACCESS_TO
               <p><strong>Certificate Code:</strong> <strong style="color:#c9a84c;">${certCode}</strong></p>
               <p><strong>Payment ID:</strong> ${payResult.result.payment.id}</p>
               ${giftMessage ? `<p><strong>Message:</strong> "${giftMessage.trim()}"</p>` : ''}`,
-          });
-        } catch (emailErr) {
-          console.warn('Gift cert email failed (non-blocking):', emailErr.message);
+            });
+          } catch (emailErr) {
+            console.warn('Gift cert email failed (non-blocking):', emailErr.message);
+          }
         }
+
+        return response.status(200).json({
+          success: true,
+          certCode,
+          message: 'Gift certificate purchased successfully!',
+        });
+      } catch (error) {
+        console.error('❌ processGiftCertificate error:', error);
+        return response.status(500).json({ error: 'Purchase failed', details: error.message });
       }
-
-      return response.status(200).json({
-        success: true,
-        certCode,
-        message: 'Gift certificate purchased successfully!',
-      });
-
-    } catch (error) {
-      console.error('❌ processGiftCertificate error:', error);
-      return response.status(500).json({ error: 'Purchase failed', details: error.message });
-    }
+    });
   });
-});
 
 // ─────────────────────────────────────────────────────────────────────────────
 // processMembership — charge initial membership payment (restoration + first month)
 // ─────────────────────────────────────────────────────────────────────────────
-exports.processMembership = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'GMAIL_PASSWORD'] }).https.onRequest((request, response) => {
-  return corsHandler(request, response, async () => {
-    try {
-      if (request.method !== 'POST') {
-        return response.status(405).json({ error: 'Method not allowed' });
-      }
+exports.processMembership = functions
+  .runWith({ secrets: ['SQUARE_ACCESS_TOKEN', 'GMAIL_PASSWORD'] })
+  .https.onRequest((request, response) => {
+    return corsHandler(request, response, async () => {
+      try {
+        if (request.method !== 'POST') {
+          return response.status(405).json({ error: 'Method not allowed' });
+        }
 
-      const { sourceId, amountCents, customerName, customerEmail, customerPhone, vehicleType, membershipTier, hasCeramic, monthlyAmountCents, serviceAddress } = request.body;
+        const {
+          sourceId,
+          amountCents,
+          customerName,
+          customerEmail,
+          customerPhone,
+          vehicleType,
+          membershipTier,
+          hasCeramic,
+          monthlyAmountCents,
+          serviceAddress,
+        } = request.body;
 
-      // Validate required fields
-      if (!sourceId) return response.status(400).json({ error: 'Payment source required' });
-      if (!amountCents || typeof amountCents !== 'number' || amountCents < 7500) {
-        return response.status(400).json({ error: 'Invalid payment amount' });
-      }
-      if (!customerName || typeof customerName !== 'string' || customerName.trim().length < 2) {
-        return response.status(400).json({ error: 'Name is required' });
-      }
-      if (!customerPhone || typeof customerPhone !== 'string' || customerPhone.trim().length < 7) {
-        return response.status(400).json({ error: 'Phone number is required' });
-      }
-      if (!vehicleType) return response.status(400).json({ error: 'Vehicle type is required' });
-      if (!membershipTier) return response.status(400).json({ error: 'Membership tier is required' });
-      // Length guards
-      if (customerName.trim().length > 100) return response.status(400).json({ error: 'Name too long' });
-      if (customerEmail && customerEmail.length > 200) return response.status(400).json({ error: 'Email too long' });
-      if (customerPhone.trim().length > 30) return response.status(400).json({ error: 'Phone too long' });
-      if (serviceAddress && serviceAddress.length > 300) return response.status(400).json({ error: 'Address too long' });
+        // Validate required fields
+        if (!sourceId) return response.status(400).json({ error: 'Payment source required' });
+        if (!amountCents || typeof amountCents !== 'number' || amountCents < 7500) {
+          return response.status(400).json({ error: 'Invalid payment amount' });
+        }
+        if (!customerName || typeof customerName !== 'string' || customerName.trim().length < 2) {
+          return response.status(400).json({ error: 'Name is required' });
+        }
+        if (
+          !customerPhone ||
+          typeof customerPhone !== 'string' ||
+          customerPhone.trim().length < 7
+        ) {
+          return response.status(400).json({ error: 'Phone number is required' });
+        }
+        if (!vehicleType) return response.status(400).json({ error: 'Vehicle type is required' });
+        if (!membershipTier)
+          return response.status(400).json({ error: 'Membership tier is required' });
+        // Length guards
+        if (customerName.trim().length > 100)
+          return response.status(400).json({ error: 'Name too long' });
+        if (customerEmail && customerEmail.length > 200)
+          return response.status(400).json({ error: 'Email too long' });
+        if (customerPhone.trim().length > 30)
+          return response.status(400).json({ error: 'Phone too long' });
+        if (serviceAddress && serviceAddress.length > 300)
+          return response.status(400).json({ error: 'Address too long' });
 
-      const squareAccessToken = process.env.SQUARE_ACCESS_TOKEN;
-      if (!squareAccessToken) return response.status(500).json({ error: 'Payment not configured' });
+        const squareAccessToken = process.env.SQUARE_ACCESS_TOKEN;
+        if (!squareAccessToken)
+          return response.status(500).json({ error: 'Payment not configured' });
 
-      const { Client, Environment } = require('square');
-      const squareClient = new Client({ accessToken: squareAccessToken, environment: Environment.Production });
+        const { Client, Environment } = require('square');
+        const squareClient = new Client({
+          accessToken: squareAccessToken,
+          environment: Environment.Production,
+        });
 
-      const payResult = await squareClient.paymentsApi.createPayment({
-        sourceId,
-        amountMoney: { amount: BigInt(amountCents), currency: 'USD' },
-        idempotencyKey: require('crypto').randomUUID(),
-        note: `Membership: ${membershipTier} | ${vehicleType}${hasCeramic ? ' + Ceramic' : ''} | ${customerName.trim()}`,
-      });
+        const payResult = await squareClient.paymentsApi.createPayment({
+          sourceId,
+          amountMoney: { amount: BigInt(amountCents), currency: 'USD' },
+          idempotencyKey: require('crypto').randomUUID(),
+          note: `Membership: ${membershipTier} | ${vehicleType}${hasCeramic ? ' + Ceramic' : ''} | ${customerName.trim()}`,
+        });
 
-      if (!payResult.result.payment || !payResult.result.payment.id) {
-        throw new Error('Payment failed');
-      }
+        if (!payResult.result.payment || !payResult.result.payment.id) {
+          throw new Error('Payment failed');
+        }
 
-      // Save to Firestore
-      const firestore = admin.firestore();
-      const memberRef = firestore.collection('memberships').doc();
-      await memberRef.set({
-        id: memberRef.id,
-        customerName: customerName.trim(),
-        customerEmail: (customerEmail || '').trim(),
-        customerPhone: customerPhone.trim(),
-        serviceAddress: (serviceAddress || '').trim(),
-        vehicleType,
-        membershipTier,
-        hasCeramic: !!hasCeramic,
-        amountCents,
-        monthlyAmountCents: monthlyAmountCents || 0,
-        paymentId: payResult.result.payment.id,
-        status: 'active',
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
+        // Save to Firestore
+        const firestore = admin.firestore();
+        const memberRef = firestore.collection('memberships').doc();
+        await memberRef.set({
+          id: memberRef.id,
+          customerName: customerName.trim(),
+          customerEmail: (customerEmail || '').trim(),
+          customerPhone: customerPhone.trim(),
+          serviceAddress: (serviceAddress || '').trim(),
+          vehicleType,
+          membershipTier,
+          hasCeramic: !!hasCeramic,
+          amountCents,
+          monthlyAmountCents: monthlyAmountCents || 0,
+          paymentId: payResult.result.payment.id,
+          status: 'active',
+          createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
 
-      console.log('✅ Membership enrolled:', memberRef.id, 'for', customerName.trim());
+        console.log('✅ Membership enrolled:', memberRef.id, 'for', customerName.trim());
 
-      // Send emails
-      const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
-      const gmailPassword = process.env.GMAIL_PASSWORD;
-      if (gmailPassword) {
-        try {
-          const nodemailer = require('nodemailer');
-          const transporter = nodemailer.createTransport({ service: 'Gmail', auth: { user: gmailEmail, pass: gmailPassword } });
+        // Send emails
+        const gmailEmail = process.env.GMAIL_EMAIL || 'NazirEl@handsdetailshop.com';
+        const gmailPassword = process.env.GMAIL_PASSWORD;
+        if (gmailPassword) {
+          try {
+            const nodemailer = require('nodemailer');
+            const transporter = nodemailer.createTransport({
+              service: 'Gmail',
+              auth: { user: gmailEmail, pass: gmailPassword },
+            });
 
-          if (customerEmail && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(customerEmail.trim())) {
-            await transporter.sendMail({
-              from: gmailEmail,
-              to: customerEmail.trim(),
-              subject: `Welcome to Hands Detail Shop — ${membershipTier} Membership Activated!`,
-              html: `
+            if (customerEmail && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(customerEmail.trim())) {
+              await transporter.sendMail({
+                from: gmailEmail,
+                to: customerEmail.trim(),
+                subject: `Welcome to Hands Detail Shop — ${membershipTier} Membership Activated!`,
+                html: `
                 <h2>Welcome to the Hands Detail Shop Family, ${customerName.trim()}!</h2>
                 <p>Your <strong>${membershipTier}</strong> membership is now active.</p>
                 <p><strong>Vehicle Type:</strong> ${vehicleType}${hasCeramic ? ' with Ceramic Coating' : ''}</p>
@@ -1316,15 +1447,15 @@ exports.processMembership = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN',
                 <p>Nazir will reach out within 24 hours to schedule your first detail and assign your biweekly service day.</p>
                 <p>Questions? Call or text <strong>(412) 752-8684</strong></p>
                 <p>Thank you for joining — we'll keep your vehicle looking its best!</p>`,
-            });
-          }
+              });
+            }
 
-          // Notify business owner
-          await transporter.sendMail({
-            from: gmailEmail,
-            to: gmailEmail,
-            subject: `New Membership Enrollment: ${membershipTier} — ${customerName.trim()}`,
-            html: `
+            // Notify business owner
+            await transporter.sendMail({
+              from: gmailEmail,
+              to: gmailEmail,
+              subject: `New Membership Enrollment: ${membershipTier} — ${customerName.trim()}`,
+              html: `
               <h2>New Membership Enrollment</h2>
               <p><strong>Customer:</strong> ${customerName.trim()}</p>
               <p><strong>Phone:</strong> ${customerPhone.trim()}</p>
@@ -1334,24 +1465,23 @@ exports.processMembership = functions.runWith({ secrets: ['SQUARE_ACCESS_TOKEN',
               <p><strong>Vehicle:</strong> ${vehicleType}${hasCeramic ? ' + Ceramic Coating' : ''}</p>
               <p><strong>Initial Payment:</strong> $${(amountCents / 100).toFixed(2)}</p>
               <p><strong>Payment ID:</strong> ${payResult.result.payment.id}</p>`,
-          });
-        } catch (emailErr) {
-          console.warn('Membership email failed (non-blocking):', emailErr.message);
+            });
+          } catch (emailErr) {
+            console.warn('Membership email failed (non-blocking):', emailErr.message);
+          }
         }
+
+        return response.status(200).json({
+          success: true,
+          memberId: memberRef.id,
+          message: 'Membership activated!',
+        });
+      } catch (error) {
+        console.error('❌ processMembership error:', error);
+        return response.status(500).json({ error: 'Enrollment failed', details: error.message });
       }
-
-      return response.status(200).json({
-        success: true,
-        memberId: memberRef.id,
-        message: 'Membership activated!',
-      });
-
-    } catch (error) {
-      console.error('❌ processMembership error:', error);
-      return response.status(500).json({ error: 'Enrollment failed', details: error.message });
-    }
+    });
   });
-});
 
 // ─────────────────────────────────────────────────────────────────────────────
 // getBookings — fetch bookings from Firestore for calendar/schedule display
@@ -1364,27 +1494,28 @@ exports.getBookings = functions.https.onRequest((request, response) => {
       }
 
       const firestore = admin.firestore();
-      
+
       // Get all confirmed bookings from the past 30 days and next 90 days
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const pastDate = new Date(today);
       pastDate.setDate(pastDate.getDate() - 30);
-      
+
       const futureDate = new Date(today);
       futureDate.setDate(futureDate.getDate() + 90);
 
-      const query = firestore.collection('bookings')
+      const query = firestore
+        .collection('bookings')
         .where('status', '==', 'confirmed')
         .orderBy('appointmentDate', 'asc');
 
       const snapshot = await query.get();
       const bookings = [];
 
-      snapshot.forEach(doc => {
+      snapshot.forEach((doc) => {
         const booking = doc.data();
         const bookingDate = new Date(booking.appointmentDate);
-        
+
         // Filter to only include bookings within our date range
         if (bookingDate >= pastDate && bookingDate <= futureDate) {
           // Return all info for schedule display
@@ -1400,7 +1531,7 @@ exports.getBookings = functions.https.onRequest((request, response) => {
             customerVehicle: booking.customerVehicle,
             customerAddress: booking.customerAddress,
             status: booking.status,
-            createdAt: booking.createdAt
+            createdAt: booking.createdAt,
           });
         }
       });
@@ -1408,9 +1539,8 @@ exports.getBookings = functions.https.onRequest((request, response) => {
       return response.status(200).json({
         success: true,
         count: bookings.length,
-        bookings: bookings
+        bookings: bookings,
       });
-
     } catch (error) {
       console.error('❌ getBookings error:', error);
       return response.status(500).json({ error: 'Internal server error', details: error.message });
@@ -1421,6 +1551,63 @@ exports.getBookings = functions.https.onRequest((request, response) => {
 // ─────────────────────────────────────────────────────────────────────────────
 // addTestBookings — Add test bookings to Firestore (for development/demo)
 // ─────────────────────────────────────────────────────────────────────────────
+/**
+ * Missed Call Text-Back
+ * Triggered by Twilio's Status Callback URL.
+ * Setup:
+ *   1. Add a Twilio number in your Twilio Console
+ *   2. Under Voice > A Call Comes In, set Webhook to this function URL
+ *   3. Set TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN as Firebase Secrets
+ *   4. Set TWILIO_PHONE_NUMBER as a Firebase Secret (your Twilio number, e.g. +14127528684)
+ *
+ * Firebase Secret commands:
+ *   firebase functions:secrets:set TWILIO_ACCOUNT_SID
+ *   firebase functions:secrets:set TWILIO_AUTH_TOKEN
+ *   firebase functions:secrets:set TWILIO_PHONE_NUMBER
+ */
+exports.missedCallTextBack = functions
+  .runWith({ secrets: ['TWILIO_ACCOUNT_SID', 'TWILIO_AUTH_TOKEN', 'TWILIO_PHONE_NUMBER'] })
+  .https.onRequest(async (request, response) => {
+    // Twilio sends a POST with CallStatus, From, To
+    const callStatus = request.body.CallStatus || '';
+    const callerNumber = request.body.From || '';
+
+    // Only respond to missed/unanswered calls
+    const missedStatuses = ['no-answer', 'busy', 'failed'];
+    if (!missedStatuses.includes(callStatus) || !callerNumber) {
+      return response.status(200).send('<Response></Response>'); // Empty TwiML
+    }
+
+    try {
+      const twilio = require('twilio');
+      const client = twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
+
+      const message = await client.messages.create({
+        body:
+          'Hi! This is Nazir from Hands Detail Shop. Sorry I missed your call. ' +
+          "I'd love to help with your detailing needs! " +
+          'Reply here or book online at handsdetailshop.com/booking.html ' +
+          '\u2014 or call back at (412) 752-8684.',
+        from: process.env.TWILIO_PHONE_NUMBER,
+        to: callerNumber,
+      });
+
+      // Log to Firestore for tracking
+      await admin.firestore().collection('missed_calls').add({
+        callerNumber,
+        callStatus,
+        smsSid: message.sid,
+        timestamp: admin.firestore.FieldValue.serverTimestamp(),
+      });
+
+      console.log('Missed call text-back sent to', callerNumber, 'SID:', message.sid);
+      return response.status(200).send('<Response></Response>');
+    } catch (err) {
+      console.error('Missed call text-back error:', err);
+      return response.status(500).send('<Response></Response>');
+    }
+  });
+
 exports.addTestBookings = functions.https.onRequest((request, response) => {
   return corsHandler(request, response, async () => {
     try {
@@ -1431,14 +1618,74 @@ exports.addTestBookings = functions.https.onRequest((request, response) => {
       }
 
       const firestore = admin.firestore();
-      
+
       const testBookings = [
-        { customerName: 'Client', customerPhone: '(412) 555-0001', customerAddress: 'Aliquippa, PA', serviceType: 'EXECUTIVE DETAIL', appointmentDate: '2026-04-24', appointmentTime: '09:00', duration: 4.5, status: 'confirmed', paymentId: 'test_001' },
-        { customerName: 'Client', customerPhone: '(412) 555-0002', customerAddress: 'Pittsburgh, PA', serviceType: 'SIGNATURE PRESTIGE', appointmentDate: '2026-04-25', appointmentTime: '09:00', duration: 6.5, status: 'confirmed', paymentId: 'test_002' },
-        { customerName: 'Client A', customerPhone: '(412) 555-0003', customerAddress: 'Gibsonia, PA', serviceType: 'EXECUTIVE DETAIL', appointmentDate: '2026-04-29', appointmentTime: '08:00', duration: 4.5, status: 'confirmed', paymentId: 'test_003' },
-        { customerName: 'Client B', customerPhone: '(412) 555-0004', customerAddress: 'Gibsonia, PA', serviceType: 'EXECUTIVE DETAIL', appointmentDate: '2026-04-29', appointmentTime: '13:00', duration: 4.5, status: 'confirmed', paymentId: 'test_004' },
-        { customerName: 'Client', customerPhone: '(412) 555-0005', customerAddress: 'Aliquippa, PA', serviceType: 'EXECUTIVE DETAIL', appointmentDate: '2026-05-01', appointmentTime: '10:00', duration: 4.5, status: 'confirmed', paymentId: 'test_005' },
-        { customerName: 'Client', customerPhone: '(412) 555-0006', customerAddress: 'Pittsburgh, PA', serviceType: 'SIGNATURE PRESTIGE', appointmentDate: '2026-05-21', appointmentTime: '09:00', duration: 6.5, status: 'confirmed', paymentId: 'test_006' },
+        {
+          customerName: 'Client',
+          customerPhone: '(412) 555-0001',
+          customerAddress: 'Aliquippa, PA',
+          serviceType: 'EXECUTIVE DETAIL',
+          appointmentDate: '2026-04-24',
+          appointmentTime: '09:00',
+          duration: 4.5,
+          status: 'confirmed',
+          paymentId: 'test_001',
+        },
+        {
+          customerName: 'Client',
+          customerPhone: '(412) 555-0002',
+          customerAddress: 'Pittsburgh, PA',
+          serviceType: 'SIGNATURE PRESTIGE',
+          appointmentDate: '2026-04-25',
+          appointmentTime: '09:00',
+          duration: 6.5,
+          status: 'confirmed',
+          paymentId: 'test_002',
+        },
+        {
+          customerName: 'Client A',
+          customerPhone: '(412) 555-0003',
+          customerAddress: 'Gibsonia, PA',
+          serviceType: 'EXECUTIVE DETAIL',
+          appointmentDate: '2026-04-29',
+          appointmentTime: '08:00',
+          duration: 4.5,
+          status: 'confirmed',
+          paymentId: 'test_003',
+        },
+        {
+          customerName: 'Client B',
+          customerPhone: '(412) 555-0004',
+          customerAddress: 'Gibsonia, PA',
+          serviceType: 'EXECUTIVE DETAIL',
+          appointmentDate: '2026-04-29',
+          appointmentTime: '13:00',
+          duration: 4.5,
+          status: 'confirmed',
+          paymentId: 'test_004',
+        },
+        {
+          customerName: 'Client',
+          customerPhone: '(412) 555-0005',
+          customerAddress: 'Aliquippa, PA',
+          serviceType: 'EXECUTIVE DETAIL',
+          appointmentDate: '2026-05-01',
+          appointmentTime: '10:00',
+          duration: 4.5,
+          status: 'confirmed',
+          paymentId: 'test_005',
+        },
+        {
+          customerName: 'Client',
+          customerPhone: '(412) 555-0006',
+          customerAddress: 'Pittsburgh, PA',
+          serviceType: 'SIGNATURE PRESTIGE',
+          appointmentDate: '2026-05-21',
+          appointmentTime: '09:00',
+          duration: 6.5,
+          status: 'confirmed',
+          paymentId: 'test_006',
+        },
       ];
 
       let added = 0;
@@ -1464,12 +1711,13 @@ exports.addTestBookings = functions.https.onRequest((request, response) => {
       return response.status(200).json({
         success: true,
         message: `Added ${added} test bookings`,
-        count: added
+        count: added,
       });
-
     } catch (error) {
       console.error('❌ addTestBookings error:', error);
-      return response.status(500).json({ error: 'Failed to add test bookings', details: error.message });
+      return response
+        .status(500)
+        .json({ error: 'Failed to add test bookings', details: error.message });
     }
   });
 });

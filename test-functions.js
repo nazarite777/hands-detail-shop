@@ -9,7 +9,7 @@ async function callFunction(path, method = 'GET', authHeader = null) {
       method: method,
       headers: {
         'Content-Type': 'application/json',
-      }
+      },
     };
 
     if (authHeader) {
@@ -18,7 +18,7 @@ async function callFunction(path, method = 'GET', authHeader = null) {
 
     const req = https.request(options, (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         try {
           resolve({ status: res.statusCode, data: JSON.parse(data) });
@@ -42,7 +42,7 @@ async function main() {
     const bookingsRes = await callFunction('/getBookings', 'GET');
     console.log(`   Status: ${bookingsRes.status}`);
     console.log(`   Response:`, JSON.stringify(bookingsRes.data, null, 2).substring(0, 200));
-    
+
     // Test addTestBookings
     console.log('\n2️⃣  Testing addTestBookings...');
     const addRes = await callFunction('/addTestBookings', 'POST', 'Bearer test-key-demo');

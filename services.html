@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->
-    <title>Professional Auto Detailing Services | Hands Detail Shop | Pittsburgh Area</title>
+    <title>Auto Detailing Services Pittsburgh PA | Hands Detail Shop</title>
     <meta name="title" content="Professional Auto Detailing Services | Hands Detail Shop" />
     <meta
       name="description"
-      content="Premium auto detailing services in Pittsburgh Area. Ceramic coating, paint correction, interior detailing, and mobile service. Starting at $65. Call (412) 752-8684."
+      content="Full-service mobile detailing in Pittsburgh — paint correction, ceramic coating, interior & exterior, boats, RVs, motorcycles, aircraft & fleet. We come to you. (412) 752-8684."
     />
     <meta
       name="keywords"
-      content="auto detailing Arnold PA, ceramic coating Pittsburgh, paint correction, mobile detailing, car detailing services, professional auto detailing"
+      content="auto detailing services Pittsburgh PA, mobile detailing services near me, ceramic coating Pittsburgh, paint correction Pittsburgh, interior detailing Pittsburgh, exterior detailing Pittsburgh, clay bar treatment Pittsburgh, paint sealant Pittsburgh, engine bay cleaning Pittsburgh, odor removal Pittsburgh, headlight restoration Pittsburgh, tire dressing Pittsburgh, full detail Pittsburgh, mobile car wash Pittsburgh, boat detailing Pittsburgh, RV detailing Pittsburgh, motorcycle detailing Pittsburgh, aircraft detailing Pittsburgh, fleet detailing Pittsburgh, car wax and polish Pittsburgh, professional auto detailing Pennsylvania, detailing services Arnold PA, auto detailing Monroeville PA, auto detailing Cranberry Township PA, auto detailing New Kensington PA"
     />
     <meta name="author" content="Nazir El - Hands Detail Shop" />
     <meta name="robots" content="index, follow" />
@@ -75,7 +75,9 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SM7PSKYGM"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
+      function gtag() {
+        dataLayer.push(arguments);
+      }
       gtag('js', new Date());
       gtag('config', 'G-8SM7PSKYGM');
     </script>
@@ -127,17 +129,20 @@
               <a href="fleet-services.html" class="dropdown-item">🚛 Fleet & Commercial</a>
               <a href="motorcycle-services.html" class="dropdown-item">🏍️ Motorcycle</a>
               <a href="aircraft-services.html" class="dropdown-item">✈️ Aircraft</a>
-              <a href="under-the-hood.html" class="dropdown-item">🔧 Mechanical Services</a>
+              <a href="under-the-hood.html" class="dropdown-item">⚙️ Mechanical Services</a>
             </div>
           </div>
           <a href="membership.html" class="nav-link">Membership</a>
+          <a href="referral.html" class="nav-link">&#127873; Refer & Earn</a>
           <a href="quote.html" class="nav-link">Quote</a>
+
           <a href="reviews.html" class="nav-link">Reviews</a>
-          <a href="https://handsdetailshop.medium.com" target="_blank" class="nav-link">Blog</a>
+          <a href="pricing.html" class="nav-link">💰 Pricing</a>
+          <a href="blog.html" class="nav-link">Blog</a>
           <a href="contact.html" class="nav-link">Contact</a>
           <a href="careers.html" class="nav-link">Careers</a>
           <div class="contact-header">
-            <span class="hours-header">🕒 Mon-Sat 8AM-6PM</span>
+            <span class="hours-header">🕒 Tue-Sun 8AM-6PM</span>
             <a href="tel:4127528684" class="btn-call">📞 Call</a>
             <a href="sms:4127528684" class="btn-text">💬 Text</a>
             <a href="contact.html" class="nav-link">💬 AI Chat</a>
@@ -166,7 +171,7 @@
         <a href="membership.html">Membership</a>
         <a href="quote.html">Get Quote</a>
         <a href="reviews.html">Reviews</a>
-        <a href="https://medium.com/@handsdetailshop" target="_blank">Blog</a>
+        <a href="blog.html">Blog</a>
         <a href="contact.html">Contact</a>
         <a
           href="tel:4127528684"
@@ -193,7 +198,11 @@
 
     <!-- ===================== PROMOTIONAL BANNER ===================== -->
     <div class="promo-banner" style="margin-top: 70px">
-      🌞 Spring Into Summer: Book a full detail in April or May and receive 30% off your next exterior wash in July | 🛥️ Marine Season Opener: 15% off all marine detail packages in April & May | 🚛 Fleet First Look: First fleet vehicle 10% off for new fleet clients | 🔁 Refer & Ride: Refer a friend who books and pays and receive 30% off your next exterior wash | 📞 (412) 752-8684
+      🌞 Spring Into Summer: Book a full detail in April or May and receive 30% off your next
+      exterior wash in July | 🛥️ Marine Season Opener: 15% off all marine detail packages in April &
+      May | 🚛 Fleet First Look: First fleet vehicle 10% off for new fleet clients | 🔁 Refer &
+      Ride: Refer a friend who books and pays and receive 30% off your next exterior wash | 📞 (412)
+      752-8684
     </div>
 
     <!-- ===================== SERVICE HUB / OVERVIEW CARDS ===================== -->
@@ -330,7 +339,9 @@
         <div class="service-card" onclick="window.location.href = 'under-the-hood.html'">
           <span class="service-icon">⚙️</span>
           <h3 class="service-title">Mechanical Services</h3>
-          <p class="service-description">Diagnostics and labor-based repair services with approval-first workflow</p>
+          <p class="service-description">
+            Diagnostics and labor-based repair services with approval-first workflow
+          </p>
           <ul class="service-highlights">
             <li>Basic Diagnostic Scan: $50</li>
             <li>Advanced Diagnostic: $100</li>
@@ -342,10 +353,7 @@
         </div>
 
         <!-- Spring Detail Deal - FEATURED -->
-        <div
-          class="service-card featured"
-          onclick="window.location.href = 'rewards.html'"
-        >
+        <div class="service-card featured" onclick="window.location.href = 'rewards.html'">
           <div class="featured-badge" style="background: #4caf50">🌞 CURRENT PROMOS</div>
           <span
             class="service-icon"
@@ -545,24 +553,29 @@
         </div>
         <form style="padding: 30px" id="bookingForm">
           <div class="form-group">
-            <label>Name *</label>
-            <input type="text" required placeholder="Your full name" />
+            <label for="svc-bf-name">Name *</label>
+            <input id="svc-bf-name" type="text" required placeholder="Your full name" />
           </div>
           <div class="form-group">
-            <label>Phone *</label>
-            <input type="tel" required placeholder="(412) 555-0000" />
+            <label for="svc-bf-phone">Phone *</label>
+            <input id="svc-bf-phone" type="tel" required placeholder="(412) 555-0000" />
           </div>
           <div class="form-group">
-            <label>Email</label>
-            <input type="email" placeholder="your@email.com" />
+            <label for="svc-bf-email">Email</label>
+            <input id="svc-bf-email" type="email" placeholder="your@email.com" />
           </div>
           <div class="form-group">
-            <label>Vehicle Information *</label>
-            <input type="text" required placeholder="Year, Make, Model (e.g., 2020 Honda Accord)" />
+            <label for="svc-bf-vehicle">Vehicle Information *</label>
+            <input
+              id="svc-bf-vehicle"
+              type="text"
+              required
+              placeholder="Year, Make, Model (e.g., 2020 Honda Accord)"
+            />
           </div>
           <div class="form-group">
-            <label>Service Type *</label>
-            <select required>
+            <label for="svc-bf-service">Service Type *</label>
+            <select id="svc-bf-service" required>
               <option value="">Select a service...</option>
               <optgroup label="Personal Vehicles">
                 <option>Basic Full Detail ($95/$110/$125/$140)</option>
@@ -654,12 +667,13 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Preferred Date</label>
-            <input type="date" />
+            <label for="svc-bf-date">Preferred Date</label>
+            <input id="svc-bf-date" type="date" />
           </div>
           <div class="form-group">
-            <label>Message</label>
+            <label for="svc-bf-message">Message</label>
             <textarea
+              id="svc-bf-message"
               rows="3"
               placeholder="Tell us about your vehicle's condition or special requests..."
             ></textarea>
@@ -690,7 +704,7 @@
             <a href="https://www.instagram.com/handsdetailshop" target="_blank" class="social-link"
               >📸</a
             >
-            <a href="https://medium.com/@handsdetailshop" target="_blank" class="social-link">M</a>
+            <a href="blog.html" class="social-link">M</a>
           </div>
         </div>
 
@@ -704,7 +718,11 @@
             <li><a href="rv-services.html">RV & Motorhome Services</a></li>
             <li><a href="aircraft-services.html">Aircraft Detailing</a></li>
             <li><a href="motorcycle-services.html">Motorcycle Detailing</a></li>
-            <li><a href="under-the-hood.html" style="color: #81c784; font-weight: 600;">🔧 Mechanical Services</a></li>
+            <li>
+              <a href="under-the-hood.html" style="color: #81c784; font-weight: 600"
+                >⚙️ Mechanical Services</a
+              >
+            </li>
           </ul>
         </div>
 
@@ -766,8 +784,6 @@
       };
     </script>
 
-
-
     <script>
       function toggleServicesDropdown(button) {
         button.classList.toggle('active');
@@ -776,8 +792,5 @@
 
     <!-- Hands Detail Shop - AI Chat Widget -->
     <script src="/chat-widget.js"></script>
-  
-
-</body>
+  </body>
 </html>
-

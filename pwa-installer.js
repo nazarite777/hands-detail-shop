@@ -245,4 +245,3 @@ function isStandalone() {
 if (isStandalone()) {
   console.log('Running as installed PWA');
 }
-
